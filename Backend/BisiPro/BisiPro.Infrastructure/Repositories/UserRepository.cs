@@ -1,5 +1,6 @@
 ﻿using BisiPro.Application.Interfaces.Repositories;
 using BisiPro.Contracts.Common;
+using BisiPro.Contracts.DTO_s.Groups;
 using BisiPro.Contracts.DTO_s.Users;
 using BisiPro.Domain.Entities;
 using BisiPro.Infrastructure.Persistence;
@@ -21,6 +22,84 @@ namespace BisiPro.Infrastructure.Repositories
         {
             await _context.Users.AddAsync(user, cancellationToken);
             return user;
+        }
+
+    public async Task<PagedResponse<UserResponse>> GetAllUsersAsync(
+        UserFilterRequest filter,
+        CancellationToken cancellationToken)
+        {
+            // 1. Get only users with the "Users" role
+            var query = _context.Users
+                        .AsNoTracking()
+                        .Where(x => x.Role.Name == filter.Role);
+
+            // 2. Search
+            if (!string.IsNullOrWhiteSpace(filter.Search))
+            {
+                var search = filter.Search.Trim();
+
+                query = query.Where(x =>
+                    x.FirstName.Contains(search) ||
+                    x.LastName.Contains(search) ||
+                    (x.FirstName + " " + x.LastName).Contains(search) ||
+                    x.Email.Contains(search) ||
+                    x.PhoneNumber.Contains(search));
+            }
+
+            // 3. Active / Inactive filter
+            if (filter.IsActive.HasValue)
+            {
+                query = query.Where(x =>
+                    x.IsActive == filter.IsActive.Value);
+            }
+
+            // 4. Pagination
+            var pageNumber = Math.Max(1, filter.PageNumber);
+            var pageSize = Math.Clamp(filter.PageSize, 1, 100);
+
+            // 5. Total Count
+            var totalCount = await query.CountAsync(
+                cancellationToken);
+
+            // 6. Get Users
+            var users = await query
+                .OrderByDescending(x => x.CreatedAt)
+                .ThenBy(x => x.Id)
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize)
+                .Select(x => new UserResponse
+                {
+                    Id = x.Id,
+                    FirstName = x.FirstName,
+                    LastName = x.LastName,
+                    Email = x.Email,
+                    DateOfBirth = x.DateOfBirth.HasValue
+                        ? x.DateOfBirth.Value.ToString()
+                        : string.Empty,
+                    PhoneNumber = x.PhoneNumber,
+                    IsActive = x.IsActive,
+
+                    Groups = x.GroupMemberships
+                        .Where(gm => gm.IsActive)
+                        .Select(gm => new GroupDropdownResponse
+                        {
+                            Id = gm.GroupId,
+                            GroupName = gm.Group.GroupName
+                        })
+                        .ToList()
+                })
+                .ToListAsync(cancellationToken);
+
+            // 7. Return PagedResponse
+            return new PagedResponse<UserResponse>
+            {
+                PageNumber = pageNumber,
+                PageSize = pageSize,
+                TotalCount = totalCount,
+                TotalPages = (int)Math.Ceiling(
+                    totalCount / (double)pageSize),
+                Data = users
+            };
         }
 
         public async Task<bool> ExistsByEmailAsync(string email, CancellationToken cancellationToken)

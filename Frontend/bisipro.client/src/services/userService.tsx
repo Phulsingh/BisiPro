@@ -20,14 +20,17 @@ export type AgentDropdownItem = {
     name: string
 } 
 
-export type AgentDropdownParams = {
+export type UserFilterParams = {
     pageNumber?: number
     pageSize?: number
     search?: string
+    isActive?: boolean
+    role?: "Users" | "Agent"
 }
 
 export type AgentDropdownResponse = ApiResponse<PagedResponse<AgentDropdownItem>>
 export type AssignedAgentIdsResponse = ApiResponse<string[]>
+export type GetAllUsersResponse = ApiResponse<PagedResponse<User>>
 
 export const userService = {
     getUserById(userId:string){
@@ -39,7 +42,7 @@ export const userService = {
         return apiService.get<userResponse>("User/me")
     },
 
-    getAgentsDropdown({ pageNumber = 1, pageSize = 10, search }: AgentDropdownParams = {}) {
+    getAgentsDropdown({ pageNumber = 1, pageSize = 10, search }: UserFilterParams = {}) {
         return apiService.get<AgentDropdownResponse>("Auth/agents/dropdown", {
             params: {
                 PageNumber: pageNumber,
@@ -54,6 +57,24 @@ export const userService = {
         return apiService.get<AssignedAgentIdsResponse>(
             `Group/${groupId}/assigned-agent-ids`
         )
-    }
+    },
+
+    getAllUsers({
+    pageNumber = 1,
+    pageSize = 10,
+    search,
+    isActive,
+    role
+   }: UserFilterParams = {}) {
+    return apiService.get<GetAllUsersResponse>("User/all", {
+        params: {
+            PageNumber: pageNumber,
+            PageSize: pageSize,
+            Search: search || undefined,
+            IsActive: isActive,
+            Role: role,
+        },
+    })
+},
 }
 

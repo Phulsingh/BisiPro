@@ -2,6 +2,8 @@
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using BisiPro.Application.Features.Users.Queries.UserQuries;
+using BisiPro.Contracts.DTO_s.Users;
 
 namespace BisiPro.Api.Controllers
 {
@@ -21,6 +23,47 @@ namespace BisiPro.Api.Controllers
             _logger = logger;
         }
 
+        [Authorize(Roles = "Admin,Agent")]
+        [HttpGet("all")]
+        public async Task<IActionResult> GetAllUsers(
+        [FromQuery] UserFilterRequest filter,
+        CancellationToken cancellationToken)
+        { 
+            // Allow only Users and Agent roles as filters
+            if (filter.Role != "Users" && filter.Role != "Agent")
+            {
+                return BadRequest("Invalid role filter.");
+            }
+
+            // Only Admin can retrieve all Agents
+            if (filter.Role == "Agent" && !User.IsInRole("Admin"))
+            {
+                return Forbid();
+            }
+            _logger.LogInformation(
+            "Get all users request received for Role: {Role}",
+            filter.Role);
+
+            var query = new GetAllUsersQuery(filter);
+
+            var result = await _mediator.Send(
+                query,
+                cancellationToken);
+
+            if (!result.IsSuccess)
+            {
+                _logger.LogWarning(
+                    "Failed to retrieve users.");
+
+                return BadRequest(result);
+            }
+
+            _logger.LogInformation(
+                "Users retrieved successfully. TotalCount: {TotalCount}",
+                result.Data?.TotalCount);
+
+            return Ok(result);
+        }
 
         [HttpGet("{id:guid}")]
         public async  Task<IActionResult> GetUserById(Guid id, CancellationToken cancellationToken)
