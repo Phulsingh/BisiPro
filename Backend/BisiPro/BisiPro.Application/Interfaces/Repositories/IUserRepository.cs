@@ -38,6 +38,10 @@ namespace BisiPro.Application.Interfaces.Repositories
           AgentFilterRequest filter,
           CancellationToken cancellationToken);
 
+        Task<PagedResponse<UserResponse>> GetAllUsersAsync(
+        UserFilterRequest filter,
+        CancellationToken cancellationToken);
+
         Task SaveChangesAsync(
              CancellationToken cancellationToken);
 

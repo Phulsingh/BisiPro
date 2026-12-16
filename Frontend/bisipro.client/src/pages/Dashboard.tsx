@@ -10,7 +10,6 @@ import {
   ArrowRight,
   ChevronRight,
   CalendarDays,
-  Sparkles,
 } from "lucide-react"
 import {
   AdminDashboardService,
@@ -359,37 +358,6 @@ const Dashboard = () => {
                 />
               )}
             </ListCard>
-          </div>
-
-          {/* Quick Actions Footer */}
-          <div className="flex flex-col gap-4 rounded-xl border border-brand bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-start gap-3">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-[#c3e4ba]/40 bg-[#e2f1df]/70 text-[#056c5c]">
-                <Sparkles className="size-5" />
-              </span>
-              <div>
-                <p className="font-bold text-brand-ink">Keep things moving</p>
-                <p className="mt-0.5 text-sm text-[#60736c]">
-                  Jump straight into your groups or review member enrolment.
-                </p>
-              </div>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <Link
-                to="/groups"
-                className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[#cedbd3] bg-white px-4 text-sm font-semibold text-[#29463f] transition-colors hover:bg-[#f5f7f3]"
-              >
-                <Layers className="size-4" />
-                Manage Groups
-              </Link>
-              <Link
-                to="/group/members"
-                className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#078a76] px-4 text-sm font-semibold text-white shadow-[0_8px_18px_rgba(7,138,118,0.18)] transition-colors hover:bg-[#056c5c]"
-              >
-                <Users className="size-4" />
-                View Members
-              </Link>
-            </div>
           </div>
         </div>
       )}
