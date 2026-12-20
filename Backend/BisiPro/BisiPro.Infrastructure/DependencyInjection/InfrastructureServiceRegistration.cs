@@ -64,6 +64,7 @@ namespace BisiPro.Infrastructure.DependencyInjection
 
             services.AddScoped<IGroupJoinRequestRepository ,GroupJoinRequestRepository>();
 
+            services.AddScoped<IDashboardRepository, DashboardRepository>();
 
             return services;
         }

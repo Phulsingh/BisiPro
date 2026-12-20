@@ -29,6 +29,6 @@ export type adminDashboardResponse =  ApiResponse<{
 
 export const AdminDashboardService = {
     getAdminDashboard(){
-        return apiService.get<adminDashboardResponse>(`AdminDashboard`)
+        return apiService.get<adminDashboardResponse>(`Dashboard`)
     }
 }
