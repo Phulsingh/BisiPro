@@ -3,7 +3,9 @@ import { lazy, Suspense } from "react";
 
 import ProtectedRoute from "./routes/ProtectedRoute";
 import { AuthProvider } from "./context/authContext";
+import { useAuth } from "./context/authContext";
 import { MainLayout } from "./layouts/MainLayout";
+import { normaliseRole } from "./layouts/NavConfig";
 
 // Lazy-loaded pages
 const LoginPage = lazy(() => import("./pages/LoginPage"));
@@ -11,6 +13,7 @@ const ForgotPassword = lazy(() => import("./pages/ForgotPassword"));
 const ResetPassword = lazy(() => import("./pages/ResetPassword"));
 const AuthCallback = lazy(() => import("./context/AuthCallback"));
 const Dashboard = lazy(() => import("./pages/Dashboard"));
+const AgentDashboardPage = lazy(() => import("./pages/AgentDashboardPage"));
 const GroupsPage = lazy(() => import("./pages/GroupsPage"));
 const GroupDetailsPage = lazy(() => import("./pages/GroupDetailsPage"));
 const GroupMemberPage = lazy(() => import("./pages/GroupMemberPage"));
@@ -34,7 +37,7 @@ function App() {
 
             <Route element={<ProtectedRoute />}>
               <Route element={<MainLayout />}>
-                <Route path="/dashboard" element={<Dashboard />}/>
+                <Route path="/dashboard" element={<DashboardRoute />}/>
                 <Route path="/groups" element={<GroupsPage />}/>
                 <Route path="/members" element={<MembersPage role="Users" />}/>
                 <Route path="/agents" element={<MembersPage role="Agent" />}/>
@@ -49,6 +52,14 @@ function App() {
       </AuthProvider>
     </BrowserRouter>
     );
+}
+
+function DashboardRoute() {
+  const { user } = useAuth();
+
+  return normaliseRole(user?.role) === "agent"
+    ? <AgentDashboardPage />
+    : <Dashboard />;
 }
 
 function PageLoader() {
