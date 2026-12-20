@@ -1,9 +1,10 @@
 ﻿using BisiPro.Application.Features.Users.Queries.GetUserById;
+using BisiPro.Application.Features.Users.Queries.UserQuries;
+using BisiPro.Contracts.DTO_s.Users;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using BisiPro.Application.Features.Users.Queries.UserQuries;
-using BisiPro.Contracts.DTO_s.Users;
+using System.Security.Claims;
 
 namespace BisiPro.Api.Controllers
 {
@@ -40,11 +41,29 @@ namespace BisiPro.Api.Controllers
             {
                 return Forbid();
             }
-            _logger.LogInformation(
-            "Get all users request received for Role: {Role}",
-            filter.Role);
 
-            var query = new GetAllUsersQuery(filter);
+            Guid? agentId = null;
+            // Restrict non-Admin callers to their assigned groups
+            if (!User.IsInRole("Admin"))
+            {
+                var userIdClaim = User.FindFirst(
+                    ClaimTypes.NameIdentifier);
+
+                if (userIdClaim == null ||
+                    !Guid.TryParse(userIdClaim.Value, out var userId))
+                {
+                    return Unauthorized();
+                }
+
+                agentId = userId;
+            }
+
+            _logger.LogInformation(
+            "Get users request. Role: {Role}, AgentId: {AgentId}",
+             filter.Role,
+            agentId);
+
+            var query = new GetAllUsersQuery(filter, agentId);
 
             var result = await _mediator.Send(
                 query,

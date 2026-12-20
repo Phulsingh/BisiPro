@@ -1,7 +1,6 @@
-import { Bell, ChevronRight, LogOut, Moon, Search } from "lucide-react"
+import { Bell, ChevronRight, LogOut, Moon} from "lucide-react"
 import { Link, useLocation } from "react-router-dom"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import { SidebarTrigger } from "@/components/ui/sidebar"
 import { useAuth } from "@/context/authContext"
 import { allNavigationItems, normaliseRole } from "@/layouts/NavConfig"
@@ -21,12 +20,7 @@ export function Topbar() {
         <span className="font-bold text-[#183630]">{currentPage}</span>
       </div>
 
-      <div className="relative ml-auto hidden w-full max-w-sm md:block">
-        <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[#789088]" />
-        <Input aria-label="Search workspace" placeholder="Search groups, members, receipts..." className="h-10 rounded-xl border-[#dce6e1] bg-[#f7faf8] pr-3 pl-9 text-sm shadow-sm placeholder:text-[#84968f] focus-visible:border-[#078a76] focus-visible:ring-[#078a76]/20" />
-      </div>
-
-      <div className="ml-auto flex items-center gap-1 md:ml-2">
+      <div className="ml-auto flex items-center gap-1">
         <Button variant="ghost" size="icon" className="text-[#38584f] hover:bg-[#eef5f0]" aria-label="Switch colour mode"><Moon /></Button>
         <Button variant="ghost" size="icon" className="relative text-[#38584f] hover:bg-[#eef5f0]" aria-label="Notifications"><Bell /><span className="absolute top-1.5 right-1.5 size-2 rounded-full bg-[#d8534f] ring-2 ring-white" /></Button>
         <div className="ml-1 flex items-center gap-1 border-l border-[#e2ebe6] pl-2 sm:gap-2 sm:pl-3">
