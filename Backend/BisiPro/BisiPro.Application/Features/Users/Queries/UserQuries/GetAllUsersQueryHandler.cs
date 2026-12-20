@@ -24,6 +24,7 @@ namespace BisiPro.Application.Features.Users.Queries.UserQuries
         {
             var users = await _userRepository.GetAllUsersAsync(
                 request.Filter,
+                 request.AgentId,
                 cancellationToken);
 
             return new ApiResponse<PagedResponse<UserResponse>>

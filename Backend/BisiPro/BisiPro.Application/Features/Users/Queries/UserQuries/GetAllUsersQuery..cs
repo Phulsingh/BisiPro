@@ -11,10 +11,12 @@ namespace BisiPro.Application.Features.Users.Queries.UserQuries
      : IRequest<ApiResponse<PagedResponse<UserResponse>>>
     {
         public UserFilterRequest Filter { get; }
+        public Guid? AgentId { get; }
 
-        public GetAllUsersQuery(UserFilterRequest filter)
+        public GetAllUsersQuery(UserFilterRequest filter, Guid? agentId)
         {
             Filter = filter;
+            AgentId = agentId;
         }
     }
 }

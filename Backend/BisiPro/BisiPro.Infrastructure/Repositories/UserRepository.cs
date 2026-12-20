@@ -5,6 +5,7 @@ using BisiPro.Contracts.DTO_s.Users;
 using BisiPro.Domain.Entities;
 using BisiPro.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 
 
 namespace BisiPro.Infrastructure.Repositories
@@ -26,12 +27,24 @@ namespace BisiPro.Infrastructure.Repositories
 
     public async Task<PagedResponse<UserResponse>> GetAllUsersAsync(
         UserFilterRequest filter,
+        Guid? agentId,
         CancellationToken cancellationToken)
         {
             // 1. Get only users with the "Users" role
             var query = _context.Users
                         .AsNoTracking()
                         .Where(x => x.Role.Name == filter.Role);
+
+            // 2. If logged-in user is an Agent,
+            // return only members of assigned groups
+            if (agentId.HasValue)
+            {
+                query = query.Where(x =>
+                        x.GroupMemberships.Any(gm =>
+                        gm.IsActive &&
+                        gm.Group.GroupAgents.Any(ga =>
+                        ga.AgentId == agentId.Value)));
+            }
 
             // 2. Search
             if (!string.IsNullOrWhiteSpace(filter.Search))

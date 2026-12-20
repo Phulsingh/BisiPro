@@ -40,6 +40,7 @@ namespace BisiPro.Application.Interfaces.Repositories
 
         Task<PagedResponse<UserResponse>> GetAllUsersAsync(
         UserFilterRequest filter,
+        Guid? agentId,
         CancellationToken cancellationToken);
 
         Task SaveChangesAsync(
