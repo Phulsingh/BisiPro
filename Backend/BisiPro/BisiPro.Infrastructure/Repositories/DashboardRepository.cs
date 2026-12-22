@@ -204,5 +204,150 @@ namespace BisiPro.Infrastructure.Repositories
                 RecentActivities = recentActivities
             };
         }
+
+        public async Task<UserDashboardResponse> GetUserDashboardAsync(
+         Guid userId,
+         CancellationToken cancellationToken)
+        {
+            // =====================================
+            // 1. GET USER INFORMATION
+            // =====================================
+
+            var user = await _context.Users
+                .AsNoTracking()
+                .FirstOrDefaultAsync(
+                    x => x.Id == userId && x.IsActive,
+                    cancellationToken);
+
+            if (user == null)
+            {
+                throw new KeyNotFoundException("User not found.");
+            }
+
+            // =====================================
+            // 2. GET USER GROUP MEMBERSHIPS
+            // =====================================
+
+            var membershipsQuery = _context.GroupMembers
+                .AsNoTracking()
+                .Where(x => x.UserId == userId);
+
+            // Total joined groups
+            var totalJoinedGroups = await membershipsQuery
+                .Select(x => x.GroupId)
+                .Distinct()
+                .CountAsync(cancellationToken);
+
+            // Active group memberships
+            var activeMembershipsQuery = membershipsQuery
+                .Where(x =>
+                    x.IsActive &&
+                    x.Group.IsActive);
+
+            // Active groups
+            var activeGroups = await activeMembershipsQuery
+                .Select(x => x.GroupId)
+                .Distinct()
+                .CountAsync(cancellationToken);
+
+            // Inactive groups
+            var inactiveGroups =
+                totalJoinedGroups - activeGroups;
+
+            // =====================================
+            // 3. GET TOTAL MONTHLY CONTRIBUTION
+            // =====================================
+
+            var totalMonthlyContribution =
+                await activeMembershipsQuery
+                    .SumAsync(
+                        x => (decimal?)x.PayableAmount,
+                        cancellationToken) ?? 0m;
+
+            // =====================================
+            // 4. GET JOIN REQUEST STATISTICS
+            // =====================================
+
+            var joinRequestsQuery = _context.GroupJoinRequests
+                .AsNoTracking()
+                .Where(x => x.UserId == userId);
+
+            var pendingJoinRequests = await joinRequestsQuery
+                .CountAsync(
+                    x => x.Status == JoinRequestStatus.Pending,
+                    cancellationToken);
+
+            var approvedJoinRequests = await joinRequestsQuery
+                .CountAsync(
+                    x => x.Status == JoinRequestStatus.Approved,
+                    cancellationToken);
+
+            var rejectedJoinRequests = await joinRequestsQuery
+                .CountAsync(
+                    x => x.Status == JoinRequestStatus.Rejected,
+                    cancellationToken);
+
+            var cancelledJoinRequests = await joinRequestsQuery
+                .CountAsync(
+                    x => x.Status == JoinRequestStatus.Cancelled,
+                    cancellationToken);
+
+            // =====================================
+            // 5. GET RECENT USER ACTIVITIES
+            // =====================================
+
+            var recentActivities = await _context.ActivityLogs
+                .AsNoTracking()
+                .Where(x => x.UserId == userId)
+                .OrderByDescending(x => x.CreatedAt)
+                .ThenBy(x => x.Id)
+                .Take(10)
+                .Select(x => new RecentActivityResponse
+                {
+                    Id = x.Id,
+
+                    ActivityType = x.ActivityType,
+
+                    Message = x.Message,
+
+                    UserId = x.UserId,
+
+                    GroupId = x.GroupId,
+
+                    CreatedAt = x.CreatedAt
+                })
+                .ToListAsync(cancellationToken);
+
+            // =====================================
+            // 6. RETURN USER DASHBOARD RESPONSE
+            // =====================================
+
+            return new UserDashboardResponse
+            {
+                UserId = user.Id,
+
+                FullName = $"{user.FirstName} {user.LastName}".Trim(),
+
+                KycStatus = user.KycStatus.ToString(),
+
+                TotalJoinedGroups = totalJoinedGroups,
+
+                ActiveGroups = activeGroups,
+
+                InactiveGroups = inactiveGroups,
+
+                TotalMonthlyContribution = totalMonthlyContribution,
+
+                PendingJoinRequests = pendingJoinRequests,
+
+                ApprovedJoinRequests = approvedJoinRequests,
+
+                RejectedJoinRequests = rejectedJoinRequests,
+
+                CancelledJoinRequests = cancelledJoinRequests,
+
+                RecentActivities = recentActivities
+            };
+        }
     }
 }

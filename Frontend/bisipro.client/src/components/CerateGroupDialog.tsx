@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import {
     Dialog,
     DialogContent,
@@ -13,6 +13,8 @@ import { cn, formatCurrency } from "@/lib/utils"
 import {
     groupService,
     type CreateGroupRequest,
+    type Group,
+    type UpdateGroupRequest,
 } from "@/services/groupService"
 import { BisiType } from "@/enums/enum"
 import {
@@ -42,6 +44,7 @@ interface FormState {
     auctionDay: string
     lateFee: string
     gracePeriod: string
+    isActive: boolean
 }
 
 interface FormErrors {
@@ -60,7 +63,25 @@ const INITIAL_FORM: FormState = {
     auctionDay: "",
     lateFee: "",
     gracePeriod: "",
+    isActive: true,
 }
+
+const toDateInputValue = (date: string) => date ? date.slice(0, 10) : ""
+
+const groupToFormState = (group: Group): FormState => ({
+    groupName: group.groupName ?? "",
+    description: group.description ?? "",
+    bisiType: String(group.bisiType),
+    monthlyAmount: String(group.monthlyAmount ?? ""),
+    totalMembers: String(group.totalMembers ?? ""),
+    durationInMonths: String(group.durationInMonths ?? ""),
+    startDate: toDateInputValue(group.startDate),
+    collectionDay: String(group.collectionDay ?? ""),
+    auctionDay: group.auctionDay == null ? "" : String(group.auctionDay),
+    lateFee: String(group.lateFee ?? 0),
+    gracePeriod: String(group.gracePeriod ?? 0),
+    isActive: group.isActive,
+})
 
 // ── Validation ─────────────────────────────────────────────────────────────────
 function validate(form: FormState): FormErrors {
@@ -214,10 +235,13 @@ export function CreateGroupDialog({
     open,
     onOpenChange,
     onSuccess,
+    group,
 }: {
     open: boolean
     onOpenChange: (open: boolean) => void
     onSuccess?: () => void
+    /** Providing a group turns this into the edit dialog. */
+    group?: Group | null
 }) {
     const [form, setForm] = useState<FormState>(INITIAL_FORM)
     const [errors, setErrors] = useState<FormErrors>({})
@@ -225,7 +249,17 @@ export function CreateGroupDialog({
     const [serverError, setServerError] = useState<string | null>(null)
     const [success, setSuccess] = useState(false)
 
+    const isEditing = Boolean(group)
     const isAuction = Number(form.bisiType) === BisiType.Auction
+
+    useEffect(() => {
+        if (!open) return
+
+        setForm(group ? groupToFormState(group) : INITIAL_FORM)
+        setErrors({})
+        setServerError(null)
+        setSuccess(false)
+    }, [open, group])
 
     const clearFeedback = () => {
         if (serverError) setServerError(null)
@@ -299,7 +333,7 @@ export function CreateGroupDialog({
             return
         }
 
-        const body: CreateGroupRequest = {
+        const groupFields: CreateGroupRequest = {
             groupName: form.groupName.trim(),
             description: form.description.trim(),
             bisiType: Number(form.bisiType) as BisiType,
@@ -315,7 +349,12 @@ export function CreateGroupDialog({
 
         try {
             setSubmitting(true)
-            const response = await groupService.createGroup(body)
+            const response = isEditing && group
+                ? await groupService.updateGroup(group.groupId, {
+                    ...groupFields,
+                    isActive: form.isActive,
+                } satisfies UpdateGroupRequest)
+                : await groupService.createGroup(groupFields)
 
             if (response?.isSuccess) {
                 setSuccess(true)
@@ -323,7 +362,7 @@ export function CreateGroupDialog({
                 // Auto-close after short success flash
                 setTimeout(() => handleClose(false), 1200)
             } else {
-                setServerError(response?.error || "Failed to create the group. Please try again.")
+                setServerError(response?.error || `Failed to ${isEditing ? "update" : "create"} the group. Please try again.`)
             }
         } catch (err: any) {
             setServerError(err?.message || "An unexpected error occurred.")
@@ -355,13 +394,14 @@ export function CreateGroupDialog({
                                 <Users className="size-6" />
                             </div>
                             <h2 className="mt-5 text-2xl font-bold leading-tight">
-                                Create a new
+                                {isEditing ? "Update this" : "Create a new"}
                                 <br />
                                 savings group
                             </h2>
                             <p className="mt-2.5 text-sm leading-relaxed text-white/70">
-                                Set the contribution, size and schedule. Members can be invited once the
-                                group is created.
+                                {isEditing
+                                    ? "Keep the group details, contribution and schedule accurate for its members."
+                                    : "Set the contribution, size and schedule. Members can be invited once the group is created."}
                             </p>
 
                             {activeType && (
@@ -603,7 +643,7 @@ export function CreateGroupDialog({
                                                 value={form.startDate}
                                                 onChange={set("startDate")}
                                                 disabled={submitting}
-                                                min={new Date().toISOString().split("T")[0]}
+                                                min={isEditing ? undefined : new Date().toISOString().split("T")[0]}
                                             />
                                         </FormField>
 
@@ -694,6 +734,24 @@ export function CreateGroupDialog({
                                                 </span>
                                             </div>
                                         </FormField>
+
+                                        {isEditing && (
+                                            <FormField label="Group Status">
+                                                <select
+                                                    id="isActive"
+                                                    value={String(form.isActive)}
+                                                    onChange={(event) => {
+                                                        setForm((prev) => ({ ...prev, isActive: event.target.value === "true" }))
+                                                        clearFeedback()
+                                                    }}
+                                                    disabled={submitting}
+                                                    className={inputClass()}
+                                                >
+                                                    <option value="true">Active</option>
+                                                    <option value="false">Inactive</option>
+                                                </select>
+                                            </FormField>
+                                        )}
                                     </div>
                                 </section>
 
@@ -709,7 +767,7 @@ export function CreateGroupDialog({
                                 {success && (
                                     <div className="flex items-center gap-2.5 rounded-xl border border-[#c3e4ba] bg-[#e2f1df] px-4 py-3 text-sm font-semibold text-[#056c5c]">
                                         <CheckCircle2 className="size-4 shrink-0" />
-                                        Group created successfully!
+                                        Group {isEditing ? "updated" : "created"} successfully!
                                     </div>
                                 )}
                             </div>
@@ -717,7 +775,7 @@ export function CreateGroupDialog({
                             {/* Footer */}
                             <DialogFooter className="m-0 shrink-0 flex-row items-center justify-between gap-3 rounded-none border-t border-[#e4ebe6] bg-[#f8faf8] px-6 py-4 sm:px-8">
                                 <p className="hidden text-xs text-[#94a39d] sm:block">
-                                    You can invite members after the group is created.
+                                    {isEditing ? "Changes are applied to this savings group." : "You can invite members after the group is created."}
                                 </p>
                                 <div className="flex flex-1 items-center justify-end gap-3">
                                     <Button
@@ -737,15 +795,15 @@ export function CreateGroupDialog({
                                         {submitting ? (
                                             <>
                                                 <Loader2 className="size-4 animate-spin" />
-                                                Creating…
+                                                {isEditing ? "Saving…" : "Creating…"}
                                             </>
                                         ) : success ? (
                                             <>
                                                 <CheckCircle2 className="size-4" />
-                                                Created!
+                                                {isEditing ? "Saved!" : "Created!"}
                                             </>
                                         ) : (
-                                            "Create Group"
+                                            isEditing ? "Save Changes" : "Create Group"
                                         )}
                                     </Button>
                                 </div>
