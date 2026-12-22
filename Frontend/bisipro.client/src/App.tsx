@@ -14,6 +14,7 @@ const ResetPassword = lazy(() => import("./pages/ResetPassword"));
 const AuthCallback = lazy(() => import("./context/AuthCallback"));
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 const AgentDashboardPage = lazy(() => import("./pages/AgentDashboardPage"));
+const UserDashboardPage = lazy(() => import("./pages/UserDashboardPage"));
 const GroupsPage = lazy(() => import("./pages/GroupsPage"));
 const GroupDetailsPage = lazy(() => import("./pages/GroupDetailsPage"));
 const GroupMemberPage = lazy(() => import("./pages/GroupMemberPage"));
@@ -56,10 +57,12 @@ function App() {
 
 function DashboardRoute() {
   const { user } = useAuth();
+  const role = normaliseRole(user?.role)
 
-  return normaliseRole(user?.role) === "agent"
-    ? <AgentDashboardPage />
-    : <Dashboard />;
+  if (role === "agent") return <AgentDashboardPage />
+  if (role === "user") return <UserDashboardPage />
+
+  return <Dashboard />
 }
 
 function PageLoader() {

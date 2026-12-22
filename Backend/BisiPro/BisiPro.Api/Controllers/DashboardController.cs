@@ -1,5 +1,6 @@
 ﻿using BisiPro.Application.Features.Dashboard.Queries;
 using BisiPro.Application.Features.Dashboard.Queries.GetAgentDashboard;
+using BisiPro.Application.Features.Dashboard.Queries.GetUserDashboard;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -85,5 +86,52 @@ namespace BisiPro.Api.Controllers
             return Ok(result);
         }
 
+
+        [Authorize(Roles = "Users")]
+        [HttpGet("user")]
+        public async Task<IActionResult> GetUserDashboard(
+        CancellationToken cancellationToken)
+        {
+            // Get User ID from JWT Token
+            var userIdClaim = User.FindFirst(
+                ClaimTypes.NameIdentifier);
+
+            if (userIdClaim == null ||
+                !Guid.TryParse(
+                    userIdClaim.Value,
+                    out var userId) ||
+                userId == Guid.Empty)
+            {
+                _logger.LogWarning(
+                    "Invalid User ID in JWT token.");
+
+                return Unauthorized();
+            }
+
+            _logger.LogInformation(
+                "User dashboard request received for UserId: {UserId}",
+                userId);
+
+            var query = new GetUserDashboardQuery(userId);
+
+            var result = await _mediator.Send(
+                query,
+                cancellationToken);
+
+            if (!result.IsSuccess)
+            {
+                _logger.LogWarning(
+                    "Failed to retrieve dashboard for UserId: {UserId}",
+                    userId);
+
+                return BadRequest(result);
+            }
+
+            _logger.LogInformation(
+                "User dashboard retrieved successfully for UserId: {UserId}",
+                userId);
+
+            return Ok(result);
+        }
     }
 }

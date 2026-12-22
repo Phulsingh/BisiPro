@@ -58,6 +58,11 @@ export type CreateGroupRequest = {
   gracePeriod: number
 }
 
+/** Maps the PUT /api/Group/{groupId} request body. */
+export type UpdateGroupRequest = CreateGroupRequest & {
+  isActive: boolean
+}
+
 export type AssignGroupAgentsRequest = {
   agentIds: string[]
 }
@@ -90,6 +95,10 @@ export const groupService = {
 
   createGroup(body: CreateGroupRequest) {
     return apiService.post<GroupResponse, CreateGroupRequest>("Group", body)
+  },
+
+  updateGroup(groupId: string, body: UpdateGroupRequest) {
+    return apiService.put<GroupResponse, UpdateGroupRequest>(`Group/${groupId}`, body)
   },
 
   assignAgents(groupId: string, body: AssignGroupAgentsRequest) {
