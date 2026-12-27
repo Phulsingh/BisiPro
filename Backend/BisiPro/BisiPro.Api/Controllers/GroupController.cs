@@ -8,6 +8,7 @@ using BisiPro.Application.Features.Groups.GetGroupDropdown;
 using BisiPro.Application.Features.Groups.Queries;
 using BisiPro.Application.Features.Groups.Queries.GetAgentGroups;
 using BisiPro.Application.Features.Groups.Queries.GetAssignedAgentIds;
+using BisiPro.Application.Features.Groups.Queries.GetMyGroups;
 using BisiPro.Contracts.DTO_s.GroupAgents;
 using BisiPro.Contracts.DTO_s.Groups;
 //using System.IdentityModel.Tokens.Jwt;
@@ -272,6 +273,58 @@ namespace BisiPro.Api.Controllers
             var result = await _mediator.Send(
                 command,
                 cancellationToken);
+
+            return Ok(result);
+        }
+
+        [Authorize(Roles = "Users")]
+        [HttpGet("my-groups")]
+        public async Task<IActionResult> GetMyGroups(
+        [FromQuery] MyGroupFilterRequest filter,
+        CancellationToken cancellationToken)
+        {
+            // 1. Get UserId From JWT Token
+
+            var userIdClaim =
+                User.FindFirst(ClaimTypes.NameIdentifier);
+
+            if (userIdClaim == null ||
+                !Guid.TryParse(userIdClaim.Value, out var userId) ||
+                userId == Guid.Empty)
+            {
+                return Unauthorized();
+            }
+
+            // 2. Log Request
+
+            _logger.LogInformation(
+                "Get My Groups request received for UserId: {UserId}",
+                userId);
+
+            // 3. Create Query
+
+            var query = new GetMyGroupsQuery(
+                userId,
+                filter);
+
+            // 4. Send Query
+
+            var result = await _mediator.Send(
+                query,
+                cancellationToken);
+
+            // 5. Validate Response
+
+            if (!result.IsSuccess)
+            {
+                _logger.LogWarning(
+                    "Failed to retrieve groups for UserId: {UserId}",
+                    userId);
+
+                return BadRequest(result);
+            }
+
+            // 6. Return Response
 
             return Ok(result);
         }

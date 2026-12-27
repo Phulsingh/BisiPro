@@ -247,7 +247,7 @@ const GroupDetailsPage = () => {
   };
 
   const requestToJoinGroup = async () => {
-    if (!group || joiningGroup || group.isRequested) return;
+    if (!group || joiningGroup || group.isRequested || group.isMember) return;
 
     try {
       setJoiningGroup(true);
@@ -418,7 +418,7 @@ const GroupDetailsPage = () => {
             {isUser && (
               <Button
                 onClick={requestToJoinGroup}
-                disabled={joiningGroup || group.isRequested}
+                disabled={joiningGroup || group.isRequested || group.isMember}
                 className="h-9 cursor-pointer gap-2 rounded-xl bg-[#078a76] px-3 font-semibold text-white hover:bg-[#056c5c] disabled:cursor-not-allowed"
               >
                 {joiningGroup ? (
@@ -428,7 +428,9 @@ const GroupDetailsPage = () => {
                 )}
                 {joiningGroup
                   ? "Sending..."
-                  : group.isRequested
+                  : group.isMember
+                    ? "Joined"
+                    : group.isRequested
                     ? "Request sent"
                     : "Join Group"}
               </Button>

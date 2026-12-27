@@ -16,6 +16,7 @@ const Dashboard = lazy(() => import("./pages/Dashboard"));
 const AgentDashboardPage = lazy(() => import("./pages/AgentDashboardPage"));
 const UserDashboardPage = lazy(() => import("./pages/UserDashboardPage"));
 const GroupsPage = lazy(() => import("./pages/GroupsPage"));
+const MyGroupsPage = lazy(() => import("./pages/MyGroupsPage"));
 const GroupDetailsPage = lazy(() => import("./pages/GroupDetailsPage"));
 const GroupMemberPage = lazy(() => import("./pages/GroupMemberPage"));
 const GroupMemberDetails = lazy(() => import("./pages/GroupMemberDetails"));
@@ -41,6 +42,7 @@ function App() {
               <Route element={<MainLayout />}>
                 <Route path="/dashboard" element={<DashboardRoute />}/>
                 <Route path="/groups" element={<GroupsPage />}/>
+                <Route path="/groups/my" element={<MyGroupsPage />}/>
                 <Route path="/members" element={<MembersPage role="Users" />}/>
                 <Route path="/agents" element={<MembersPage role="Agent" />}/>
                 <Route path="/group/members" element={<GroupMemberPage/>}/>
