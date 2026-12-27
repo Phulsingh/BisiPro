@@ -20,6 +20,7 @@ const GroupDetailsPage = lazy(() => import("./pages/GroupDetailsPage"));
 const GroupMemberPage = lazy(() => import("./pages/GroupMemberPage"));
 const GroupMemberDetails = lazy(() => import("./pages/GroupMemberDetails"));
 const MembersPage = lazy(() => import("./pages/MembersPage"));
+const JoinRequestsPage = lazy(() => import("./pages/JoinRequestsPage"));
 const ProfilePage = lazy(() => import("./pages/ProfilePage"));
 
 function App() {
@@ -44,6 +45,7 @@ function App() {
                 <Route path="/agents" element={<MembersPage role="Agent" />}/>
                 <Route path="/group/members" element={<GroupMemberPage/>}/>
                 <Route path="/group/members/:userId" element={<GroupMemberDetails />}/>
+                <Route path="/join-requests" element={<JoinRequestsPage />}/>
                 <Route path="/groups/:groupId" element={<GroupDetailsPage />}/>
                 <Route path="/profile" element={<ProfilePage />}/>
               </Route>
