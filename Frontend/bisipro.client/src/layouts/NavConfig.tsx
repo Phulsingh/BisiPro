@@ -554,7 +554,12 @@ export function NavConfig({
                     pathname === item.href ||
                     (
                       item.href !== "/dashboard" &&
-                      pathname.startsWith(`${item.href}/`)
+                      pathname.startsWith(`${item.href}/`) &&
+                      !navigationGroups.some((navGroup) => navGroup.items.some((other) =>
+                        other.href !== item.href &&
+                        other.href.startsWith(`${item.href}/`) &&
+                        (pathname === other.href || pathname.startsWith(`${other.href}/`))
+                      ))
                     )
 
 

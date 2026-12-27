@@ -1,6 +1,7 @@
 ﻿using BisiPro.Application.Filters;
 using BisiPro.Application.Interfaces.Repositories;
 using BisiPro.Contracts.Common;
+using BisiPro.Contracts.DTO_s.Groups;
 using BisiPro.Domain.Entities;
 using BisiPro.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -20,59 +21,6 @@ namespace BisiPro.Infrastructure.Repositories
         {   
             await _context.GroupMembers.AddAsync(groupMember, cancellation);
         }
-
-        //public async Task<PagedResponse<GroupMember>> GetByAgentIdAsync(
-        //    Guid agentId,
-        //    GroupMemberFilter filter,
-        //    CancellationToken cancellationToken
-        //    )
-        //{
-        //    var query = _context.GroupMembers
-        //        .AsNoTracking()
-        //        .Include(x => x.User)
-        //        .Include(x => x.Group)
-        //        .Where(x => x.Group.AgentId == agentId);
-
-        //    // Name filter
-        //    if (!string.IsNullOrWhiteSpace(filter.Search))
-        //    {
-        //        query = query.Where(x =>
-        //            x.User.FirstName.Contains(filter.Search) ||
-        //            x.User.LastName.Contains(filter.Search));
-        //    }
-
-        //    // Group filter
-        //    if (filter.GroupId.HasValue)
-        //    {
-        //        query = query.Where(x =>
-        //            x.GroupId == filter.GroupId.Value);
-        //    }
-
-        //    // IsActive filter
-        //    if (filter.IsActive.HasValue)
-        //    {
-        //        query = query.Where(x =>
-        //            x.IsActive == filter.IsActive.Value);
-        //    }
-
-        //    // Total records before pagination
-        //    var totalCount = await query.CountAsync(
-        //     cancellationToken);
-
-        //    var members = await query
-        //          .OrderBy(x => x.User.FirstName)
-        //          .Skip((filter.PageNumber - 1) * filter.PageSize)
-        //          .Take(filter.PageSize)
-        //          .ToListAsync(cancellationToken);
-
-        //    return new PagedResponse<GroupMember>
-        //    {
-        //        Data = members,
-        //        PageNumber = filter.PageNumber,
-        //        PageSize = filter.PageSize,
-        //        TotalCount = totalCount
-        //    };
-        //}
 
         public async Task<GroupMember?> GetByGroupAndUserAsync(
      Guid groupId,
@@ -100,6 +48,118 @@ namespace BisiPro.Infrastructure.Repositories
                 .Include(x => x.User)
                 .Include(x => x.Group)
                 .FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
+        }
+
+
+        public async Task<PagedResponse<MyGroupResponse>> GetMyGroupsAsync(
+        Guid userId,
+        MyGroupFilterRequest filter,
+        CancellationToken cancellationToken)
+        {
+            // 1. Get Only Logged-in User Memberships
+
+            var query = _context.GroupMembers
+                .AsNoTracking()
+                .Where(x => x.UserId == userId);
+
+            // 2. Search Filter
+
+            if (!string.IsNullOrWhiteSpace(filter.Search))
+            {
+                var search = filter.Search.Trim();
+
+                query = query.Where(x =>
+                    x.Group.GroupName.Contains(search));
+            }
+
+            // 3. Active / Inactive Filter
+
+            if (filter.IsActive.HasValue)
+            {
+                var isActive = filter.IsActive.Value;
+
+                query = query.Where(x =>
+                    (x.IsActive && x.Group.IsActive) == isActive);
+            }
+
+            // 4. Bisi Type Filter
+
+            if (filter.BisiType.HasValue)
+            {
+                query = query.Where(x =>
+                    x.Group.BisiType == filter.BisiType.Value);
+            }
+
+            // 5. Pagination
+
+            var pageNumber = Math.Max(1, filter.PageNumber);
+
+            var pageSize = Math.Clamp(filter.PageSize, 1, 100);
+
+            var totalCount = await query.CountAsync(
+                cancellationToken);
+
+            // 6. Get My Groups
+
+            var data = await query
+                .OrderByDescending(x => x.JoinedDate)
+                .ThenBy(x => x.Id)
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize)
+                .Select(x => new MyGroupResponse
+                {
+                    GroupMemberId = x.Id,
+
+                    GroupId = x.GroupId,
+
+                    GroupName = x.Group.GroupName,
+
+                    Description = x.Group.Description,
+
+                    BisiType = x.Group.BisiType,
+
+                    MonthlyAmount = x.Group.MonthlyAmount,
+
+                    PayableAmount = x.PayableAmount,
+
+                    TotalMembers = x.Group.TotalMembers,
+
+                    JoinedMembers = x.Group.Members
+                        .Count(m => m.IsActive),
+
+                    DurationInMonths = x.Group.DurationInMonths,
+
+                    CollectionDay = x.Group.CollectionDay,
+
+                    StartDate = x.Group.StartDate,
+
+                    EndDate = x.Group.EndDate,
+
+                    JoinedDate = x.JoinedDate,
+
+                    ExitDate = x.ExitDate,
+
+                    IsGroupActive = x.Group.IsActive,
+
+                    IsMembershipActive = x.IsActive
+                })
+                .ToListAsync(cancellationToken);
+
+            // 7. Return Paginated Response
+
+            return new PagedResponse<MyGroupResponse>
+            {
+                PageNumber = pageNumber,
+
+                PageSize = pageSize,
+
+                TotalCount = totalCount,
+
+                TotalPages = (int)Math.Ceiling(
+                    totalCount / (double)pageSize),
+
+                Data = data
+            };
         }
 
         public async Task SaveChangesAsync(

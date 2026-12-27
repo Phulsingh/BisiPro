@@ -31,6 +31,37 @@ export type GroupDropdownItem = {
   groupName: string
 }
 
+/** A group membership returned by GET /api/Group/my-groups. */
+export type MyGroup = {
+  groupMemberId: string
+  groupId: string
+  groupName: string
+  description: string | null
+  bisiType: BisiType
+  monthlyAmount: number
+  payableAmount: number
+  totalMembers: number
+  joinedMembers: number
+  durationInMonths: number
+  collectionDay: number
+  auctionDay: number
+  startDate: string
+  endDate: string | null
+  joinedDate: string
+  exitDate: string | null
+  isGroupActive: boolean
+  isMembershipActive: boolean
+  isActive: boolean
+}
+
+export type MyGroupsQueryParams = {
+  pageNumber?: number
+  pageSize?: number
+  search?: string
+  isActive?: boolean
+  bisiType?: BisiType
+}
+
 export type GroupQueryParams = {
   search?: string
   pageNumber?: number
@@ -73,6 +104,18 @@ export type GroupDropdownResponse = ApiResponse<GroupDropdownItem[]>
 export type JoinGroupResponse = ApiResponse<boolean>
 
 export const groupService = {
+  getMyGroups(params: MyGroupsQueryParams = {}) {
+    return apiService.get<ApiResponse<PagedResponse<MyGroup>>>("Group/my-groups", {
+      params: {
+        PageNumber: params.pageNumber,
+        PageSize: params.pageSize,
+        Search: params.search,
+        IsActive: params.isActive,
+        BisiType: params.bisiType,
+      },
+    })
+  },
+
   getGroups(params: GroupQueryParams = {}) {
     return apiService.get<GroupListResponse>("Group", {
       params,

@@ -1,6 +1,7 @@
-﻿using BisiPro.Contracts.Common;
+﻿using BisiPro.Application.Filters;
+using BisiPro.Contracts.Common;
+using BisiPro.Contracts.DTO_s.Groups;
 using BisiPro.Domain.Entities;
-using BisiPro.Application.Filters;
 
 namespace BisiPro.Application.Interfaces.Repositories
 {
@@ -28,6 +29,11 @@ namespace BisiPro.Application.Interfaces.Repositories
         Task AddAsync(
            GroupMember groupMember,
            CancellationToken cancellationToken);
+        // New Method
+        Task<PagedResponse<MyGroupResponse>> GetMyGroupsAsync(
+            Guid userId,
+            MyGroupFilterRequest filter,
+            CancellationToken cancellationToken);
 
         Task SaveChangesAsync(
            CancellationToken cancellationToken);
