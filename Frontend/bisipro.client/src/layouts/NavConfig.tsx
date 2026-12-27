@@ -15,6 +15,7 @@ import {
   ShieldCheck,
   Trophy,
   UserRound,
+  UserPlus,
   UsersRound,
   WalletCards,
 } from "lucide-react"
@@ -80,6 +81,11 @@ export const adminNavigationGroups: NavigationGroup[] = [
         title: "Agents",
         href: "/agents",
         icon: UserRound,
+      },
+      {
+        title: "Join Requests",
+        href: "/join-requests",
+        icon: UserPlus,
       },
     ],
   },

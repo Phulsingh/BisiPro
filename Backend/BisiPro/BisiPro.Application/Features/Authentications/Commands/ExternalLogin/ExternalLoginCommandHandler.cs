@@ -4,6 +4,7 @@ using BisiPro.Contracts.Authentication;
 using BisiPro.Contracts.Common;
 using MediatR;
 using BisiPro.Domain.Entities;
+using BisiPro.Domain.Enums;
 
 namespace BisiPro.Application.Features.Authentications.Commands.ExternalLogin
 {
@@ -172,6 +173,8 @@ namespace BisiPro.Application.Features.Authentications.Commands.ExternalLogin
                     PasswordHash = string.Empty,
 
                     IsActive = true,
+
+                    KycStatus = KycStatus.Pending,
 
                     RoleId = memberRole.Id,
 

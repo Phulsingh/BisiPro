@@ -137,7 +137,6 @@ const GroupDetailsPage = () => {
   const [assignmentError, setAssignmentError] = useState<string | null>(null);
   const [assignmentNotice, setAssignmentNotice] = useState<string | null>(null);
   const [joiningGroup, setJoiningGroup] = useState(false);
-  const [joinRequestSubmitted, setJoinRequestSubmitted] = useState(false);
   const [joinError, setJoinError] = useState<string | null>(null);
   const [joinNotice, setJoinNotice] = useState<string | null>(null);
   const [editDialogOpen, setEditDialogOpen] = useState(false);
@@ -248,7 +247,7 @@ const GroupDetailsPage = () => {
   };
 
   const requestToJoinGroup = async () => {
-    if (!group || joiningGroup || joinRequestSubmitted) return;
+    if (!group || joiningGroup || group.isRequested) return;
 
     try {
       setJoiningGroup(true);
@@ -263,7 +262,11 @@ const GroupDetailsPage = () => {
         return;
       }
 
-      setJoinRequestSubmitted(true);
+      setGroup((currentGroup) =>
+        currentGroup
+          ? { ...currentGroup, isRequested: true }
+          : currentGroup,
+      );
       setJoinNotice("Your request to join this group has been sent.");
     } catch (err: any) {
       console.error("Error requesting to join group:", err);
@@ -415,7 +418,7 @@ const GroupDetailsPage = () => {
             {isUser && (
               <Button
                 onClick={requestToJoinGroup}
-                disabled={joiningGroup || joinRequestSubmitted}
+                disabled={joiningGroup || group.isRequested}
                 className="h-9 cursor-pointer gap-2 rounded-xl bg-[#078a76] px-3 font-semibold text-white hover:bg-[#056c5c] disabled:cursor-not-allowed"
               >
                 {joiningGroup ? (
@@ -425,7 +428,7 @@ const GroupDetailsPage = () => {
                 )}
                 {joiningGroup
                   ? "Sending..."
-                  : joinRequestSubmitted
+                  : group.isRequested
                     ? "Request sent"
                     : "Join Group"}
               </Button>
