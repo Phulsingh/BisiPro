@@ -9,7 +9,7 @@ const LoginPage = () => {
   const isRegisterPage = pathname === "/register"
 
   return (
-    <main className="min-h-screen bg-[#f5f7f3] text-[#183630] selection:bg-[#b9e4d8]">
+    <main className="min-h-screen bg-canvas text-ink selection:bg-mint">
       <div className="grid min-h-screen xl:grid-cols-[minmax(420px,0.9fr)_minmax(520px,1.1fr)]">
         <aside className="relative hidden overflow-hidden bg-[#183f37] p-10 text-[#f5f7f3] xl:flex xl:flex-col xl:justify-between 2xl:p-14">
           <div className="absolute inset-y-0 right-0 w-px bg-white/10" />
@@ -44,12 +44,12 @@ const LoginPage = () => {
         </aside>
 
         <section className="relative flex min-h-screen items-center justify-center overflow-hidden px-6 py-12 sm:px-10 lg:px-16">
-          <div className="absolute top-0 right-0 h-48 w-48 rounded-bl-[7rem] bg-[#e2f1df]" />
-          <div className="absolute top-7 right-8 text-[0.65rem] font-bold tracking-[0.18em] text-[#528277] uppercase sm:right-12">Secure workspace</div>
+          <div className="absolute top-0 right-0 h-48 w-48 rounded-bl-[7rem] bg-tint" />
+          <div className="absolute top-7 right-8 text-[0.65rem] font-bold tracking-[0.18em] text-[#528277] dark:text-ink-muted uppercase sm:right-12">Secure workspace</div>
 
           <a href="#" className="absolute top-7 left-6 flex items-center gap-2 xl:hidden" aria-label="BisiPro home">
-            <span className="flex size-9 items-center justify-center rounded-lg bg-[#183f37] text-[#d9f0c9]"><Landmark className="size-4" /></span>
-            <span className="text-lg font-bold tracking-[-0.04em] text-[#183630]">BisiPro</span>
+            <span className="flex size-9 items-center justify-center rounded-lg bg-forest text-forest-foreground"><Landmark className="size-4" /></span>
+            <span className="text-lg font-bold tracking-[-0.04em] text-ink">BisiPro</span>
           </a>
           {isRegisterPage ? <RegisterForm className="relative z-10" /> : <LoginForm className="relative z-10" />}
         </section>

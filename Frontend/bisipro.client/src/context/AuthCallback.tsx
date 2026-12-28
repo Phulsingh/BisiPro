@@ -37,7 +37,7 @@ export function AuthCallback() {
   return (
     <div className="flex min-h-screen items-center justify-center">
       <div className="text-center">
-        <p className="text-sm text-[#60736c]">
+        <p className="text-sm text-ink-muted">
           Signing you in...
         </p>
       </div>

@@ -34,13 +34,13 @@ const InfoRow = ({
   title?: string
 }) => (
   <div className="flex items-start gap-3">
-    <span className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-[#cedbd3] bg-[#f5f7f3] text-[#078a76]">
+    <span className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-border bg-canvas text-teal">
       <Icon className="size-4" />
     </span>
     <div className="min-w-0">
-      <span className="block text-xs font-medium text-[#788b83]">{label}</span>
+      <span className="block text-xs font-medium text-ink-subtle">{label}</span>
       <span
-        className="block truncate text-sm font-semibold text-[#183630]"
+        className="block truncate text-sm font-semibold text-ink"
         title={title ?? (typeof value === "string" ? value : undefined)}
       >
         {value}
@@ -61,15 +61,15 @@ const StatCard = ({
   value: React.ReactNode
   accent?: boolean
 }) => (
-  <div className="rounded-xl border border-brand bg-white p-4 shadow-sm">
-    <div className="flex items-center gap-2 text-xs font-medium text-[#788b83]">
+  <div className="rounded-xl border border-brand bg-surface p-4 shadow-sm">
+    <div className="flex items-center gap-2 text-xs font-medium text-ink-subtle">
       <Icon className="size-3.5" />
       <span>{label}</span>
     </div>
     <div
       className={cn(
         "mt-2 text-lg font-bold tracking-tight",
-        accent ? "text-[#056c5c]" : "text-brand-ink"
+        accent ? "text-teal-strong" : "text-brand-ink"
       )}
     >
       {value}
@@ -79,8 +79,8 @@ const StatCard = ({
 
 const StatusPill = ({ isActive }: { isActive: boolean }) =>
   isActive ? (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#c3e4ba]/30 bg-[#e2f1df] px-2.5 py-0.5 text-xs font-bold text-[#056c5c]">
-      <span className="size-1.5 rounded-full bg-[#078a76] animate-pulse" />
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-leaf/30 bg-tint px-2.5 py-0.5 text-xs font-bold text-teal-strong">
+      <span className="size-1.5 rounded-full bg-primary animate-pulse" />
       <span>Active</span>
     </span>
   ) : (
@@ -147,7 +147,7 @@ const GroupMemberDetails = () => {
       <Button
         variant="ghost"
         onClick={handleBack}
-        className="-ml-2 cursor-pointer flex h-9 items-center gap-1.5 rounded-xl px-2 text-[#60736c] hover:bg-[#e2f1df] hover:text-[#078a76]"
+        className="-ml-2 cursor-pointer flex h-9 items-center gap-1.5 rounded-xl px-2 text-ink-muted hover:bg-tint hover:text-teal"
       >
         <ArrowLeft className="size-4" />
         <span>Back to Group Members</span>
@@ -162,7 +162,7 @@ const GroupMemberDetails = () => {
           <Button
             onClick={fetchUser}
             variant="outline"
-            className="mt-4 flex items-center gap-2 rounded-xl border-red-200 bg-white text-red-800 hover:bg-red-50"
+            className="mt-4 flex items-center gap-2 rounded-xl border-red-200 bg-surface text-red-800 hover:bg-red-50"
           >
             <RefreshCw className="size-4" />
             <span>Try Again</span>
@@ -171,7 +171,7 @@ const GroupMemberDetails = () => {
       ) : loading ? (
         /* Loading Skeleton State */
         <div className="space-y-6">
-          <div className="rounded-xl border border-brand bg-white p-6 shadow-sm">
+          <div className="rounded-xl border border-brand bg-surface p-6 shadow-sm">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-4">
                 <Skeleton className="size-16 rounded-full" />
@@ -186,7 +186,7 @@ const GroupMemberDetails = () => {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {[...Array(4)].map((_, idx) => (
-              <div key={idx} className="space-y-2 rounded-xl border border-brand bg-white p-4 shadow-sm">
+              <div key={idx} className="space-y-2 rounded-xl border border-brand bg-surface p-4 shadow-sm">
                 <Skeleton className="h-3 w-24" />
                 <Skeleton className="h-6 w-28" />
               </div>
@@ -194,7 +194,7 @@ const GroupMemberDetails = () => {
           </div>
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-            <div className="space-y-4 rounded-xl border border-brand bg-white p-6 shadow-sm lg:col-span-2">
+            <div className="space-y-4 rounded-xl border border-brand bg-surface p-6 shadow-sm lg:col-span-2">
               <Skeleton className="h-5 w-40" />
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 {[...Array(6)].map((_, idx) => (
@@ -208,7 +208,7 @@ const GroupMemberDetails = () => {
                 ))}
               </div>
             </div>
-            <div className="space-y-4 rounded-xl border border-brand bg-white p-6 shadow-sm">
+            <div className="space-y-4 rounded-xl border border-brand bg-surface p-6 shadow-sm">
               <Skeleton className="h-5 w-32" />
               {[...Array(3)].map((_, idx) => (
                 <Skeleton key={idx} className="h-14 w-full rounded-xl" />
@@ -218,19 +218,19 @@ const GroupMemberDetails = () => {
         </div>
       ) : !user ? (
         /* Empty State */
-        <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#cedbd3] bg-white p-12 text-center shadow-sm">
-          <div className="mb-4 flex size-14 items-center justify-center rounded-full bg-[#f5f7f3] text-[#078a76]">
+        <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-surface p-12 text-center shadow-sm">
+          <div className="mb-4 flex size-14 items-center justify-center rounded-full bg-canvas text-teal">
             <UserRound className="size-7" />
           </div>
           <h3 className="text-lg font-bold text-brand-ink">Member not found</h3>
-          <p className="mt-1 max-w-sm text-sm text-[#60736c]">
+          <p className="mt-1 max-w-sm text-sm text-ink-muted">
             We couldn't find a profile for this member. They may have been removed from the
             workspace.
           </p>
           <Button
             onClick={handleBack}
             variant="outline"
-            className="mt-6 rounded-xl border-[#cedbd3] px-4 text-[#078a76] hover:bg-[#e2f1df]"
+            className="mt-6 rounded-xl border-border px-4 text-teal hover:bg-tint"
           >
             <ArrowLeft className="mr-2 size-4" />
             <span>Back to Group Members</span>
@@ -240,24 +240,24 @@ const GroupMemberDetails = () => {
         /* Data Display States */
         <div className="space-y-6">
           {/* Profile Header Card */}
-          <div className="rounded-xl border border-brand bg-white p-6 shadow-sm">
+          <div className="rounded-xl border border-brand bg-surface p-6 shadow-sm">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex min-w-0 items-center gap-4">
-                <span className="flex size-16 shrink-0 items-center justify-center rounded-full border border-[#c3e4ba]/40 bg-[#e2f1df]/70 text-lg font-bold text-[#056c5c]">
+                <span className="flex size-16 shrink-0 items-center justify-center rounded-full border border-leaf/40 bg-tint/70 text-lg font-bold text-teal-strong">
                   {getInitials(displayName)}
                 </span>
                 <div className="min-w-0">
                   <h1 className="truncate text-page-title font-bold tracking-tight text-brand-ink">
                     {displayName}
                   </h1>
-                  <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[#60736c]">
+                  <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-muted">
                     <span className="inline-flex items-center gap-1.5">
-                      <Phone className="size-3.5 text-[#788b83]" />
+                      <Phone className="size-3.5 text-ink-subtle" />
                       {phoneNumber}
                     </span>
                     {user.email && (
                       <span className="inline-flex min-w-0 items-center gap-1.5" title={user.email}>
-                        <Mail className="size-3.5 shrink-0 text-[#788b83]" />
+                        <Mail className="size-3.5 shrink-0 text-ink-subtle" />
                         <span className="truncate">{user.email}</span>
                       </span>
                     )}
@@ -266,7 +266,7 @@ const GroupMemberDetails = () => {
               </div>
               <div className="flex flex-wrap items-center gap-2 sm:self-start">
                 <StatusPill isActive={isActive} />
-                <span className="inline-flex items-center gap-1.5 rounded-xl border border-[#cedbd3] bg-white px-3 py-2 text-xs font-semibold text-[#29463f]">
+                <span className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-2 text-xs font-semibold text-ink-soft">
                   <Users className="size-3.5" />
                   <span>{user.groups?.length ?? 0} Groups</span>
                 </span>
@@ -301,12 +301,12 @@ const GroupMemberDetails = () => {
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             {/* Personal Information Card */}
-            <div className="rounded-xl border border-brand bg-white p-6 shadow-sm lg:col-span-2">
+            <div className="rounded-xl border border-brand bg-surface p-6 shadow-sm lg:col-span-2">
               <div className="flex items-center justify-between">
                 <h2 className="text-base font-bold text-brand-ink">Personal Information</h2>
-                <span className="text-xs text-[#788b83]">Profile details</span>
+                <span className="text-xs text-ink-subtle">Profile details</span>
               </div>
-              <div className="mt-4 h-px bg-[#d9e2dc]" />
+              <div className="mt-4 h-px bg-border-soft" />
 
               <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <InfoRow icon={UserRound} label="First Name" value={user.firstName || "-"} />
@@ -328,7 +328,7 @@ const GroupMemberDetails = () => {
 
               {member && (
                 <>
-                  <div className="mt-6 h-px bg-[#d9e2dc]" />
+                  <div className="mt-6 h-px bg-border-soft" />
                   <h3 className="mt-5 text-sm font-bold text-brand-ink">Membership Details</h3>
                   <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <InfoRow
@@ -358,14 +358,14 @@ const GroupMemberDetails = () => {
             </div>
 
             {/* Enrolled Groups Card */}
-            <div className="rounded-xl border border-brand bg-white p-6 shadow-sm">
+            <div className="rounded-xl border border-brand bg-surface p-6 shadow-sm">
               <div className="flex items-center justify-between">
                 <h2 className="text-base font-bold text-brand-ink">Enrolled Groups</h2>
-                <span className="inline-flex items-center rounded-full border border-[#c3e4ba]/40 bg-[#e2f1df]/60 px-2.5 py-0.5 text-[10px] font-bold text-[#056c5c]">
+                <span className="inline-flex items-center rounded-full border border-leaf/40 bg-tint/60 px-2.5 py-0.5 text-[10px] font-bold text-teal-strong">
                   {user.groups?.length ?? 0}
                 </span>
               </div>
-              <div className="mt-4 h-px bg-[#d9e2dc]" />
+              <div className="mt-4 h-px bg-border-soft" />
 
               {user.groups && user.groups.length > 0 ? (
                 <ul className="mt-4 space-y-2">
@@ -378,21 +378,21 @@ const GroupMemberDetails = () => {
                           className={cn(
                             "flex items-center gap-3 rounded-xl border p-3 transition-colors",
                             isCurrent
-                              ? "border-[#078a76]/40 bg-[#e2f1df]/50"
-                              : "border-[#cedbd3] bg-white hover:bg-[#f5f7f3]/60"
+                              ? "border-teal/40 bg-tint/50"
+                              : "border-border bg-surface hover:bg-canvas/60"
                           )}
                         >
-                          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-[#cedbd3] bg-[#f5f7f3] text-[#078a76]">
+                          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-border bg-canvas text-teal">
                             <Users className="size-4" />
                           </span>
                           <div className="min-w-0">
                             <span
-                              className="block truncate text-sm font-semibold text-[#183630]"
+                              className="block truncate text-sm font-semibold text-ink"
                               title={group.groupName}
                             >
                               {group.groupName}
                             </span>
-                            <span className="block text-xs text-[#788b83]">
+                            <span className="block text-xs text-ink-subtle">
                               {isCurrent ? "Current membership" : "Enrolled"}
                             </span>
                           </div>
@@ -402,12 +402,12 @@ const GroupMemberDetails = () => {
                   })}
                 </ul>
               ) : (
-                <div className="mt-6 flex flex-col items-center justify-center rounded-xl border border-dashed border-[#cedbd3] bg-[#f5f7f3]/40 p-6 text-center">
-                  <div className="mb-2 flex size-10 items-center justify-center rounded-full border border-[#cedbd3] bg-white text-[#078a76]">
+                <div className="mt-6 flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-canvas/40 p-6 text-center">
+                  <div className="mb-2 flex size-10 items-center justify-center rounded-full border border-border bg-surface text-teal">
                     <Users className="size-5" />
                   </div>
                   <p className="text-sm font-semibold text-brand-ink">No groups yet</p>
-                  <p className="mt-1 text-xs text-[#60736c]">
+                  <p className="mt-1 text-xs text-ink-muted">
                     This member is not enrolled in any savings group.
                   </p>
                 </div>

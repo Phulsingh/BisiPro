@@ -47,8 +47,8 @@ export function KycImage({ documentId, alt, className, onLoadedChange }: KycImag
 
   if (failed) {
     return (
-      <div className={cn("flex h-56 flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-[#cedbd3] bg-[#f5f7f3]/40 text-sm text-[#60736c]", className)} role="alert">
-        <ImageOff className="size-6 text-[#788b83]" />
+      <div className={cn("flex h-56 flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border bg-canvas/40 text-sm text-ink-muted", className)} role="alert">
+        <ImageOff className="size-6 text-ink-subtle" />
         The image could not be loaded.
       </div>
     )
@@ -62,7 +62,7 @@ export function KycImage({ documentId, alt, className, onLoadedChange }: KycImag
       alt={alt}
       onLoad={() => onLoadedChange?.(true)}
       onError={() => { setFailed(true); onLoadedChange?.(false) }}
-      className={cn("max-h-96 w-full rounded-xl border border-[#cedbd3] bg-[#f5f7f3] object-contain", className)}
+      className={cn("max-h-96 w-full rounded-xl border border-border bg-canvas object-contain", className)}
     />
   )
 }

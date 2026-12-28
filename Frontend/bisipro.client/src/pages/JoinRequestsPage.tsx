@@ -67,7 +67,7 @@ const getStatusDetails = (status: number) => {
     case JoinRequestStatus.Pending:
       return { label: "Pending", className: "border-amber-200 bg-amber-50 text-amber-700", icon: Clock3 }
     case JoinRequestStatus.Approved:
-      return { label: "Approved", className: "border-[#c3e4ba]/50 bg-[#e2f1df] text-[#056c5c]", icon: CheckCircle2 }
+      return { label: "Approved", className: "border-leaf/50 bg-tint text-teal-strong", icon: CheckCircle2 }
     case JoinRequestStatus.Rejected:
       return { label: "Rejected", className: "border-red-200 bg-red-50 text-red-700", icon: XCircle }
     case JoinRequestStatus.Cancelled:
@@ -113,7 +113,7 @@ const KycBadge = ({ status }: { status: KycStatus }) => {
     <span
       className={cn(
         "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold",
-        isVerified && "border-[#c3e4ba]/50 bg-[#e2f1df] text-[#056c5c]",
+        isVerified && "border-leaf/50 bg-tint text-teal-strong",
         isNotStarted && "border-gray-200 bg-gray-100 text-gray-600",
         isRejected && "border-red-200 bg-red-50 text-red-700",
         !isVerified && !isNotStarted && !isRejected && "border-amber-200 bg-amber-50 text-amber-700"
@@ -262,8 +262,8 @@ const JoinRequestsPage = () => {
   }
 
   const renderSortIcon = (column: SortColumn) => {
-    if (sortBy !== column) return <ArrowUpDown className="size-3.5 text-[#94a39d] opacity-50" />
-    return sortOrder === "asc" ? <ArrowUp className="size-3.5 text-[#078a76]" /> : <ArrowDown className="size-3.5 text-[#078a76]" />
+    if (sortBy !== column) return <ArrowUpDown className="size-3.5 text-ink-faint opacity-50" />
+    return sortOrder === "asc" ? <ArrowUp className="size-3.5 text-teal" /> : <ArrowDown className="size-3.5 text-teal" />
   }
 
   const handleApprove = async (request: JoinRequest) => {
@@ -342,10 +342,10 @@ const JoinRequestsPage = () => {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-page-title font-bold tracking-tight text-brand-ink">Join Requests</h1>
-          <p className="mt-1 text-sm text-[#60736c]">Review requests from people who want to join your savings groups.</p>
+          <p className="mt-1 text-sm text-ink-muted">Review requests from people who want to join your savings groups.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2 sm:self-center">
-          <span className="inline-flex items-center gap-1.5 rounded-xl border border-[#c3e4ba]/40 bg-[#e2f1df]/60 px-3 py-2 text-xs font-semibold text-[#056c5c]">
+          <span className="inline-flex items-center gap-1.5 rounded-xl border border-leaf/40 bg-tint/60 px-3 py-2 text-xs font-semibold text-teal-strong">
             <UserPlus className="size-3.5" />
             <span>{totalCount} total</span>
           </span>
@@ -356,14 +356,14 @@ const JoinRequestsPage = () => {
         </div>
       </div>
 
-      <div className="rounded-xl border border-brand bg-white p-4 shadow-sm">
+      <div className="rounded-xl border border-brand bg-surface p-4 shadow-sm">
         <div className="flex flex-col gap-3 md:flex-row md:items-center">
           <div className="relative flex-1">
-            <Search className="pointer-events-none absolute top-3 left-3 size-4 text-[#788b83]" />
+            <Search className="pointer-events-none absolute top-3 left-3 size-4 text-ink-subtle" />
             <Input
               type="search"
               placeholder="Search by name, email, or phone number..."
-              className="h-10 w-full rounded-xl border-[#cedbd3] bg-[#f5f7f3]/50 pl-9 text-[#183630] placeholder:text-[#788b83] focus:bg-white"
+              className="h-10 w-full rounded-xl border-border bg-canvas/50 pl-9 text-ink placeholder:text-ink-subtle focus:bg-surface"
               value={search}
               onChange={(event) => {
                 setSearch(event.target.value)
@@ -371,7 +371,7 @@ const JoinRequestsPage = () => {
               }}
             />
             {search && (
-              <button type="button" onClick={() => setSearch("")} className="absolute top-3 right-3 text-[#788b83] transition-colors hover:text-[#183630]" aria-label="Clear join-request search">
+              <button type="button" onClick={() => setSearch("")} className="absolute top-3 right-3 text-ink-subtle transition-colors hover:text-ink" aria-label="Clear join-request search">
                 <X className="size-4" />
               </button>
             )}
@@ -388,7 +388,7 @@ const JoinRequestsPage = () => {
           </FilterSelect>
 
           {hasFilters && (
-            <Button variant="ghost" onClick={resetFilters} className="h-10 rounded-xl px-3 text-[#078a76] hover:bg-[#e2f1df] hover:text-[#056c5c]">
+            <Button variant="ghost" onClick={resetFilters} className="h-10 rounded-xl px-3 text-teal hover:bg-tint hover:text-teal-strong">
               <RotateCcw className="size-4" />
               Reset
             </Button>
@@ -397,7 +397,7 @@ const JoinRequestsPage = () => {
       </div>
 
       {actionNotice && (
-        <div className="flex items-center gap-2 rounded-xl border border-[#c3e4ba] bg-[#e2f1df]/70 px-4 py-3 text-sm font-medium text-[#056c5c]" role="status">
+        <div className="flex items-center gap-2 rounded-xl border border-leaf bg-tint/70 px-4 py-3 text-sm font-medium text-teal-strong" role="status">
           <CheckCircle2 className="size-4" />
           {actionNotice}
         </div>
@@ -418,9 +418,9 @@ const JoinRequestsPage = () => {
         <EmptyState hasFilters={hasFilters} onReset={resetFilters} />
       ) : (
         <div className="space-y-4">
-          <div className="hidden overflow-hidden rounded-xl border border-brand bg-white shadow-sm lg:block">
+          <div className="hidden overflow-hidden rounded-xl border border-brand bg-surface shadow-sm lg:block">
             <Table>
-              <TableHeader className="bg-[#f5f7f3]/50">
+              <TableHeader className="bg-canvas/50">
                 <TableRow>
                   <SortableHead label="Applicant" column="fullName" icon={renderSortIcon("fullName")} onSort={handleSort} className="w-[260px]" />
                   <SortableHead label="Group" column="groupName" icon={renderSortIcon("groupName")} onSort={handleSort} />
@@ -430,7 +430,7 @@ const JoinRequestsPage = () => {
                   <TableHead className="w-[180px] font-semibold text-brand-ink">Actions</TableHead>
                 </TableRow>
               </TableHeader>
-              <TableBody className="divide-y divide-[#d9e2dc]">
+              <TableBody className="divide-y divide-border-soft">
                 {sortedRequests.map((request) => <RequestRow key={request.id} request={request} actionRequestId={actionRequestId} onApprove={handleApprove} onReject={openRejectDialog} />)}
               </TableBody>
             </Table>
@@ -440,16 +440,16 @@ const JoinRequestsPage = () => {
             {sortedRequests.map((request) => <RequestCard key={request.id} request={request} actionRequestId={actionRequestId} onApprove={handleApprove} onReject={openRejectDialog} />)}
           </div>
 
-          <div className="flex flex-col gap-4 rounded-xl border border-brand bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap items-center gap-4 text-xs text-[#60736c] sm:text-sm">
+          <div className="flex flex-col gap-4 rounded-xl border border-brand bg-surface p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-wrap items-center gap-4 text-xs text-ink-muted sm:text-sm">
               <span>Showing <span className="font-semibold text-brand-ink">{(pageNumber - 1) * pageSize + 1}</span> to <span className="font-semibold text-brand-ink">{Math.min(pageNumber * pageSize, totalCount)}</span> of <span className="font-semibold text-brand-ink">{totalCount}</span> requests</span>
               <label className="flex items-center gap-2">
                 Rows per page:
                 <span className="relative">
-                  <select className="h-8 cursor-pointer appearance-none rounded-lg border border-[#cedbd3] bg-[#f5f7f3]/50 py-0.5 pr-6 pl-2 text-xs text-[#183630] outline-none" value={pageSize} onChange={(event) => { setPageSize(Number(event.target.value)); setPageNumber(1) }}>
+                  <select className="h-8 cursor-pointer appearance-none rounded-lg border border-border bg-canvas/50 py-0.5 pr-6 pl-2 text-xs text-ink outline-none" value={pageSize} onChange={(event) => { setPageSize(Number(event.target.value)); setPageNumber(1) }}>
                     <option value={5}>5</option><option value={10}>10</option><option value={20}>20</option><option value={50}>50</option>
                   </select>
-                  <ChevronDown className="pointer-events-none absolute top-2 right-1.5 size-3.5 text-[#788b83]" />
+                  <ChevronDown className="pointer-events-none absolute top-2 right-1.5 size-3.5 text-ink-subtle" />
                 </span>
               </label>
             </div>
@@ -466,14 +466,14 @@ const JoinRequestsPage = () => {
 
       <Dialog open={Boolean(requestToReject)} onOpenChange={(open) => { if (!open) closeRejectDialog() }}>
         <DialogContent showCloseButton={!actionRequestId} className="gap-0 overflow-hidden p-0 sm:max-w-md">
-          <DialogHeader className="border-b border-[#e4ebe6] px-6 pt-6 pb-5">
-            <DialogTitle className="text-lg font-bold text-[#183630]">Reject join request</DialogTitle>
-            <DialogDescription className="leading-5 text-[#60736c]">
+          <DialogHeader className="border-b border-border-faint px-6 pt-6 pb-5">
+            <DialogTitle className="text-lg font-bold text-ink">Reject join request</DialogTitle>
+            <DialogDescription className="leading-5 text-ink-muted">
               Tell {requestToReject?.fullName || "the applicant"} why their request cannot be approved.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-2 px-6 py-5">
-            <label htmlFor="rejection-reason" className="text-sm font-semibold text-[#29463f]">Rejection reason</label>
+            <label htmlFor="rejection-reason" className="text-sm font-semibold text-ink-soft">Rejection reason</label>
             <Textarea
               id="rejection-reason"
               value={rejectionReason}
@@ -484,9 +484,9 @@ const JoinRequestsPage = () => {
             />
             {rejectionError && <p className="text-sm font-medium text-red-600" role="alert">{rejectionError}</p>}
           </div>
-          <DialogFooter className="m-0 flex-row items-center justify-end gap-3 border-[#e4ebe6] bg-[#f8faf8] px-6 py-4">
-            <Button type="button" variant="outline" onClick={closeRejectDialog} disabled={Boolean(actionRequestId)} className="h-10 cursor-pointer rounded-xl border-[#cedbd3] px-4 text-[#29463f] hover:bg-[#edf3ee]">Cancel</Button>
-            <Button type="button" onClick={handleReject} disabled={Boolean(actionRequestId)} className="h-10 cursor-pointer gap-2 rounded-xl bg-red-600 px-4 font-semibold text-white hover:bg-red-700">
+          <DialogFooter className="m-0 flex-row items-center justify-end gap-3 border-border-faint bg-field px-6 py-4">
+            <Button type="button" variant="outline" onClick={closeRejectDialog} disabled={Boolean(actionRequestId)} className="h-10 cursor-pointer rounded-xl border-border px-4 text-ink-soft hover:bg-muted">Cancel</Button>
+            <Button type="button" onClick={handleReject} disabled={Boolean(actionRequestId)} className="h-10 cursor-pointer gap-2 rounded-xl bg-danger px-4 font-semibold text-white hover:bg-danger-hover">
               {actionRequestId && <RefreshCw className="size-4 animate-spin" />}
               {actionRequestId ? "Rejecting..." : "Reject request"}
             </Button>
@@ -500,16 +500,16 @@ const JoinRequestsPage = () => {
 function FilterSelect({ children, className, onChange, value }: { children: React.ReactNode; className?: string; onChange: (value: string) => void; value: string }) {
   return (
     <div className={cn("relative w-full", className)}>
-      <select className="h-10 w-full cursor-pointer appearance-none rounded-xl border border-[#cedbd3] bg-[#f5f7f3]/50 py-1.5 pr-9 pl-3 text-sm text-[#183630] outline-none transition-colors focus:border-ring focus:ring-3 focus:ring-ring/50 focus:bg-white" value={value} onChange={(event) => onChange(event.target.value)}>
+      <select className="h-10 w-full cursor-pointer appearance-none rounded-xl border border-border bg-canvas/50 py-1.5 pr-9 pl-3 text-sm text-ink outline-none transition-colors focus:border-ring focus:ring-3 focus:ring-ring/50 focus:bg-surface" value={value} onChange={(event) => onChange(event.target.value)}>
         {children}
       </select>
-      <ChevronDown className="pointer-events-none absolute top-3 right-3 size-4 text-[#788b83]" />
+      <ChevronDown className="pointer-events-none absolute top-3 right-3 size-4 text-ink-subtle" />
     </div>
   )
 }
 
 function SortableHead({ label, column, icon, onSort, className }: { label: string; column: SortColumn; icon: React.ReactNode; onSort: (column: SortColumn) => void; className?: string }) {
-  return <TableHead onClick={() => onSort(column)} className={cn("cursor-pointer font-semibold text-brand-ink transition-colors hover:bg-[#f5f7f3]/70", className)}><div className="flex items-center gap-1.5">{label}{icon}</div></TableHead>
+  return <TableHead onClick={() => onSort(column)} className={cn("cursor-pointer font-semibold text-brand-ink transition-colors hover:bg-canvas/70", className)}><div className="flex items-center gap-1.5">{label}{icon}</div></TableHead>
 }
 
 type RequestActionProps = {
@@ -521,11 +521,11 @@ type RequestActionProps = {
 
 function RequestRow({ request, actionRequestId, onApprove, onReject }: RequestActionProps) {
   return (
-    <TableRow className="transition-colors hover:bg-[#f5f7f3]/35">
+    <TableRow className="transition-colors hover:bg-canvas/35">
       <TableCell className="py-3.5"><Applicant request={request} /></TableCell>
-      <TableCell><span className="font-medium text-[#183630]">{request.groupName || "—"}</span></TableCell>
+      <TableCell><span className="font-medium text-ink">{request.groupName || "—"}</span></TableCell>
       <TableCell><KycBadge status={request.kycStatus} /></TableCell>
-      <TableCell className="text-[#60736c]">{formatDate(request.requestedAt)}</TableCell>
+      <TableCell className="text-ink-muted">{formatDate(request.requestedAt)}</TableCell>
       <TableCell><StatusBadge status={request.joinRequestStatus} /></TableCell>
       <TableCell><RequestActions request={request} actionRequestId={actionRequestId} onApprove={onApprove} onReject={onReject} /></TableCell>
     </TableRow>
@@ -533,7 +533,7 @@ function RequestRow({ request, actionRequestId, onApprove, onReject }: RequestAc
 }
 
 function RequestActions({ request, actionRequestId, onApprove, onReject }: RequestActionProps) {
-  if (request.joinRequestStatus !== JoinRequestStatus.Pending) return <span className="text-xs text-[#788b83]">No actions available</span>
+  if (request.joinRequestStatus !== JoinRequestStatus.Pending) return <span className="text-xs text-ink-subtle">No actions available</span>
 
   const isProcessing = actionRequestId === request.id
   const isKycCompleted = hasCompletedKyc(request.kycStatus)
@@ -547,7 +547,7 @@ function RequestActions({ request, actionRequestId, onApprove, onReject }: Reque
         onClick={() => onApprove(request)}
         disabled={isProcessing || isAnotherRequestProcessing || !isKycCompleted}
         title={isKycCompleted ? "Approve request" : "KYC must be completed before this request can be approved"}
-        className="h-8 cursor-pointer rounded-lg bg-[#078a76] px-2.5 text-xs font-semibold text-white hover:bg-[#056c5c]"
+        className="h-8 cursor-pointer rounded-lg bg-primary px-2.5 text-xs font-semibold text-white hover:bg-primary-hover"
       >
         {isProcessing ? <RefreshCw className="size-3.5 animate-spin" /> : <CheckCircle2 className="size-3.5" />}
         Approve
@@ -570,10 +570,10 @@ function RequestActions({ request, actionRequestId, onApprove, onReject }: Reque
 function Applicant({ request }: { request: JoinRequest }) {
   return (
     <div className="flex min-w-0 items-center gap-3">
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#e2f1df] text-xs font-bold text-[#056c5c]">{getInitials(request.fullName || "U")}</span>
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-tint text-xs font-bold text-teal-strong">{getInitials(request.fullName || "U")}</span>
       <div className="min-w-0">
-        <p className="truncate font-semibold text-[#183630]" title={request.fullName}>{request.fullName || "Unnamed applicant"}</p>
-        <div className="mt-0.5 flex max-w-52 items-center gap-2 text-xs text-[#788b83]">
+        <p className="truncate font-semibold text-ink" title={request.fullName}>{request.fullName || "Unnamed applicant"}</p>
+        <div className="mt-0.5 flex max-w-52 items-center gap-2 text-xs text-ink-subtle">
           <span className="flex min-w-0 items-center gap-1" title={request.email}><Mail className="size-3 shrink-0" /><span className="truncate">{request.email || "—"}</span></span>
           {request.phoneNumber && <span className="flex shrink-0 items-center gap-1"><Phone className="size-3" />{request.phoneNumber}</span>}
         </div>
@@ -584,12 +584,12 @@ function Applicant({ request }: { request: JoinRequest }) {
 
 function RequestCard({ request, actionRequestId, onApprove, onReject }: RequestActionProps) {
   return (
-    <article className="space-y-3 rounded-xl border border-[#cedbd3] bg-white p-4 shadow-sm">
+    <article className="space-y-3 rounded-xl border border-border bg-surface p-4 shadow-sm">
       <div className="flex items-start justify-between gap-3"><Applicant request={request} /><StatusBadge status={request.joinRequestStatus} /></div>
-      <div className="grid grid-cols-2 gap-x-4 gap-y-3 border-y border-[#d9e2dc] py-3 text-xs">
+      <div className="grid grid-cols-2 gap-x-4 gap-y-3 border-y border-border-soft py-3 text-xs">
         <MobileDetail label="Group" value={request.groupName || "—"} />
         <MobileDetail label="Requested" value={formatDate(request.requestedAt)} />
-        <div><p className="text-[#788b83]">KYC status</p><div className="mt-1"><KycBadge status={request.kycStatus} /></div></div>
+        <div><p className="text-ink-subtle">KYC status</p><div className="mt-1"><KycBadge status={request.kycStatus} /></div></div>
         <MobileDetail label="Account" value={request.isUserActive ? "Active" : "Inactive"} />
       </div>
       {request.rejectionReason && <p className="rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700">Reason: {request.rejectionReason}</p>}
@@ -599,19 +599,19 @@ function RequestCard({ request, actionRequestId, onApprove, onReject }: RequestA
 }
 
 function MobileDetail({ label, value }: { label: string; value: string }) {
-  return <div><p className="text-[#788b83]">{label}</p><p className="mt-0.5 truncate font-semibold text-[#183630]" title={value}>{value}</p></div>
+  return <div><p className="text-ink-subtle">{label}</p><p className="mt-0.5 truncate font-semibold text-ink" title={value}>{value}</p></div>
 }
 
 function LoadingState({ pageSize }: { pageSize: number }) {
-  return <div className="space-y-4"><div className="hidden overflow-hidden rounded-xl border border-brand bg-white shadow-sm lg:block"><Table><TableHeader className="bg-[#f5f7f3]/50"><TableRow>{Array.from({ length: 6 }, (_, index) => <TableHead key={index}><Skeleton className="h-4 w-20" /></TableHead>)}</TableRow></TableHeader><TableBody>{Array.from({ length: pageSize }, (_, index) => <TableRow key={index}>{Array.from({ length: 6 }, (_, cellIndex) => <TableCell key={cellIndex}><Skeleton className="h-5 w-24" /></TableCell>)}</TableRow>)}</TableBody></Table></div><div className="grid grid-cols-1 gap-4 lg:hidden">{Array.from({ length: 3 }, (_, index) => <div key={index} className="space-y-3 rounded-xl border border-[#cedbd3] bg-white p-4 shadow-sm"><Skeleton className="h-5 w-36" /><Skeleton className="h-4 w-full" /><Skeleton className="h-4 w-3/4" /></div>)}</div></div>
+  return <div className="space-y-4"><div className="hidden overflow-hidden rounded-xl border border-brand bg-surface shadow-sm lg:block"><Table><TableHeader className="bg-canvas/50"><TableRow>{Array.from({ length: 6 }, (_, index) => <TableHead key={index}><Skeleton className="h-4 w-20" /></TableHead>)}</TableRow></TableHeader><TableBody>{Array.from({ length: pageSize }, (_, index) => <TableRow key={index}>{Array.from({ length: 6 }, (_, cellIndex) => <TableCell key={cellIndex}><Skeleton className="h-5 w-24" /></TableCell>)}</TableRow>)}</TableBody></Table></div><div className="grid grid-cols-1 gap-4 lg:hidden">{Array.from({ length: 3 }, (_, index) => <div key={index} className="space-y-3 rounded-xl border border-border bg-surface p-4 shadow-sm"><Skeleton className="h-5 w-36" /><Skeleton className="h-4 w-full" /><Skeleton className="h-4 w-3/4" /></div>)}</div></div>
 }
 
 function FailureState({ error, onRetry }: { error: string; onRetry: () => void }) {
-  return <div className="flex flex-col items-center justify-center rounded-xl border border-red-200 bg-red-50/50 p-8 text-center text-red-800"><AlertTriangle className="mb-3 size-10 text-red-600" /><h2 className="text-lg font-bold">Failed to load join requests</h2><p className="mt-1 max-w-md text-sm text-red-700/80">{error}</p><Button onClick={onRetry} variant="outline" className="mt-4 rounded-xl border-red-200 bg-white text-red-800 hover:bg-red-50"><RefreshCw className="size-4" />Try again</Button></div>
+  return <div className="flex flex-col items-center justify-center rounded-xl border border-red-200 bg-red-50/50 p-8 text-center text-red-800"><AlertTriangle className="mb-3 size-10 text-red-600" /><h2 className="text-lg font-bold">Failed to load join requests</h2><p className="mt-1 max-w-md text-sm text-red-700/80">{error}</p><Button onClick={onRetry} variant="outline" className="mt-4 rounded-xl border-red-200 bg-surface text-red-800 hover:bg-red-50"><RefreshCw className="size-4" />Try again</Button></div>
 }
 
 function EmptyState({ hasFilters, onReset }: { hasFilters: boolean; onReset: () => void }) {
-  return <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#cedbd3] bg-white p-12 text-center shadow-sm"><div className="mb-4 flex size-14 items-center justify-center rounded-full bg-[#f5f7f3] text-[#078a76]"><Users className="size-7" /></div><h2 className="text-lg font-bold text-brand-ink">No join requests found</h2><p className="mt-1 max-w-sm text-sm text-[#60736c]">{hasFilters ? "No join requests match the current search or filters." : "There are no requests to join your groups yet."}</p>{hasFilters && <Button variant="outline" onClick={onReset} className="mt-6 rounded-xl border-[#cedbd3] text-[#078a76] hover:bg-[#e2f1df]"><RotateCcw className="size-4" />Reset filters</Button>}</div>
+  return <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-surface p-12 text-center shadow-sm"><div className="mb-4 flex size-14 items-center justify-center rounded-full bg-canvas text-teal"><Users className="size-7" /></div><h2 className="text-lg font-bold text-brand-ink">No join requests found</h2><p className="mt-1 max-w-sm text-sm text-ink-muted">{hasFilters ? "No join requests match the current search or filters." : "There are no requests to join your groups yet."}</p>{hasFilters && <Button variant="outline" onClick={onReset} className="mt-6 rounded-xl border-border text-teal hover:bg-tint"><RotateCcw className="size-4" />Reset filters</Button>}</div>
 }
 
 export default JoinRequestsPage

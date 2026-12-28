@@ -156,7 +156,7 @@ function FormField({
 }) {
     return (
         <div className="flex flex-col gap-1.5">
-            <label className="text-[11px] font-semibold uppercase tracking-wider text-[#29463f]">
+            <label className="text-[11px] font-semibold uppercase tracking-wider text-ink-soft">
                 {label}
                 {required && <span className="ml-0.5 text-red-500">*</span>}
             </label>
@@ -167,7 +167,7 @@ function FormField({
                     {error}
                 </p>
             ) : hint ? (
-                <p className="text-xs text-[#94a39d]">{hint}</p>
+                <p className="text-xs text-ink-faint">{hint}</p>
             ) : null}
         </div>
     )
@@ -184,25 +184,25 @@ function SectionHeading({
 }) {
     return (
         <div className="flex items-center gap-3">
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[#078a76]/10 text-[#078a76]">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-teal/10 text-teal">
                 {icon}
             </span>
             <div className="min-w-0">
-                <h3 className="text-sm font-bold leading-none text-[#183630]">{title}</h3>
-                {hint && <p className="mt-1 text-xs text-[#788b83]">{hint}</p>}
+                <h3 className="text-sm font-bold leading-none text-ink">{title}</h3>
+                {hint && <p className="mt-1 text-xs text-ink-subtle">{hint}</p>}
             </div>
-            <span className="h-px flex-1 bg-gradient-to-r from-[#d9e2dc] to-transparent" />
+            <span className="h-px flex-1 bg-gradient-to-r from-border-soft to-transparent" />
         </div>
     )
 }
 
 const inputClass = (error?: string) =>
     cn(
-        "h-11 w-full rounded-xl border bg-[#f8faf8] px-3.5 text-sm text-[#183630] outline-none transition-all placeholder:text-[#a7b4ae]",
-        "focus:border-[#078a76] focus:bg-white focus:ring-4 focus:ring-[#078a76]/15",
+        "h-11 w-full rounded-xl border bg-field px-3.5 text-sm text-ink outline-none transition-all placeholder:text-[#a7b4ae] dark:placeholder:text-ink-faint",
+        "focus:border-teal focus:bg-surface focus:ring-4 focus:ring-teal/15",
         error
             ? "border-red-300 bg-red-50/40 focus:border-red-400 focus:ring-red-200/60"
-            : "border-[#dbe5df] hover:border-[#b9e4d8]"
+            : "border-border-soft hover:border-mint"
     )
 
 // Row inside the left live-summary panel
@@ -377,7 +377,7 @@ export function CreateGroupDialog({
                 className={cn(
                     "flex w-full max-w-[calc(100%-1.5rem)] flex-col gap-0 overflow-hidden p-0",
                     "max-h-[92vh] sm:max-w-[860px] lg:max-w-[1060px]",
-                    "rounded-2xl border border-[#cedbd3] bg-white shadow-2xl shadow-[#183630]/10"
+                    "rounded-2xl border border-border bg-surface shadow-2xl shadow-[#183630]/10"
                 )}
                 showCloseButton={!submitting}
             >
@@ -435,16 +435,16 @@ export function CreateGroupDialog({
 
                     {/* ── Right form column ── */}
                     <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-                        <DialogHeader className="shrink-0 gap-0 border-b border-[#e4ebe6] bg-white px-6 py-5 sm:px-8">
+                        <DialogHeader className="shrink-0 gap-0 border-b border-border-faint bg-surface px-6 py-5 sm:px-8">
                             <div className="flex items-center gap-3">
-                                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#078a76]/10 lg:hidden">
-                                    <Users className="size-5 text-[#078a76]" />
+                                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-teal/10 lg:hidden">
+                                    <Users className="size-5 text-teal" />
                                 </div>
                                 <div className="min-w-0">
-                                    <DialogTitle className="text-xl font-bold leading-tight text-[#183630]">
+                                    <DialogTitle className="text-xl font-bold leading-tight text-ink">
                                         Group details
                                     </DialogTitle>
-                                    <p className="mt-1 text-sm text-[#788b83]">
+                                    <p className="mt-1 text-sm text-ink-subtle">
                                         Fields marked <span className="text-red-500">*</span> are required.
                                     </p>
                                 </div>
@@ -484,8 +484,8 @@ export function CreateGroupDialog({
                                                 id="description"
                                                 placeholder="Brief description of the group's purpose..."
                                                 className={cn(
-                                                    "min-h-11 resize-none rounded-xl border border-[#dbe5df] bg-[#f8faf8] px-3.5 py-3 text-sm text-[#183630] outline-none transition-all placeholder:text-[#a7b4ae]",
-                                                    "hover:border-[#b9e4d8] focus:border-[#078a76] focus:bg-white focus:ring-4 focus:ring-[#078a76]/15"
+                                                    "min-h-11 resize-none rounded-xl border border-border-soft bg-field px-3.5 py-3 text-sm text-ink outline-none transition-all placeholder:text-[#a7b4ae] dark:placeholder:text-ink-faint",
+                                                    "hover:border-mint focus:border-teal focus:bg-surface focus:ring-4 focus:ring-teal/15"
                                                 )}
                                                 rows={1}
                                                 value={form.description}
@@ -518,23 +518,23 @@ export function CreateGroupDialog({
                                                     className={cn(
                                                         "flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 text-left transition-all disabled:cursor-not-allowed disabled:opacity-60",
                                                         selected
-                                                            ? "border-[#078a76] bg-[#078a76]/[0.07] ring-4 ring-[#078a76]/10"
-                                                            : "border-[#dbe5df] bg-white hover:border-[#b9e4d8] hover:bg-[#f5f7f3]/70"
+                                                            ? "border-teal bg-teal/[0.07] ring-4 ring-teal/10"
+                                                            : "border-border-soft bg-surface hover:border-mint hover:bg-canvas/70"
                                                     )}
                                                 >
                                                     <span
                                                         className={cn(
                                                             "flex size-9 shrink-0 items-center justify-center rounded-lg text-lg transition-colors",
-                                                            selected ? "bg-white shadow-sm" : "bg-[#f0f4f1]"
+                                                            selected ? "bg-surface shadow-sm" : "bg-muted"
                                                         )}
                                                     >
                                                         {opt.icon}
                                                     </span>
                                                     <span className="min-w-0 flex-1">
-                                                        <span className="block text-sm font-semibold text-[#183630]">
+                                                        <span className="block text-sm font-semibold text-ink">
                                                             {opt.label}
                                                         </span>
-                                                        <span className="mt-0.5 block text-xs leading-snug text-[#788b83]">
+                                                        <span className="mt-0.5 block text-xs leading-snug text-ink-subtle">
                                                             {opt.description}
                                                         </span>
                                                     </span>
@@ -542,8 +542,8 @@ export function CreateGroupDialog({
                                                         className={cn(
                                                             "mt-0.5 flex size-[18px] shrink-0 items-center justify-center rounded-full border transition-all",
                                                             selected
-                                                                ? "border-[#078a76] bg-[#078a76] text-white"
-                                                                : "border-[#cedbd3] bg-white"
+                                                                ? "border-teal bg-primary text-white"
+                                                                : "border-border bg-surface"
                                                         )}
                                                     >
                                                         {selected && <Check className="size-3" strokeWidth={3} />}
@@ -572,7 +572,7 @@ export function CreateGroupDialog({
                                     <div className="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-3">
                                         <FormField label="Monthly Amount" required error={errors.monthlyAmount}>
                                             <div className="relative">
-                                                <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-[#788b83]">
+                                                <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-ink-subtle">
                                                     ₹
                                                 </span>
                                                 <Input
@@ -616,8 +616,8 @@ export function CreateGroupDialog({
                                     </div>
 
                                     {summary.pot !== "—" && (
-                                        <div className="flex items-center gap-2.5 rounded-xl border border-[#c3e4ba]/70 bg-[#e2f1df]/50 px-4 py-2.5 text-sm text-[#164238]">
-                                            <Wallet className="size-4 shrink-0 text-[#078a76]" />
+                                        <div className="flex items-center gap-2.5 rounded-xl border border-leaf/70 bg-tint/50 px-4 py-2.5 text-sm text-secondary-foreground">
+                                            <Wallet className="size-4 shrink-0 text-teal" />
                                             <span>
                                                 Each cycle collects <span className="font-bold">{summary.pot}</span> —
                                                 the payout a member receives on their turn.
@@ -701,7 +701,7 @@ export function CreateGroupDialog({
                                     <div className="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-3">
                                         <FormField label="Late Fee" error={errors.lateFee}>
                                             <div className="relative">
-                                                <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-[#788b83]">
+                                                <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-ink-subtle">
                                                     ₹
                                                 </span>
                                                 <Input
@@ -729,7 +729,7 @@ export function CreateGroupDialog({
                                                     onChange={set("gracePeriod")}
                                                     disabled={submitting}
                                                 />
-                                                <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-medium text-[#94a39d]">
+                                                <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-medium text-ink-faint">
                                                     days
                                                 </span>
                                             </div>
@@ -765,7 +765,7 @@ export function CreateGroupDialog({
 
                                 {/* Success banner */}
                                 {success && (
-                                    <div className="flex items-center gap-2.5 rounded-xl border border-[#c3e4ba] bg-[#e2f1df] px-4 py-3 text-sm font-semibold text-[#056c5c]">
+                                    <div className="flex items-center gap-2.5 rounded-xl border border-leaf bg-tint px-4 py-3 text-sm font-semibold text-teal-strong">
                                         <CheckCircle2 className="size-4 shrink-0" />
                                         Group {isEditing ? "updated" : "created"} successfully!
                                     </div>
@@ -773,8 +773,8 @@ export function CreateGroupDialog({
                             </div>
 
                             {/* Footer */}
-                            <DialogFooter className="m-0 shrink-0 flex-row items-center justify-between gap-3 rounded-none border-t border-[#e4ebe6] bg-[#f8faf8] px-6 py-4 sm:px-8">
-                                <p className="hidden text-xs text-[#94a39d] sm:block">
+                            <DialogFooter className="m-0 shrink-0 flex-row items-center justify-between gap-3 rounded-none border-t border-border-faint bg-field px-6 py-4 sm:px-8">
+                                <p className="hidden text-xs text-ink-faint sm:block">
                                     {isEditing ? "Changes are applied to this savings group." : "You can invite members after the group is created."}
                                 </p>
                                 <div className="flex flex-1 items-center justify-end gap-3">
@@ -783,14 +783,14 @@ export function CreateGroupDialog({
                                         variant="outline"
                                         onClick={() => handleClose(false)}
                                         disabled={submitting}
-                                        className="h-11 cursor-pointer rounded-xl border-[#cedbd3] px-5 font-medium text-[#29463f] hover:bg-[#edf3ee]"
+                                        className="h-11 cursor-pointer rounded-xl border-border px-5 font-medium text-ink-soft hover:bg-muted"
                                     >
                                         Cancel
                                     </Button>
                                     <Button
                                         type="submit"
                                         disabled={submitting || success}
-                                        className="h-11 cursor-pointer gap-2 rounded-xl bg-[#078a76] px-7 font-semibold text-white shadow-sm shadow-[#078a76]/25 transition-colors hover:bg-[#056c5c]"
+                                        className="h-11 cursor-pointer gap-2 rounded-xl bg-primary px-7 font-semibold text-white shadow-sm shadow-primary/25 transition-colors hover:bg-primary-hover"
                                     >
                                         {submitting ? (
                                             <>

@@ -113,11 +113,11 @@ const KycPage = () => {
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
         <h1 className="text-page-title font-bold tracking-tight text-brand-ink">KYC Verification</h1>
-        <p className="mt-1 text-sm text-[#60736c]">Upload one photo of your ID. An admin checks it before you can join a savings group.</p>
+        <p className="mt-1 text-sm text-ink-muted">Upload one photo of your ID. An admin checks it before you can join a savings group.</p>
       </div>
 
       {loading ? (
-        <div className="space-y-4 rounded-xl border border-brand bg-white p-6 shadow-sm">
+        <div className="space-y-4 rounded-xl border border-brand bg-surface p-6 shadow-sm">
           <Skeleton className="h-5 w-40" />
           <Skeleton className="h-56 w-full rounded-xl" />
         </div>
@@ -126,12 +126,12 @@ const KycPage = () => {
           <AlertTriangle className="mb-3 size-10 text-red-600" />
           <h2 className="text-lg font-bold">Failed to load your KYC</h2>
           <p className="mt-1 max-w-md text-sm text-red-700/80">{loadError}</p>
-          <Button onClick={fetchKyc} variant="outline" className="mt-4 rounded-xl border-red-200 bg-white text-red-800 hover:bg-red-50"><RefreshCw className="size-4" />Try again</Button>
+          <Button onClick={fetchKyc} variant="outline" className="mt-4 rounded-xl border-red-200 bg-surface text-red-800 hover:bg-red-50"><RefreshCw className="size-4" />Try again</Button>
         </div>
       ) : (
-        <section className="rounded-xl border border-brand bg-white shadow-sm">
-          <div className="flex items-center justify-between gap-4 border-b border-[#d9e2dc] px-6 py-4">
-            <h2 className="flex items-center gap-2 text-base font-bold text-brand-ink"><ShieldCheck className="size-5 text-[#078a76]" />Your status</h2>
+        <section className="rounded-xl border border-brand bg-surface shadow-sm">
+          <div className="flex items-center justify-between gap-4 border-b border-border-soft px-6 py-4">
+            <h2 className="flex items-center gap-2 text-base font-bold text-brand-ink"><ShieldCheck className="size-5 text-teal" />Your status</h2>
             <KycStatusBadge status={kyc.kycStatus} />
           </div>
 
@@ -140,20 +140,20 @@ const KycPage = () => {
 
             {canUpload ? (
               <form onSubmit={handleSubmit} className="space-y-4">
-                <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[#cedbd3] bg-[#f5f7f3]/40 p-6 text-center transition-colors focus-within:border-[#078a76] focus-within:ring-3 focus-within:ring-[#078a76]/20 hover:border-[#078a76]">
+                <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-border bg-canvas/40 p-6 text-center transition-colors focus-within:border-teal focus-within:ring-3 focus-within:ring-teal/20 hover:border-teal">
                   {previewUrl ? (
                     <img src={previewUrl} alt="Preview of the image you selected" className="max-h-80 rounded-lg object-contain" />
                   ) : (
-                    <ImageUp className="size-8 text-[#078a76]" />
+                    <ImageUp className="size-8 text-teal" />
                   )}
-                  <span className="mt-3 max-w-full truncate text-sm font-semibold text-[#183630]">{file ? file.name : "Choose an image"}</span>
-                  <span className="mt-1 text-xs text-[#788b83]">{file ? "Click to choose a different image" : "JPG or PNG, up to 5 MB"}</span>
+                  <span className="mt-3 max-w-full truncate text-sm font-semibold text-ink">{file ? file.name : "Choose an image"}</span>
+                  <span className="mt-1 text-xs text-ink-subtle">{file ? "Click to choose a different image" : "JPG or PNG, up to 5 MB"}</span>
                   <input type="file" accept={ACCEPTED_TYPES.join(",")} onChange={handleFileChange} disabled={uploading} className="sr-only" />
                 </label>
 
                 {uploadError && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{uploadError}</p>}
 
-                <Button type="submit" disabled={!file || uploading} className="h-11 w-full cursor-pointer rounded-xl bg-[#078a76] font-semibold text-white hover:bg-[#056c5c] disabled:cursor-not-allowed sm:w-auto sm:px-6">
+                <Button type="submit" disabled={!file || uploading} className="h-11 w-full cursor-pointer rounded-xl bg-primary font-semibold text-white hover:bg-primary-hover disabled:cursor-not-allowed sm:w-auto sm:px-6">
                   {uploading && <RefreshCw className="size-4 animate-spin" />}
                   {uploading ? "Uploading..." : "Submit for review"}
                 </Button>
@@ -170,7 +170,7 @@ const KycPage = () => {
 
 function StatusMessage({ kyc }: { kyc: MyKyc }) {
   if (kyc.kycStatus === KycStatus.Completed) {
-    return <p className="flex items-start gap-2 text-sm text-[#056c5c]"><CheckCircle2 className="mt-0.5 size-4 shrink-0" />Your KYC is approved. You can now be accepted into savings groups.</p>
+    return <p className="flex items-start gap-2 text-sm text-teal-strong"><CheckCircle2 className="mt-0.5 size-4 shrink-0" />Your KYC is approved. You can now be accepted into savings groups.</p>
   }
 
   if (kyc.kycStatus === KycStatus.Rejected) {
@@ -186,7 +186,7 @@ function StatusMessage({ kyc }: { kyc: MyKyc }) {
     return <p className="flex items-start gap-2 text-sm text-amber-700"><Clock3 className="mt-0.5 size-4 shrink-0" />Submitted on {formatDate(kyc.submittedAt ?? "")}. An admin will review it soon.</p>
   }
 
-  return <p className="text-sm text-[#60736c]">You have not submitted your KYC yet. Make sure the photo is clear and all the text can be read.</p>
+  return <p className="text-sm text-ink-muted">You have not submitted your KYC yet. Make sure the photo is clear and all the text can be read.</p>
 }
 
 export default KycPage

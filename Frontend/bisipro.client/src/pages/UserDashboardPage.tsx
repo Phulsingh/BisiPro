@@ -48,7 +48,7 @@ const kycAppearance = (status: string) => {
   const normalised = status.trim().toLowerCase()
 
   if (["approved", "verified", "complete", "completed"].includes(normalised)) {
-    return { label: humaniseStatus(status), className: "border-[#c3e4ba] bg-[#e2f1df] text-[#056c5c]", message: "Your identity verification is complete." }
+    return { label: humaniseStatus(status), className: "border-leaf bg-tint text-teal-strong", message: "Your identity verification is complete." }
   }
 
   if (["pending", "inreview", "underreview"].includes(normalised)) {
@@ -75,56 +75,56 @@ const MetricCard = ({
   caption: string
   progress: number
 }) => (
-  <div className="rounded-xl border border-brand bg-white p-5 shadow-sm transition-colors hover:border-[#078a76]/40">
+  <div className="rounded-xl border border-brand bg-surface p-5 shadow-sm transition-colors hover:border-teal/40">
     <div className="flex items-start justify-between gap-3">
       <div>
-        <p className="text-xs font-medium text-[#788b83]">{label}</p>
+        <p className="text-xs font-medium text-ink-subtle">{label}</p>
         <p className="mt-1.5 text-3xl font-bold tracking-tight text-brand-ink">{value}</p>
       </div>
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-[#c3e4ba]/40 bg-[#e2f1df]/70 text-[#056c5c]">
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-leaf/40 bg-tint/70 text-teal-strong">
         <Icon className="size-5" />
       </span>
     </div>
     <div className="mt-4">
-      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#eef2ef]">
-        <div className="h-full rounded-full bg-[#078a76] transition-all duration-500" style={{ width: `${Math.min(100, Math.max(0, progress))}%` }} />
+      <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
+        <div className="h-full rounded-full bg-primary transition-all duration-500" style={{ width: `${Math.min(100, Math.max(0, progress))}%` }} />
       </div>
-      <p className="mt-2 text-xs text-[#60736c]">{caption}</p>
+      <p className="mt-2 text-xs text-ink-muted">{caption}</p>
     </div>
   </div>
 )
 
 const EmptyState = ({ icon: Icon, title, message }: { icon: ElementType; title: string; message: string }) => (
-  <div className="flex min-h-52 flex-col items-center justify-center rounded-xl border border-dashed border-[#cedbd3] bg-[#f5f7f3]/40 p-8 text-center">
-    <span className="mb-3 flex size-10 items-center justify-center rounded-full border border-[#cedbd3] bg-white text-[#078a76]">
+  <div className="flex min-h-52 flex-col items-center justify-center rounded-xl border border-dashed border-border bg-canvas/40 p-8 text-center">
+    <span className="mb-3 flex size-10 items-center justify-center rounded-full border border-border bg-surface text-teal">
       <Icon className="size-5" />
     </span>
     <p className="text-sm font-semibold text-brand-ink">{title}</p>
-    <p className="mt-1 max-w-xs text-xs text-[#60736c]">{message}</p>
+    <p className="mt-1 max-w-xs text-xs text-ink-muted">{message}</p>
   </div>
 )
 
 const ActivityItem = ({ activity }: { activity: UserDashboardActivity }) => {
   const content = (
     <>
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-[#c3e4ba]/40 bg-[#e2f1df]/70 text-[#056c5c]">
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-leaf/40 bg-tint/70 text-teal-strong">
         <Activity className="size-4" />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-sm leading-5 text-[#29463f]">{activity.message}</span>
-        <span className="mt-1 flex items-center gap-1 text-xs text-[#788b83]">
+        <span className="block text-sm leading-5 text-ink-soft">{activity.message}</span>
+        <span className="mt-1 flex items-center gap-1 text-xs text-ink-subtle">
           <Clock3 className="size-3" />
           {formatActivityTime(activity.createdAt)}
         </span>
       </span>
-      {activity.groupId && <ChevronRight className="mt-2 size-4 shrink-0 text-[#a0b0aa]" />}
+      {activity.groupId && <ChevronRight className="mt-2 size-4 shrink-0 text-[#a0b0aa] dark:text-ink-faint" />}
     </>
   )
 
   const className = "flex gap-3 rounded-xl p-2.5 transition-colors"
 
   return activity.groupId ? (
-    <Link to={`/groups/${encodeURIComponent(activity.groupId)}`} className={`${className} hover:bg-[#f5f7f3]/70`}>
+    <Link to={`/groups/${encodeURIComponent(activity.groupId)}`} className={`${className} hover:bg-canvas/70`}>
       {content}
     </Link>
   ) : (
@@ -133,9 +133,9 @@ const ActivityItem = ({ activity }: { activity: UserDashboardActivity }) => {
 }
 
 const RequestCount = ({ label, count, tone = "default" }: { label: string; count: number; tone?: "default" | "success" | "danger" }) => (
-  <div className="rounded-xl border border-[#d9e2dc] bg-[#f8faf8] p-3">
-    <p className="text-xs font-medium text-[#788b83]">{label}</p>
-    <p className={cn("mt-1 text-xl font-bold", tone === "success" ? "text-[#056c5c]" : tone === "danger" ? "text-red-600" : "text-[#183630]")}>{count}</p>
+  <div className="rounded-xl border border-border-soft bg-field p-3">
+    <p className="text-xs font-medium text-ink-subtle">{label}</p>
+    <p className={cn("mt-1 text-xl font-bold", tone === "success" ? "text-teal-strong" : tone === "danger" ? "text-red-600" : "text-ink")}>{count}</p>
   </div>
 )
 
@@ -180,9 +180,9 @@ const UserDashboardPage = () => {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-page-title font-bold tracking-tight text-brand-ink">{greetingForNow()}, {firstName}</h1>
-          <p className="mt-1 text-sm text-[#60736c]">Keep track of your savings groups, contributions, and requests in one place.</p>
+          <p className="mt-1 text-sm text-ink-muted">Keep track of your savings groups, contributions, and requests in one place.</p>
         </div>
-        <Button onClick={fetchDashboard} disabled={loading} variant="outline" className="h-10 cursor-pointer gap-2 rounded-xl border-[#cedbd3] bg-white px-4 text-[#29463f] hover:bg-[#f5f7f3] sm:self-center">
+        <Button onClick={fetchDashboard} disabled={loading} variant="outline" className="h-10 cursor-pointer gap-2 rounded-xl border-border bg-surface px-4 text-ink-soft hover:bg-canvas sm:self-center">
           <RefreshCw className={cn("size-4", loading && "animate-spin")} />
           <span>Refresh</span>
         </Button>
@@ -193,13 +193,13 @@ const UserDashboardPage = () => {
           <AlertTriangle className="mb-3 size-10 text-red-600" />
           <h2 className="text-lg font-bold">Failed to Load Dashboard</h2>
           <p className="mt-1 max-w-md text-sm text-red-700/80">{error}</p>
-          <Button onClick={fetchDashboard} variant="outline" className="mt-4 cursor-pointer rounded-xl border-red-200 bg-white text-red-800 hover:bg-red-50">Try Again</Button>
+          <Button onClick={fetchDashboard} variant="outline" className="mt-4 cursor-pointer rounded-xl border-red-200 bg-surface text-red-800 hover:bg-red-50">Try Again</Button>
         </div>
       ) : loading ? (
         <div className="space-y-6">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {Array.from({ length: 4 }, (_, index) => (
-              <div key={index} className="rounded-xl border border-brand bg-white p-5 shadow-sm">
+              <div key={index} className="rounded-xl border border-brand bg-surface p-5 shadow-sm">
                 <div className="flex items-start justify-between"><div className="space-y-2"><Skeleton className="h-3 w-28" /><Skeleton className="h-8 w-20" /></div><Skeleton className="size-10 rounded-xl" /></div>
                 <Skeleton className="mt-4 h-1.5 w-full rounded-full" /><Skeleton className="mt-2 h-3 w-32" />
               </div>
@@ -217,37 +217,37 @@ const UserDashboardPage = () => {
           </div>
 
           <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1.45fr)_minmax(20rem,1fr)]">
-            <section className="flex flex-col rounded-xl border border-brand bg-white shadow-sm">
+            <section className="flex flex-col rounded-xl border border-brand bg-surface shadow-sm">
               <div className="flex items-start justify-between gap-4 p-5">
                 <div>
                   <h2 className="text-base font-bold text-brand-ink">Recent Activity</h2>
-                  <p className="mt-0.5 text-xs text-[#60736c]">Your latest group requests and account updates.</p>
+                  <p className="mt-0.5 text-xs text-ink-muted">Your latest group requests and account updates.</p>
                 </div>
-                <Link to="/groups" className="shrink-0 text-sm font-semibold text-[#078a76] hover:text-[#056c5c]">Explore groups</Link>
+                <Link to="/groups" className="shrink-0 text-sm font-semibold text-teal hover:text-teal-strong">Explore groups</Link>
               </div>
-              <div className="h-px bg-[#d9e2dc]" />
+              <div className="h-px bg-border-soft" />
               <div className="flex-1 space-y-1 p-3">
                 {dashboard?.recentActivities?.length ? dashboard.recentActivities.map((activity) => <ActivityItem key={activity.id} activity={activity} />) : <EmptyState icon={CalendarDays} title="No recent activity" message="Your savings group and account updates will appear here." />}
               </div>
             </section>
 
             <div className="space-y-6">
-              <section className="rounded-xl border border-brand bg-white p-5 shadow-sm">
+              <section className="rounded-xl border border-brand bg-surface p-5 shadow-sm">
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <h2 className="text-base font-bold text-brand-ink">KYC Status</h2>
-                    <p className="mt-0.5 text-xs text-[#60736c]">Identity verification for your account.</p>
+                    <p className="mt-0.5 text-xs text-ink-muted">Identity verification for your account.</p>
                   </div>
                   <span className={cn("inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-bold", kyc.className)}><FileCheck2 className="size-3.5" />{kyc.label}</span>
                 </div>
-                <p className="mt-5 text-sm leading-6 text-[#60736c]">{kyc.message}</p>
-                <Link to="/kyc" className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#078a76] hover:text-[#056c5c]">Go to KYC <ArrowRight className="size-4" /></Link>
+                <p className="mt-5 text-sm leading-6 text-ink-muted">{kyc.message}</p>
+                <Link to="/kyc" className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-teal hover:text-teal-strong">Go to KYC <ArrowRight className="size-4" /></Link>
               </section>
 
-              <section className="rounded-xl border border-brand bg-white p-5 shadow-sm">
+              <section className="rounded-xl border border-brand bg-surface p-5 shadow-sm">
                 <div className="flex items-start justify-between gap-3">
-                  <div><h2 className="text-base font-bold text-brand-ink">Join Requests</h2><p className="mt-0.5 text-xs text-[#60736c]">A summary of your group applications.</p></div>
-                  <Search className="size-5 text-[#078a76]" />
+                  <div><h2 className="text-base font-bold text-brand-ink">Join Requests</h2><p className="mt-0.5 text-xs text-ink-muted">A summary of your group applications.</p></div>
+                  <Search className="size-5 text-teal" />
                 </div>
                 <div className="mt-5 grid grid-cols-3 gap-3"><RequestCount label="Approved" count={dashboard?.approvedJoinRequests ?? 0} tone="success" /><RequestCount label="Rejected" count={dashboard?.rejectedJoinRequests ?? 0} tone="danger" /><RequestCount label="Cancelled" count={dashboard?.cancelledJoinRequests ?? 0} /></div>
               </section>

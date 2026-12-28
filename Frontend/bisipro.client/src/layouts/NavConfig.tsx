@@ -426,10 +426,10 @@ export function NavConfig({
       collapsible="offcanvas"
       className="
         border-r
-        border-[#dce6e1]
-        bg-white
-        [&_[data-sidebar=sidebar]]:bg-white
-        [&_[data-sidebar=sidebar]]:text-[#29463f]
+        border-border-soft
+        bg-surface
+        [&_[data-sidebar=sidebar]]:bg-surface
+        [&_[data-sidebar=sidebar]]:text-ink-soft
       "
     >
 
@@ -440,7 +440,7 @@ export function NavConfig({
       <SidebarHeader
         className="
           border-b
-          border-[#e4ece8]
+          border-border-faint
           px-5
           py-5
         "
@@ -459,10 +459,10 @@ export function NavConfig({
               items-center
               justify-center
               rounded-xl
-              bg-[#183f37]
+              bg-forest
               text-sm
               font-bold
-              text-[#d9f0c9]
+              text-forest-foreground
               shadow-[0_6px_14px_rgba(24,63,55,0.16)]
             "
           >
@@ -476,7 +476,7 @@ export function NavConfig({
                 text-lg
                 font-bold
                 tracking-[-0.04em]
-                text-[#183630]
+                text-ink
               "
             >
               BisiPro
@@ -488,7 +488,7 @@ export function NavConfig({
                 text-[0.62rem]
                 font-bold
                 tracking-[0.12em]
-                text-[#078a76]
+                text-teal
                 uppercase
               "
             >
@@ -524,7 +524,7 @@ export function NavConfig({
                 text-[0.64rem]
                 font-bold
                 tracking-[0.14em]
-                text-[#789088]
+                text-ink-subtle
                 uppercase
               "
             >
@@ -579,12 +579,12 @@ export function NavConfig({
                           px-3
                           text-[0.94rem]
                           font-medium
-                          text-[#587069]
-                          hover:bg-[#eef5f0]
-                          hover:text-[#183f37]
-                          data-active:bg-[#e2f1df]
+                          text-[#587069] dark:text-ink-muted
+                          hover:bg-tint-soft
+                          hover:text-secondary-foreground
+                          data-active:bg-tint
                           data-active:font-bold
-                          data-active:text-[#056c5c]
+                          data-active:text-teal-strong
                         "
                       >
 
@@ -604,10 +604,10 @@ export function NavConfig({
                             right-2
                             top-2.5
                             rounded-full
-                            bg-[#e2f1df]
+                            bg-tint
                             text-[0.65rem]
                             font-bold
-                            text-[#078a76]
+                            text-teal
                           "
                         >
                           {item.badge}

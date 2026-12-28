@@ -177,12 +177,12 @@ const GroupMemberPage = () => {
   // Helper to render sort indicator icons
   const renderSortIcon = (column: string) => {
     if (sortBy !== column) {
-      return <ArrowUpDown className="size-3.5 text-[#94a39d] opacity-50" />
+      return <ArrowUpDown className="size-3.5 text-ink-faint opacity-50" />
     }
     return sortOrder === "asc" ? (
-      <ArrowUp className="size-3.5 text-[#078a76]" />
+      <ArrowUp className="size-3.5 text-teal" />
     ) : (
-      <ArrowDown className="size-3.5 text-[#078a76]" />
+      <ArrowDown className="size-3.5 text-teal" />
     )
   }
 
@@ -250,32 +250,32 @@ const GroupMemberPage = () => {
           <h1 className="text-page-title font-bold tracking-tight text-brand-ink">
             Group Members
           </h1>
-          <p className="mt-1 text-sm text-[#60736c]">
+          <p className="mt-1 text-sm text-ink-muted">
             Review member enrollment, payable contributions, and participation status across your savings groups.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2 sm:self-center">
-          <span className="inline-flex items-center gap-1.5 rounded-xl border border-[#c3e4ba]/40 bg-[#e2f1df]/60 px-3 py-2 text-xs font-semibold text-[#056c5c]">
+          <span className="inline-flex items-center gap-1.5 rounded-xl border border-leaf/40 bg-tint/60 px-3 py-2 text-xs font-semibold text-teal-strong">
             <Users className="size-3.5" />
             <span>{totalCount} Total</span>
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-xl border border-[#cedbd3] bg-white px-3 py-2 text-xs font-semibold text-[#29463f]">
-            <span className="size-1.5 rounded-full bg-[#078a76]" />
+          <span className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-2 text-xs font-semibold text-ink-soft">
+            <span className="size-1.5 rounded-full bg-primary" />
             <span>{activeCount} Active on page</span>
           </span>
         </div>
       </div>
 
       {/* Filter and Search Bar Card */}
-      <div className="rounded-xl border border-brand bg-white p-4 shadow-sm">
+      <div className="rounded-xl border border-brand bg-surface p-4 shadow-sm">
         <div className="flex flex-col gap-3 md:flex-row md:items-center">
           {/* Search Box */}
           <div className="relative flex-1">
-            <Search className="absolute top-3 left-3 size-4 text-[#788b83] pointer-events-none" />
+            <Search className="absolute top-3 left-3 size-4 text-ink-subtle pointer-events-none" />
             <Input
               type="text"
               placeholder="Search members by name or phone number..."
-              className="pl-9 h-10 w-full rounded-xl bg-[#f5f7f3]/50 focus:bg-white border-[#cedbd3] placeholder:text-[#788b83] text-[#183630]"
+              className="pl-9 h-10 w-full rounded-xl bg-canvas/50 focus:bg-surface border-border placeholder:text-ink-subtle text-ink"
               value={search}
               onChange={(e) => {
                 setSearch(e.target.value)
@@ -285,7 +285,7 @@ const GroupMemberPage = () => {
             {search && (
               <button
                 onClick={() => setSearch("")}
-                className="absolute top-3 right-3 text-[#788b83] hover:text-[#183630] transition-colors"
+                className="absolute top-3 right-3 text-ink-subtle hover:text-ink transition-colors"
                 aria-label="Clear search"
               >
                 <X className="size-4" />
@@ -296,7 +296,7 @@ const GroupMemberPage = () => {
           {/* Group Filter */}
           <div className="relative w-full md:w-60">
             <select
-              className="w-full h-10 rounded-xl border border-[#cedbd3] bg-[#f5f7f3]/50 pl-3 pr-9 py-1.5 text-sm outline-none transition-colors focus:border-ring focus:ring-3 focus:ring-ring/50 focus:bg-white text-[#183630] appearance-none cursor-pointer"
+              className="w-full h-10 rounded-xl border border-border bg-canvas/50 pl-3 pr-9 py-1.5 text-sm outline-none transition-colors focus:border-ring focus:ring-3 focus:ring-ring/50 focus:bg-surface text-ink appearance-none cursor-pointer"
               value={groupId ?? ""}
               onChange={(e) => {
                 const val = e.target.value
@@ -311,13 +311,13 @@ const GroupMemberPage = () => {
                 </option>
               ))}
             </select>
-            <ChevronDown className="absolute top-3 right-3 size-4 text-[#788b83] pointer-events-none" />
+            <ChevronDown className="absolute top-3 right-3 size-4 text-ink-subtle pointer-events-none" />
           </div>
 
           {/* Status Filter */}
           <div className="relative w-full md:w-44">
             <select
-              className="w-full h-10 rounded-xl border border-[#cedbd3] bg-[#f5f7f3]/50 pl-3 pr-9 py-1.5 text-sm outline-none transition-colors focus:border-ring focus:ring-3 focus:ring-ring/50 focus:bg-white text-[#183630] appearance-none cursor-pointer"
+              className="w-full h-10 rounded-xl border border-border bg-canvas/50 pl-3 pr-9 py-1.5 text-sm outline-none transition-colors focus:border-ring focus:ring-3 focus:ring-ring/50 focus:bg-surface text-ink appearance-none cursor-pointer"
               value={isActive === undefined ? "" : String(isActive)}
               onChange={(e) => {
                 const val = e.target.value
@@ -329,7 +329,7 @@ const GroupMemberPage = () => {
               <option value="true">Active Members</option>
               <option value="false">Exited Members</option>
             </select>
-            <ChevronDown className="absolute top-3 right-3 size-4 text-[#788b83] pointer-events-none" />
+            <ChevronDown className="absolute top-3 right-3 size-4 text-ink-subtle pointer-events-none" />
           </div>
 
           {/* Reset Filters Option */}
@@ -337,7 +337,7 @@ const GroupMemberPage = () => {
             <Button
               variant="ghost"
               onClick={handleResetFilters}
-              className="h-10 px-3 text-[#078a76] hover:text-[#056c5c] hover:bg-[#e2f1df] rounded-xl flex items-center gap-1.5"
+              className="h-10 px-3 text-teal hover:text-teal-strong hover:bg-tint rounded-xl flex items-center gap-1.5"
             >
               <RotateCcw className="size-4" />
               <span>Reset</span>
@@ -355,7 +355,7 @@ const GroupMemberPage = () => {
           <Button
             onClick={fetchMembers}
             variant="outline"
-            className="mt-4 border-red-200 bg-white text-red-800 hover:bg-red-50 flex items-center gap-2 rounded-xl"
+            className="mt-4 border-red-200 bg-surface text-red-800 hover:bg-red-50 flex items-center gap-2 rounded-xl"
           >
             <RefreshCw className="size-4" />
             <span>Try Again</span>
@@ -364,9 +364,9 @@ const GroupMemberPage = () => {
       ) : loading ? (
         /* Loading Skeleton State */
         <div className="space-y-4">
-          <div className="hidden md:block rounded-xl border border-brand bg-white overflow-hidden shadow-sm">
+          <div className="hidden md:block rounded-xl border border-brand bg-surface overflow-hidden shadow-sm">
             <Table>
-              <TableHeader className="bg-[#f5f7f3]/50">
+              <TableHeader className="bg-canvas/50">
                 <TableRow>
                   <TableHead className="w-[260px]"><Skeleton className="h-4 w-24" /></TableHead>
                   <TableHead><Skeleton className="h-4 w-20" /></TableHead>
@@ -401,7 +401,7 @@ const GroupMemberPage = () => {
           </div>
           <div className="grid grid-cols-1 gap-4 md:hidden">
             {[...Array(3)].map((_, idx) => (
-              <div key={idx} className="rounded-xl border border-[#cedbd3] bg-white p-4 shadow-sm space-y-3">
+              <div key={idx} className="rounded-xl border border-border bg-surface p-4 shadow-sm space-y-3">
                 <div className="flex justify-between items-center">
                   <Skeleton className="h-5 w-36" />
                   <Skeleton className="h-6 w-20 rounded-full" />
@@ -419,12 +419,12 @@ const GroupMemberPage = () => {
         </div>
       ) : members.length === 0 ? (
         /* Empty State */
-        <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#cedbd3] bg-white p-12 text-center shadow-sm">
-          <div className="flex size-14 items-center justify-center rounded-full bg-[#f5f7f3] text-[#078a76] mb-4">
+        <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-surface p-12 text-center shadow-sm">
+          <div className="flex size-14 items-center justify-center rounded-full bg-canvas text-teal mb-4">
             <Users className="size-7" />
           </div>
           <h3 className="text-lg font-bold text-brand-ink">No members found</h3>
-          <p className="mt-1 text-sm text-[#60736c] max-w-sm">
+          <p className="mt-1 text-sm text-ink-muted max-w-sm">
             {hasFilters
               ? "We couldn't find any members matching your filter parameters. Try resetting your search filters."
               : "There are currently no members enrolled in this workspace. Add members to a group to see them here."}
@@ -434,7 +434,7 @@ const GroupMemberPage = () => {
               <Button
                 onClick={handleResetFilters}
                 variant="outline"
-                className="border-[#cedbd3] text-[#078a76] hover:bg-[#e2f1df] rounded-xl px-4"
+                className="border-border text-teal hover:bg-tint rounded-xl px-4"
               >
                 <RotateCcw className="size-4 mr-2" />
                 <span>Reset Filters</span>
@@ -446,13 +446,13 @@ const GroupMemberPage = () => {
         /* Data Display States */
         <div className="space-y-4">
           {/* Desktop Table View */}
-          <div className="hidden md:block rounded-xl border border-brand bg-white overflow-hidden shadow-sm">
+          <div className="hidden md:block rounded-xl border border-brand bg-surface overflow-hidden shadow-sm">
             <Table>
-              <TableHeader className="bg-[#f5f7f3]/50">
+              <TableHeader className="bg-canvas/50">
                 <TableRow>
                   <TableHead
                     onClick={() => handleSort("memberName")}
-                    className="cursor-pointer font-semibold text-brand-ink hover:bg-[#f5f7f3]/70 transition-colors w-[260px]"
+                    className="cursor-pointer font-semibold text-brand-ink hover:bg-canvas/70 transition-colors w-[260px]"
                   >
                     <div className="flex items-center gap-1.5">
                       Member
@@ -461,7 +461,7 @@ const GroupMemberPage = () => {
                   </TableHead>
                   <TableHead
                     onClick={() => handleSort("phoneNumber")}
-                    className="cursor-pointer font-semibold text-brand-ink hover:bg-[#f5f7f3]/70 transition-colors"
+                    className="cursor-pointer font-semibold text-brand-ink hover:bg-canvas/70 transition-colors"
                   >
                     <div className="flex items-center gap-1.5">
                       Phone Number
@@ -471,7 +471,7 @@ const GroupMemberPage = () => {
                   <TableHead className="font-semibold text-brand-ink">Group</TableHead>
                   <TableHead
                     onClick={() => handleSort("payableAmount")}
-                    className="cursor-pointer font-semibold text-brand-ink hover:bg-[#f5f7f3]/70 transition-colors text-right pr-6"
+                    className="cursor-pointer font-semibold text-brand-ink hover:bg-canvas/70 transition-colors text-right pr-6"
                   >
                     <div className="flex items-center justify-end gap-1.5">
                       Payable Amount
@@ -480,7 +480,7 @@ const GroupMemberPage = () => {
                   </TableHead>
                   <TableHead
                     onClick={() => handleSort("joinedDate")}
-                    className="cursor-pointer font-semibold text-brand-ink hover:bg-[#f5f7f3]/70 transition-colors"
+                    className="cursor-pointer font-semibold text-brand-ink hover:bg-canvas/70 transition-colors"
                   >
                     <div className="flex items-center gap-1.5">
                       Joined Date
@@ -490,7 +490,7 @@ const GroupMemberPage = () => {
                   <TableHead className="font-semibold text-brand-ink">Exit Date</TableHead>
                   <TableHead
                     onClick={() => handleSort("isActive")}
-                    className="cursor-pointer font-semibold text-brand-ink hover:bg-[#f5f7f3]/70 transition-colors w-[120px] text-center"
+                    className="cursor-pointer font-semibold text-brand-ink hover:bg-canvas/70 transition-colors w-[120px] text-center"
                   >
                     <div className="flex items-center justify-center gap-1.5">
                       Status
@@ -500,37 +500,37 @@ const GroupMemberPage = () => {
                   <TableHead className="w-[85px] text-center font-semibold text-brand-ink">Actions</TableHead>
                 </TableRow>
               </TableHeader>
-              <TableBody className="divide-y divide-[#d9e2dc]">
+              <TableBody className="divide-y divide-border-soft">
                 {sortedMembers.map((member) => (
                   <TableRow
                     key={member.id}
-                    className="hover:bg-[#f5f7f3]/35 transition-colors duration-150"
+                    className="hover:bg-canvas/35 transition-colors duration-150"
                   >
                     <TableCell className="py-3.5">
                       <div className="flex items-center gap-3">
-                        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#e2f1df]/70 text-xs font-bold text-[#056c5c] border border-[#c3e4ba]/40">
+                        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-tint/70 text-xs font-bold text-teal-strong border border-leaf/40">
                           {getInitials(member.memberName)}
                         </span>
                         <div className="min-w-0">
                           <div
-                            className="font-semibold text-[#183630] truncate max-w-[180px]"
+                            className="font-semibold text-ink truncate max-w-[180px]"
                             title={member.memberName}
                           >
                             {member.memberName}
                           </div>
-                          <div className="text-xs text-[#788b83] font-normal truncate max-w-[180px]">
+                          <div className="text-xs text-ink-subtle font-normal truncate max-w-[180px]">
                             Member ID · {member.userId.slice(0, 8)}
                           </div>
                         </div>
                       </div>
                     </TableCell>
-                    <TableCell className="text-[#29463f] font-medium">
+                    <TableCell className="text-ink-soft font-medium">
                       <span className="inline-flex items-center gap-1.5">
-                        <Phone className="size-3.5 text-[#788b83]" />
+                        <Phone className="size-3.5 text-ink-subtle" />
                         {member.phoneNumber || "-"}
                       </span>
                     </TableCell>
-                    <TableCell className="text-[#60736c]">
+                    <TableCell className="text-ink-muted">
                       <div
                         className="truncate max-w-[180px]"
                         title={groupNameById.get(member.groupId) ?? member.groupId}
@@ -538,17 +538,17 @@ const GroupMemberPage = () => {
                         {groupNameById.get(member.groupId) ?? "-"}
                       </div>
                     </TableCell>
-                    <TableCell className="text-right font-medium pr-6 text-[#183630]">
+                    <TableCell className="text-right font-medium pr-6 text-ink">
                       {formatCurrency(member.payableAmount)}
                     </TableCell>
-                    <TableCell className="text-[#60736c]">{formatDate(member.joinedDate)}</TableCell>
-                    <TableCell className="text-[#60736c]">
+                    <TableCell className="text-ink-muted">{formatDate(member.joinedDate)}</TableCell>
+                    <TableCell className="text-ink-muted">
                       {member.exitDate ? formatDate(member.exitDate) : "-"}
                     </TableCell>
                     <TableCell className="text-center">
                       {member.isActive ? (
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#e2f1df] text-[#056c5c] border border-[#c3e4ba]/30">
-                          <span className="size-1.5 rounded-full bg-[#078a76] animate-pulse" />
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-tint text-teal-strong border border-leaf/30">
+                          <span className="size-1.5 rounded-full bg-primary animate-pulse" />
                           <span>Active</span>
                         </span>
                       ) : (
@@ -563,7 +563,7 @@ const GroupMemberPage = () => {
                         variant="ghost"
                         size="icon-sm"
                         onClick={() => handleViewDetails(member)}
-                        className="cursor-pointer text-[#60736c] hover:text-[#078a76] hover:bg-[#eef5f0] rounded-lg"
+                        className="cursor-pointer text-ink-muted hover:text-teal hover:bg-tint-soft rounded-lg"
                         title="View Details"
                       >
                         <Eye className="size-4" />
@@ -580,32 +580,32 @@ const GroupMemberPage = () => {
             {sortedMembers.map((member) => (
               <div
                 key={member.id}
-                className="rounded-xl border border-[#cedbd3] bg-white p-4 shadow-sm hover:border-[#078a76] transition-all space-y-3"
+                className="rounded-xl border border-border bg-surface p-4 shadow-sm hover:border-teal transition-all space-y-3"
               >
                 <div className="flex justify-between items-start gap-3">
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#e2f1df]/70 text-xs font-bold text-[#056c5c] border border-[#c3e4ba]/40">
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-tint/70 text-xs font-bold text-teal-strong border border-leaf/40">
                       {getInitials(member.memberName)}
                     </span>
                     <div className="min-w-0">
-                      <h3 className="font-bold text-[#183630] text-base leading-tight truncate">
+                      <h3 className="font-bold text-ink text-base leading-tight truncate">
                         {member.memberName}
                       </h3>
-                      <p className="text-xs text-[#788b83] mt-0.5 flex items-center gap-1">
+                      <p className="text-xs text-ink-subtle mt-0.5 flex items-center gap-1">
                         <Phone className="size-3" />
                         {member.phoneNumber || "-"}
                       </p>
                     </div>
                   </div>
                   {member.isActive ? (
-                    <span className="flex size-2 shrink-0 rounded-full bg-[#078a76] mt-1.5" />
+                    <span className="flex size-2 shrink-0 rounded-full bg-primary mt-1.5" />
                   ) : (
                     <span className="flex size-2 shrink-0 rounded-full bg-gray-400 mt-1.5" />
                   )}
                 </div>
 
                 <div className="flex flex-wrap gap-2">
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border bg-[#f5f7f3] text-[#29463f] border-[#cedbd3]">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border bg-canvas text-ink-soft border-border">
                     <Users className="size-3" />
                     <span className="truncate max-w-[160px]">
                       {groupNameById.get(member.groupId) ?? "Group"}
@@ -615,7 +615,7 @@ const GroupMemberPage = () => {
                     className={cn(
                       "inline-flex items-center text-[10px] px-2 py-0.5 rounded-full font-semibold border",
                       member.isActive
-                        ? "bg-[#e2f1df] text-[#056c5c] border-[#c3e4ba]/30"
+                        ? "bg-tint text-teal-strong border-leaf/30"
                         : "bg-gray-100 text-gray-500 border-gray-200"
                     )}
                   >
@@ -623,44 +623,44 @@ const GroupMemberPage = () => {
                   </span>
                 </div>
 
-                <div className="h-px bg-[#d9e2dc]" />
+                <div className="h-px bg-border-soft" />
 
                 {/* Details Grid */}
                 <div className="grid grid-cols-2 gap-y-2 gap-x-4 text-xs">
                   <div>
-                    <span className="text-[#788b83] block">Payable Amount</span>
-                    <span className="font-bold text-[#183630]">
+                    <span className="text-ink-subtle block">Payable Amount</span>
+                    <span className="font-bold text-ink">
                       {formatCurrency(member.payableAmount)}
                     </span>
                   </div>
                   <div>
-                    <span className="text-[#788b83] block">Joined Date</span>
-                    <span className="font-semibold text-[#183630]">
+                    <span className="text-ink-subtle block">Joined Date</span>
+                    <span className="font-semibold text-ink">
                       {formatDate(member.joinedDate)}
                     </span>
                   </div>
                   <div>
-                    <span className="text-[#788b83] block">Exit Date</span>
-                    <span className="font-semibold text-[#183630]">
+                    <span className="text-ink-subtle block">Exit Date</span>
+                    <span className="font-semibold text-ink">
                       {member.exitDate ? formatDate(member.exitDate) : "-"}
                     </span>
                   </div>
                   <div>
-                    <span className="text-[#788b83] block">Status</span>
-                    <span className="font-bold text-[#183630]">
+                    <span className="text-ink-subtle block">Status</span>
+                    <span className="font-bold text-ink">
                       {member.isActive ? "Active" : "Exited"}
                     </span>
                   </div>
                 </div>
 
-                <div className="h-px bg-[#d9e2dc]" />
+                <div className="h-px bg-border-soft" />
 
                 <div className="flex justify-end gap-2">
                   <Button
                     variant="outline"
                     size="sm"
                     onClick={() => handleViewDetails(member)}
-                    className="cursor-pointer border-[#cedbd3] text-[#29463f] hover:bg-[#f5f7f3] rounded-lg w-full flex justify-center items-center gap-1.5"
+                    className="cursor-pointer border-border text-ink-soft hover:bg-canvas rounded-lg w-full flex justify-center items-center gap-1.5"
                   >
                     <Eye className="size-3.5" />
                     <span>View Details</span>
@@ -671,9 +671,9 @@ const GroupMemberPage = () => {
           </div>
 
           {/* Pagination Controls Footer Container */}
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-brand bg-white p-4 shadow-sm">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-brand bg-surface p-4 shadow-sm">
             {/* Left Side: Summary and Page Size Select */}
-            <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-[#60736c] justify-between sm:justify-start">
+            <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-ink-muted justify-between sm:justify-start">
               <span>
                 Showing <span className="font-semibold text-brand-ink">{(pageNumber - 1) * pageSize + 1}</span> to{" "}
                 <span className="font-semibold text-brand-ink">
@@ -693,7 +693,7 @@ const GroupMemberPage = () => {
                 <span>Rows per page:</span>
                 <div className="relative">
                   <select
-                    className="h-8 rounded-lg border border-[#cedbd3] bg-[#f5f7f3]/50 pl-2 pr-6 py-0.5 text-xs outline-none text-[#183630] appearance-none cursor-pointer hover:bg-[#eef5f0]"
+                    className="h-8 rounded-lg border border-border bg-canvas/50 pl-2 pr-6 py-0.5 text-xs outline-none text-ink appearance-none cursor-pointer hover:bg-tint-soft"
                     value={pageSize}
                     onChange={(e) => {
                       setPageSize(Number(e.target.value))
@@ -705,7 +705,7 @@ const GroupMemberPage = () => {
                     <option value={20}>20</option>
                     <option value={50}>50</option>
                   </select>
-                  <ChevronDown className="absolute top-2.5 right-1.5 size-3.5 text-[#788b83] pointer-events-none" />
+                  <ChevronDown className="absolute top-2.5 right-1.5 size-3.5 text-ink-subtle pointer-events-none" />
                 </div>
               </div>
             </div>
@@ -745,8 +745,8 @@ const GroupMemberPage = () => {
                         }}
                         href="#"
                         className={cn(
-                          "cursor-pointer size-8 rounded-lg text-xs font-semibold hover:bg-[#eef5f0]",
-                          p === pageNumber && "border-[#078a76] text-[#078a76] bg-[#e2f1df]/50"
+                          "cursor-pointer size-8 rounded-lg text-xs font-semibold hover:bg-tint-soft",
+                          p === pageNumber && "border-teal text-teal bg-tint/50"
                         )}
                       >
                         {p}

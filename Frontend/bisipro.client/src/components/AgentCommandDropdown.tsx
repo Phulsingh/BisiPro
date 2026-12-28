@@ -96,16 +96,16 @@ export function AgentCommandDropdown({
   }
 
   return (
-    <div className="overflow-hidden rounded-xl border border-[#cedbd3] bg-white">
-      <div className="border-b border-[#e4ebe6] bg-[#f8faf8] p-3">
+    <div className="overflow-hidden rounded-xl border border-border bg-surface">
+      <div className="border-b border-border-faint bg-field p-3">
         <div className="relative">
-          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[#788b83]" />
+          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-subtle" />
           <Input
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Search agents by name..."
             disabled={disabled}
-            className="h-10 rounded-lg border-[#cedbd3] bg-white pl-9 text-[#183630] placeholder:text-[#788b83]"
+            className="h-10 rounded-lg border-border bg-surface pl-9 text-ink placeholder:text-ink-subtle"
             aria-label="Search agents"
           />
         </div>
@@ -136,25 +136,25 @@ export function AgentCommandDropdown({
               }}
               className={cn(
                 "flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50",
-                selected ? "bg-[#e2f1df]/70" : "hover:bg-[#f5f7f3]",
+                selected ? "bg-tint/70" : "hover:bg-canvas",
                 disabled && "cursor-not-allowed opacity-60",
               )}
             >
               <span className={cn(
                 "flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-bold",
-                selected ? "bg-[#078a76] text-white" : "bg-[#e6ece8] text-[#60736c]",
+                selected ? "bg-primary text-white" : "bg-border-faint text-ink-muted",
               )}>
                 {getInitials(agent.name)}
               </span>
-              <span className="min-w-0 flex-1 truncate text-sm font-semibold text-[#183630]">{agent.name}</span>
+              <span className="min-w-0 flex-1 truncate text-sm font-semibold text-ink">{agent.name}</span>
               <Checkbox checked={selected} tabIndex={-1} className="pointer-events-none" aria-hidden="true" />
             </div>
           )
         })}
 
         {loading && (
-          <div className="flex items-center justify-center gap-2 px-3 py-4 text-sm text-[#60736c]" role="status">
-            <Loader2 className="size-4 animate-spin text-[#078a76]" />
+          <div className="flex items-center justify-center gap-2 px-3 py-4 text-sm text-ink-muted" role="status">
+            <Loader2 className="size-4 animate-spin text-teal" />
             Loading agents…
           </div>
         )}
@@ -164,8 +164,8 @@ export function AgentCommandDropdown({
         )}
 
         {!loading && !error && agents.length === 0 && (
-          <div className="flex flex-col items-center px-3 py-8 text-center text-[#60736c]">
-            <UsersRound className="mb-2 size-5 text-[#078a76]" />
+          <div className="flex flex-col items-center px-3 py-8 text-center text-ink-muted">
+            <UsersRound className="mb-2 size-5 text-teal" />
             <p className="text-sm font-medium">No agents found</p>
             <p className="mt-1 text-xs">Try a different name.</p>
           </div>
