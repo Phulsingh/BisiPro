@@ -23,6 +23,8 @@ const GroupMemberDetails = lazy(() => import("./pages/GroupMemberDetails"));
 const MembersPage = lazy(() => import("./pages/MembersPage"));
 const JoinRequestsPage = lazy(() => import("./pages/JoinRequestsPage"));
 const ProfilePage = lazy(() => import("./pages/ProfilePage"));
+const KycPage = lazy(() => import("./pages/KycPage"));
+const KycRequestsPage = lazy(() => import("./pages/KycRequestsPage"));
 
 function App() {
 
@@ -50,6 +52,7 @@ function App() {
                 <Route path="/join-requests" element={<JoinRequestsPage />}/>
                 <Route path="/groups/:groupId" element={<GroupDetailsPage />}/>
                 <Route path="/profile" element={<ProfilePage />}/>
+                <Route path="/kyc" element={<KycRoute />}/>
               </Route>
             </Route>
           </Routes>
@@ -67,6 +70,17 @@ function DashboardRoute() {
   if (role === "user") return <UserDashboardPage />
 
   return <Dashboard />
+}
+
+/** The admin reviews KYC, a user submits it, and an agent has no part in it. */
+function KycRoute() {
+  const { user } = useAuth();
+  const role = normaliseRole(user?.role)
+
+  if (role === "admin") return <KycRequestsPage />
+  if (role === "user") return <KycPage />
+
+  return <Navigate to="/dashboard" replace />
 }
 
 function PageLoader() {

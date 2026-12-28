@@ -3,12 +3,14 @@ import { Link, useLocation } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import { SidebarTrigger } from "@/components/ui/sidebar"
 import { useAuth } from "@/context/authContext"
-import { allNavigationItems, normaliseRole } from "@/layouts/NavConfig"
+import { allNavigationItems, getNavigationByRole, normaliseRole } from "@/layouts/NavConfig"
 
 export function Topbar() {
   const { pathname } = useLocation()
   const { user, logout } = useAuth()
-  const currentPage = allNavigationItems.find((item) => item.href === pathname)?.title ?? "Dashboard"
+  // Roles can share a link under different titles (e.g. /kyc), so the user's own menu is checked first.
+  const ownNavigationItems = getNavigationByRole(user?.role ?? "").flatMap((group) => group.items)
+  const currentPage = [...ownNavigationItems, ...allNavigationItems].find((item) => item.href === pathname)?.title ?? "Dashboard"
   const initials = user?.fullName.split(" ").map((name) => name[0]).slice(0, 2).join("") || "BP"
 
   return (

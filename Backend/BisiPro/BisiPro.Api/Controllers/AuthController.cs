@@ -43,6 +43,19 @@ namespace BisiPro.Api.Controllers
         public async Task<IActionResult> Register(RegisterRequest request
             )
         {
+            // Registration is public, so only a logged-in Admin may choose
+            // the role. Everyone else is registered as a normal user.
+            if (request.RoleId.HasValue && !User.IsInRole("Admin"))
+            {
+                return StatusCode(
+                    StatusCodes.Status403Forbidden,
+                    new ApiResponse<RegisterResponse>
+                    {
+                        IsSuccess = false,
+                        Error = "Only an Admin can choose the role of a new account."
+                    });
+            }
+
             var command = new RegisterCommand(request);
             var result = await _mediator.Send(command);
 

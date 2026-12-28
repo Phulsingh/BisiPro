@@ -174,7 +174,7 @@ namespace BisiPro.Application.Features.Authentications.Commands.ExternalLogin
 
                     IsActive = true,
 
-                    KycStatus = KycStatus.Pending,
+                    KycStatus = KycStatus.NotStarted,
 
                     RoleId = memberRole.Id,
 

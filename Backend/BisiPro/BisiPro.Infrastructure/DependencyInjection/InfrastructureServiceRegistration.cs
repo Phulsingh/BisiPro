@@ -5,6 +5,7 @@ using BisiPro.Infrastructure.Authentication;
 using BisiPro.Infrastructure.Email;
 using BisiPro.Infrastructure.Persistence;
 using BisiPro.Infrastructure.Repositories;
+using BisiPro.Infrastructure.Storage;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -65,6 +66,9 @@ namespace BisiPro.Infrastructure.DependencyInjection
             services.AddScoped<IGroupJoinRequestRepository ,GroupJoinRequestRepository>();
 
             services.AddScoped<IDashboardRepository, DashboardRepository>();
+
+            services.AddScoped<IKycRepository, KycRepository>();
+            services.AddSingleton<IKycFileStorage, KycFileStorage>();
 
             return services;
         }

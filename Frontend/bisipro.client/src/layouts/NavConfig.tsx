@@ -139,7 +139,6 @@ export const adminNavigationGroups: NavigationGroup[] = [
         title: "KYC Requests",
         href: "/kyc",
         icon: FileCheck,
-        badge: "3",
       },
     ],
   },
