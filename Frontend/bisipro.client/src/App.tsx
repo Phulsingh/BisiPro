@@ -25,6 +25,8 @@ const JoinRequestsPage = lazy(() => import("./pages/JoinRequestsPage"));
 const ProfilePage = lazy(() => import("./pages/ProfilePage"));
 const KycPage = lazy(() => import("./pages/KycPage"));
 const KycRequestsPage = lazy(() => import("./pages/KycRequestsPage"));
+const AuctionPage = lazy(() => import("./pages/AuctionPage"));
+const UserAuctionPage = lazy(() => import("./pages/UserAuctionPage"));
 
 function App() {
 
@@ -53,6 +55,7 @@ function App() {
                 <Route path="/groups/:groupId" element={<GroupDetailsPage />}/>
                 <Route path="/profile" element={<ProfilePage />}/>
                 <Route path="/kyc" element={<KycRoute />}/>
+                <Route path="/auctions" element={<AuctionRoute />}/>
               </Route>
             </Route>
           </Routes>
@@ -79,6 +82,17 @@ function KycRoute() {
 
   if (role === "admin") return <KycRequestsPage />
   if (role === "user") return <KycPage />
+
+  return <Navigate to="/dashboard" replace />
+}
+
+/** The admin runs the auction and a user places bolis in it. There is no agent page yet. */
+function AuctionRoute() {
+  const { user } = useAuth();
+  const role = normaliseRole(user?.role)
+
+  if (role === "admin") return <AuctionPage />
+  if (role === "user") return <UserAuctionPage />
 
   return <Navigate to="/dashboard" replace />
 }

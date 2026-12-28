@@ -288,6 +288,11 @@ export const userNavigationGroups: NavigationGroup[] = [
         href: "/groups/my",
         icon: UsersRound,
       },
+      {
+        title: "Auctions",
+        href: "/auctions",
+        icon: Gavel,
+      },
     ],
   },
 
