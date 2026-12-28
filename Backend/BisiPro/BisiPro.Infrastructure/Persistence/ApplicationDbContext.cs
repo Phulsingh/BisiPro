@@ -73,5 +73,6 @@ namespace BisiPro.Infrastructure.Persistence
         public DbSet<RefreshToken> RefreshTokens { get; set; }
         public DbSet<GroupAgent> GroupAgents { get; set; }
         public DbSet<GroupJoinRequest> GroupJoinRequests { get; set; }
+        public DbSet<KycDocument> KycDocuments { get; set; }
     }
 }

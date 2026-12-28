@@ -49,3 +49,9 @@ dist/
 
 .DS_Store
 Thumbs.db
+
+# =========================
+# Uploaded files (KYC images)
+# =========================
+
+**/App_Data/

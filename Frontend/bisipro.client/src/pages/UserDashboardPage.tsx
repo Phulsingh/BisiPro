@@ -241,7 +241,7 @@ const UserDashboardPage = () => {
                   <span className={cn("inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-bold", kyc.className)}><FileCheck2 className="size-3.5" />{kyc.label}</span>
                 </div>
                 <p className="mt-5 text-sm leading-6 text-[#60736c]">{kyc.message}</p>
-                <Link to="/profile" className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#078a76] hover:text-[#056c5c]">View profile <ArrowRight className="size-4" /></Link>
+                <Link to="/kyc" className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#078a76] hover:text-[#056c5c]">Go to KYC <ArrowRight className="size-4" /></Link>
               </section>
 
               <section className="rounded-xl border border-brand bg-white p-5 shadow-sm">

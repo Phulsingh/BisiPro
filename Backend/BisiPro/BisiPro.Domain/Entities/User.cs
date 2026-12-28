@@ -16,7 +16,7 @@ namespace BisiPro.Domain.Entities
         public Role Role { get; set; } = null!;
 
         // KYC
-        public KycStatus KycStatus { get; set; } = KycStatus.Pending;
+        public KycStatus KycStatus { get; set; } = KycStatus.NotStarted;
         // Nominee
         public string? NomineeName { get; set; }
         public string? NomineePhoneNumber { get; set; }
