@@ -48,29 +48,29 @@ const bisiTypeConfig: Record<
 > = {
   [BisiType.FixedRotation]: {
     name: "Fixed Rotation",
-    bg: "bg-[#e2f1df]/60",
-    text: "text-[#164238]",
-    border: "border-[#c3e4ba]/40",
+    bg: "bg-tint/60",
+    text: "text-secondary-foreground",
+    border: "border-leaf/40",
     icon: "🔄",
   },
   [BisiType.Auction]: {
     name: "Auction",
     bg: "bg-blue-50/80",
-    text: "text-[#0369a1]",
+    text: "text-[#0369a1] dark:text-sky-300",
     border: "border-blue-200/40",
     icon: "🔨",
   },
   [BisiType.LuckyDraw]: {
     name: "Lucky Draw",
     bg: "bg-amber-50/80",
-    text: "text-[#b45309]",
+    text: "text-[#b45309] dark:text-amber-300",
     border: "border-amber-200/40",
     icon: "🎫",
   },
   [BisiType.ManualSelection]: {
     name: "Manual Selection",
     bg: "bg-purple-50/80",
-    text: "text-[#6b21a8]",
+    text: "text-[#6b21a8] dark:text-purple-300",
     border: "border-purple-200/40",
     icon: "👤",
   },
@@ -167,12 +167,12 @@ const GroupsPage = () => {
   // Helper to render sort indicator icons
   const renderSortIcon = (column: string) => {
     if (sortBy !== column) {
-      return <ArrowUpDown className="size-3.5 text-[#94a39d] opacity-50" />
+      return <ArrowUpDown className="size-3.5 text-ink-faint opacity-50" />
     }
     return sortOrder === "asc" ? (
-      <ArrowUp className="size-3.5 text-[#078a76]" />
+      <ArrowUp className="size-3.5 text-teal" />
     ) : (
-      <ArrowDown className="size-3.5 text-[#078a76]" />
+      <ArrowDown className="size-3.5 text-teal" />
     )
   }
 
@@ -244,14 +244,14 @@ const GroupsPage = () => {
           <h1 className="text-page-title font-bold tracking-tight text-brand-ink">
             Groups Workspace
           </h1>
-          <p className="mt-1 text-sm text-[#60736c]">
+          <p className="mt-1 text-sm text-ink-muted">
             Create and monitor rotating savings groups, monthly auctions, and member allocations.
           </p>
         </div>
         {currentRole === "Admin" && (
           <Button
             onClick={() => setCreateDialogOpen(true)}
-            className="cursor-pointer h-10 rounded-xl bg-brand font-semibold text-white shadow-md hover:bg-[#056c5c] sm:self-center flex items-center gap-1.5 px-4"
+            className="cursor-pointer h-10 rounded-xl bg-brand font-semibold text-white shadow-md hover:bg-primary-hover sm:self-center flex items-center gap-1.5 px-4"
           >
             <Plus className="size-4" />
             <span>New Group</span>
@@ -260,22 +260,22 @@ const GroupsPage = () => {
       </div>
 
       {/* Filter and Search Bar Card */}
-      <div className="rounded-xl border border-brand bg-white p-4 shadow-sm">
+      <div className="rounded-xl border border-brand bg-surface p-4 shadow-sm">
         <div className="flex flex-col gap-3 md:flex-row md:items-center">
           {/* Search Box */}
           <div className="relative flex-1">
-            <Search className="absolute top-3 left-3 size-4 text-[#788b83] pointer-events-none" />
+            <Search className="absolute top-3 left-3 size-4 text-ink-subtle pointer-events-none" />
             <Input
               type="text"
               placeholder="Search groups by name or description..."
-              className="pl-9 h-10 w-full rounded-xl bg-[#f5f7f3]/50 focus:bg-white border-[#cedbd3] placeholder:text-[#788b83] text-[#183630]"
+              className="pl-9 h-10 w-full rounded-xl bg-canvas/50 focus:bg-surface border-border placeholder:text-ink-subtle text-ink"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
             {search && (
               <button
                 onClick={() => setSearch("")}
-                className="absolute top-3 right-3 text-[#788b83] hover:text-[#183630] transition-colors"
+                className="absolute top-3 right-3 text-ink-subtle hover:text-ink transition-colors"
                 aria-label="Clear search"
               >
                 <X className="size-4" />
@@ -286,7 +286,7 @@ const GroupsPage = () => {
           {/* Type Filter */}
           <div className="relative w-full md:w-52">
             <select
-              className="w-full h-10 rounded-xl border border-[#cedbd3] bg-[#f5f7f3]/50 pl-3 pr-9 py-1.5 text-sm outline-none transition-colors focus:border-ring focus:ring-3 focus:ring-ring/50 focus:bg-white text-[#183630] appearance-none cursor-pointer"
+              className="w-full h-10 rounded-xl border border-border bg-canvas/50 pl-3 pr-9 py-1.5 text-sm outline-none transition-colors focus:border-ring focus:ring-3 focus:ring-ring/50 focus:bg-surface text-ink appearance-none cursor-pointer"
               value={bisiType ?? ""}
               onChange={(e) => {
                 const val = e.target.value
@@ -300,13 +300,13 @@ const GroupsPage = () => {
               <option value={BisiType.LuckyDraw}>Lucky Draw (🎫)</option>
               <option value={BisiType.ManualSelection}>Manual Selection (👤)</option>
             </select>
-            <ChevronDown className="absolute top-3 right-3 size-4 text-[#788b83] pointer-events-none" />
+            <ChevronDown className="absolute top-3 right-3 size-4 text-ink-subtle pointer-events-none" />
           </div>
 
           {/* Status Filter */}
           <div className="relative w-full md:w-44">
             <select
-              className="w-full h-10 rounded-xl border border-[#cedbd3] bg-[#f5f7f3]/50 pl-3 pr-9 py-1.5 text-sm outline-none transition-colors focus:border-ring focus:ring-3 focus:ring-ring/50 focus:bg-white text-[#183630] appearance-none cursor-pointer"
+              className="w-full h-10 rounded-xl border border-border bg-canvas/50 pl-3 pr-9 py-1.5 text-sm outline-none transition-colors focus:border-ring focus:ring-3 focus:ring-ring/50 focus:bg-surface text-ink appearance-none cursor-pointer"
               value={isActive === undefined ? "" : String(isActive)}
               onChange={(e) => {
                 const val = e.target.value
@@ -318,7 +318,7 @@ const GroupsPage = () => {
               <option value="true">Active Groups</option>
               <option value="false">Inactive Groups</option>
             </select>
-            <ChevronDown className="absolute top-3 right-3 size-4 text-[#788b83] pointer-events-none" />
+            <ChevronDown className="absolute top-3 right-3 size-4 text-ink-subtle pointer-events-none" />
           </div>
 
           {/* Reset Filters Option */}
@@ -326,7 +326,7 @@ const GroupsPage = () => {
             <Button
               variant="ghost"
               onClick={handleResetFilters}
-              className="h-10 px-3 text-[#078a76] hover:text-[#056c5c] hover:bg-[#e2f1df] rounded-xl flex items-center gap-1.5"
+              className="h-10 px-3 text-teal hover:text-teal-strong hover:bg-tint rounded-xl flex items-center gap-1.5"
             >
               <RotateCcw className="size-4" />
               <span>Reset</span>
@@ -344,7 +344,7 @@ const GroupsPage = () => {
           <Button
             onClick={fetchGroups}
             variant="outline"
-            className="mt-4 border-red-200 bg-white text-red-800 hover:bg-red-50 flex items-center gap-2 rounded-xl"
+            className="mt-4 border-red-200 bg-surface text-red-800 hover:bg-red-50 flex items-center gap-2 rounded-xl"
           >
             <RefreshCw className="size-4" />
             <span>Try Again</span>
@@ -353,9 +353,9 @@ const GroupsPage = () => {
       ) : loading ? (
         /* Loading Skeleton State */
         <div className="space-y-4">
-          <div className="hidden md:block rounded-xl border border-brand bg-white overflow-hidden shadow-sm">
+          <div className="hidden md:block rounded-xl border border-brand bg-surface overflow-hidden shadow-sm">
             <Table>
-              <TableHeader className="bg-[#f5f7f3]/50">
+              <TableHeader className="bg-canvas/50">
                 <TableRow>
                   <TableHead className="w-[180px]"><Skeleton className="h-4 w-24" /></TableHead>
                   <TableHead className="w-[140px]"><Skeleton className="h-4 w-20" /></TableHead>
@@ -387,7 +387,7 @@ const GroupsPage = () => {
           </div>
           <div className="grid grid-cols-1 gap-4 md:hidden">
             {[...Array(3)].map((_, idx) => (
-              <div key={idx} className="rounded-xl border border-[#cedbd3] bg-white p-4 shadow-sm space-y-3">
+              <div key={idx} className="rounded-xl border border-border bg-surface p-4 shadow-sm space-y-3">
                 <div className="flex justify-between items-center">
                   <Skeleton className="h-5 w-36" />
                   <Skeleton className="h-6 w-20 rounded-full" />
@@ -405,12 +405,12 @@ const GroupsPage = () => {
         </div>
       ) : groups.length === 0 ? (
         /* Empty State */
-        <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#cedbd3] bg-white p-12 text-center shadow-sm">
-          <div className="flex size-14 items-center justify-center rounded-full bg-[#f5f7f3] text-[#078a76] mb-4">
+        <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-surface p-12 text-center shadow-sm">
+          <div className="flex size-14 items-center justify-center rounded-full bg-canvas text-teal mb-4">
             <Users className="size-7" />
           </div>
           <h3 className="text-lg font-bold text-brand-ink">No groups found</h3>
-          <p className="mt-1 text-sm text-[#60736c] max-w-sm">
+          <p className="mt-1 text-sm text-ink-muted max-w-sm">
             {search || bisiType !== undefined || isActive !== undefined
               ? "We couldn't find any groups matching your filter parameters. Try resetting your search filters."
               : "There are currently no savings groups in this workspace. Create your first group to get started."}
@@ -420,13 +420,13 @@ const GroupsPage = () => {
               <Button
                 onClick={handleResetFilters}
                 variant="outline"
-                className="border-[#cedbd3] text-[#078a76] hover:bg-[#e2f1df] rounded-xl px-4"
+                className="border-border text-teal hover:bg-tint rounded-xl px-4"
               >
                 <RotateCcw className="size-4 mr-2" />
                 <span>Reset Filters</span>
               </Button>
             ) : (
-              <Button className="bg-brand text-white hover:bg-[#056c5c] rounded-xl px-4 flex items-center gap-1.5">
+              <Button className="bg-brand text-white hover:bg-primary-hover rounded-xl px-4 flex items-center gap-1.5">
                 <Plus className="size-4" />
                 <span>Create Group</span>
               </Button>
@@ -437,13 +437,13 @@ const GroupsPage = () => {
         /* Data Display States */
         <div className="space-y-4">
           {/* Desktop Table View */}
-          <div className="hidden md:block rounded-xl border border-brand bg-white overflow-hidden shadow-sm">
+          <div className="hidden md:block rounded-xl border border-brand bg-surface overflow-hidden shadow-sm">
             <Table>
-              <TableHeader className="bg-[#f5f7f3]/50">
+              <TableHeader className="bg-canvas/50">
                 <TableRow>
                   <TableHead
                     onClick={() => handleSort("groupName")}
-                    className="cursor-pointer font-semibold text-brand-ink hover:bg-[#f5f7f3]/70 transition-colors w-[220px]"
+                    className="cursor-pointer font-semibold text-brand-ink hover:bg-canvas/70 transition-colors w-[220px]"
                   >
                     <div className="flex items-center gap-1.5">
                       Group Name
@@ -452,7 +452,7 @@ const GroupsPage = () => {
                   </TableHead>
                   <TableHead
                     onClick={() => handleSort("bisiType")}
-                    className="cursor-pointer font-semibold text-brand-ink hover:bg-[#f5f7f3]/70 transition-colors"
+                    className="cursor-pointer font-semibold text-brand-ink hover:bg-canvas/70 transition-colors"
                   >
                     <div className="flex items-center gap-1.5">
                       Group Type
@@ -461,7 +461,7 @@ const GroupsPage = () => {
                   </TableHead>
                   <TableHead
                     onClick={() => handleSort("monthlyAmount")}
-                    className="cursor-pointer font-semibold text-brand-ink hover:bg-[#f5f7f3]/70 transition-colors text-right pr-6"
+                    className="cursor-pointer font-semibold text-brand-ink hover:bg-canvas/70 transition-colors text-right pr-6"
                   >
                     <div className="flex items-center justify-end gap-1.5">
                       Monthly Amount
@@ -470,7 +470,7 @@ const GroupsPage = () => {
                   </TableHead>
                   <TableHead
                     onClick={() => handleSort("totalMembers")}
-                    className="cursor-pointer font-semibold text-brand-ink hover:bg-[#f5f7f3]/70 transition-colors text-center"
+                    className="cursor-pointer font-semibold text-brand-ink hover:bg-canvas/70 transition-colors text-center"
                   >
                     <div className="flex items-center justify-center gap-1.5">
                       Members
@@ -479,7 +479,7 @@ const GroupsPage = () => {
                   </TableHead>
                   <TableHead
                     onClick={() => handleSort("durationInMonths")}
-                    className="cursor-pointer font-semibold text-brand-ink hover:bg-[#f5f7f3]/70 transition-colors text-center"
+                    className="cursor-pointer font-semibold text-brand-ink hover:bg-canvas/70 transition-colors text-center"
                   >
                     <div className="flex items-center justify-center gap-1.5">
                       Duration
@@ -488,7 +488,7 @@ const GroupsPage = () => {
                   </TableHead>
                   <TableHead
                     onClick={() => handleSort("startDate")}
-                    className="cursor-pointer font-semibold text-brand-ink hover:bg-[#f5f7f3]/70 transition-colors"
+                    className="cursor-pointer font-semibold text-brand-ink hover:bg-canvas/70 transition-colors"
                   >
                     <div className="flex items-center gap-1.5">
                       Start Date
@@ -498,7 +498,7 @@ const GroupsPage = () => {
                   <TableHead className="font-semibold text-brand-ink">End Date</TableHead>
                   <TableHead
                     onClick={() => handleSort("isActive")}
-                    className="cursor-pointer font-semibold text-brand-ink hover:bg-[#f5f7f3]/70 transition-colors w-[120px] text-center"
+                    className="cursor-pointer font-semibold text-brand-ink hover:bg-canvas/70 transition-colors w-[120px] text-center"
                   >
                     <div className="flex items-center justify-center gap-1.5">
                       Status
@@ -508,7 +508,7 @@ const GroupsPage = () => {
                   <TableHead className="w-[85px] text-center font-semibold text-brand-ink">Actions</TableHead>
                 </TableRow>
               </TableHeader>
-              <TableBody className="divide-y divide-[#d9e2dc]">
+              <TableBody className="divide-y divide-border-soft">
                 {groups.map((group) => {
                   const typeInfo = bisiTypeConfig[group.bisiType] || {
                     name: "Unknown",
@@ -520,14 +520,14 @@ const GroupsPage = () => {
                   return (
                     <TableRow
                       key={group.groupId}
-                      className="hover:bg-[#f5f7f3]/35 transition-colors duration-150"
+                      className="hover:bg-canvas/35 transition-colors duration-150"
                     >
-                      <TableCell className="font-semibold text-[#183630] py-3.5">
+                      <TableCell className="font-semibold text-ink py-3.5">
                         <div className="truncate max-w-[200px]" title={group.groupName}>
                           {group.groupName}
                         </div>
                         {group.description && (
-                          <div className="text-xs text-[#788b83] font-normal truncate max-w-[200px]" title={group.description}>
+                          <div className="text-xs text-ink-subtle font-normal truncate max-w-[200px]" title={group.description}>
                             {group.description}
                           </div>
                         )}
@@ -545,23 +545,23 @@ const GroupsPage = () => {
                           <span>{typeInfo.name}</span>
                         </span>
                       </TableCell>
-                      <TableCell className="text-right font-medium pr-6 text-[#183630]">
+                      <TableCell className="text-right font-medium pr-6 text-ink">
                         {formatCurrency(group.monthlyAmount)}
                       </TableCell>
-                      <TableCell className="text-center font-medium text-[#183630]">
+                      <TableCell className="text-center font-medium text-ink">
                         {group.totalMembers}
                       </TableCell>
-                      <TableCell className="text-center font-medium text-[#183630]">
-                        {group.durationInMonths} <span className="text-xs text-[#788b83]">mos</span>
+                      <TableCell className="text-center font-medium text-ink">
+                        {group.durationInMonths} <span className="text-xs text-ink-subtle">mos</span>
                       </TableCell>
-                      <TableCell className="text-[#60736c]">{formatDate(group.startDate)}</TableCell>
-                      <TableCell className="text-[#60736c]">
+                      <TableCell className="text-ink-muted">{formatDate(group.startDate)}</TableCell>
+                      <TableCell className="text-ink-muted">
                         {group.endDate ? formatDate(group.endDate) : "-"}
                       </TableCell>
                       <TableCell className="text-center">
                         {group.isActive ? (
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#e2f1df] text-[#056c5c] border border-[#c3e4ba]/30">
-                            <span className="size-1.5 rounded-full bg-[#078a76] animate-pulse" />
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-tint text-teal-strong border border-leaf/30">
+                            <span className="size-1.5 rounded-full bg-primary animate-pulse" />
                             <span>Active</span>
                           </span>
                         ) : (
@@ -574,7 +574,7 @@ const GroupsPage = () => {
                       <TableCell className="text-center">
                         <Link
                           to={`/groups/${encodeURIComponent(group.groupId)}`}
-                          className="inline-flex size-7 items-center justify-center rounded-lg text-[#60736c] transition-colors hover:bg-[#eef5f0] hover:text-[#078a76]"
+                          className="inline-flex size-7 items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-tint-soft hover:text-teal"
                           title="View Details"
                           aria-label={`View details for ${group.groupName}`}
                         >
@@ -601,21 +601,21 @@ const GroupsPage = () => {
               return (
                 <div
                   key={group.groupId}
-                  className="rounded-xl border border-[#cedbd3] bg-white p-4 shadow-sm hover:border-[#078a76] transition-all space-y-3"
+                  className="rounded-xl border border-border bg-surface p-4 shadow-sm hover:border-teal transition-all space-y-3"
                 >
                   <div className="flex justify-between items-start">
                     <div>
-                      <h3 className="font-bold text-[#183630] text-base leading-tight">
+                      <h3 className="font-bold text-ink text-base leading-tight">
                         {group.groupName}
                       </h3>
                       {group.description && (
-                        <p className="text-xs text-[#788b83] mt-0.5 line-clamp-1">
+                        <p className="text-xs text-ink-subtle mt-0.5 line-clamp-1">
                           {group.description}
                         </p>
                       )}
                     </div>
                     {group.isActive ? (
-                      <span className="flex size-2 shrink-0 rounded-full bg-[#078a76] mt-1.5" />
+                      <span className="flex size-2 shrink-0 rounded-full bg-primary mt-1.5" />
                     ) : (
                       <span className="flex size-2 shrink-0 rounded-full bg-gray-400 mt-1.5" />
                     )}
@@ -637,7 +637,7 @@ const GroupsPage = () => {
                       className={cn(
                         "inline-flex items-center text-[10px] px-2 py-0.5 rounded-full font-semibold border",
                         group.isActive
-                          ? "bg-[#e2f1df] text-[#056c5c] border-[#c3e4ba]/30"
+                          ? "bg-tint text-teal-strong border-leaf/30"
                           : "bg-gray-100 text-gray-500 border-gray-200"
                       )}
                     >
@@ -645,40 +645,40 @@ const GroupsPage = () => {
                     </span>
                   </div>
 
-                  <div className="h-px bg-[#d9e2dc]" />
+                  <div className="h-px bg-border-soft" />
 
                   {/* Details Grid */}
                   <div className="grid grid-cols-2 gap-y-2 gap-x-4 text-xs">
                     <div>
-                      <span className="text-[#788b83] block">Monthly Contribution</span>
-                      <span className="font-bold text-[#183630]">
+                      <span className="text-ink-subtle block">Monthly Contribution</span>
+                      <span className="font-bold text-ink">
                         {formatCurrency(group.monthlyAmount)}
                       </span>
                     </div>
                     <div>
-                      <span className="text-[#788b83] block">Total Members</span>
-                      <span className="font-bold text-[#183630]">{group.totalMembers} Members</span>
+                      <span className="text-ink-subtle block">Total Members</span>
+                      <span className="font-bold text-ink">{group.totalMembers} Members</span>
                     </div>
                     <div>
-                      <span className="text-[#788b83] block">Duration</span>
-                      <span className="font-bold text-[#183630]">
+                      <span className="text-ink-subtle block">Duration</span>
+                      <span className="font-bold text-ink">
                         {group.durationInMonths} Months
                       </span>
                     </div>
                     <div>
-                      <span className="text-[#788b83] block">Start Date</span>
-                      <span className="font-semibold text-[#183630]">
+                      <span className="text-ink-subtle block">Start Date</span>
+                      <span className="font-semibold text-ink">
                         {formatDate(group.startDate)}
                       </span>
                     </div>
                   </div>
 
-                  <div className="h-px bg-[#d9e2dc]" />
+                  <div className="h-px bg-border-soft" />
 
                   <div className="flex justify-end gap-2">
                     <Link
                       to={`/groups/${encodeURIComponent(group.groupId)}`}
-                      className="flex h-7 w-full items-center justify-center gap-1 rounded-lg border border-[#cedbd3] bg-background px-2.5 text-[0.8rem] font-medium text-[#29463f] transition-colors hover:bg-[#f5f7f3]"
+                      className="flex h-7 w-full items-center justify-center gap-1 rounded-lg border border-border bg-background px-2.5 text-[0.8rem] font-medium text-ink-soft transition-colors hover:bg-canvas"
                     >
                       <Eye className="size-3.5" />
                       <span>View Details</span>
@@ -690,9 +690,9 @@ const GroupsPage = () => {
           </div>
 
           {/* Pagination Controls Footer Container */}
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-brand bg-white p-4 shadow-sm">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-brand bg-surface p-4 shadow-sm">
             {/* Left Side: Summary and Page Size Select */}
-            <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-[#60736c] justify-between sm:justify-start">
+            <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-ink-muted justify-between sm:justify-start">
               <span>
                 Showing <span className="font-semibold text-brand-ink">{(pageNumber - 1) * pageSize + 1}</span> to{" "}
                 <span className="font-semibold text-brand-ink">
@@ -705,7 +705,7 @@ const GroupsPage = () => {
                 <span>Rows per page:</span>
                 <div className="relative">
                   <select
-                    className="h-8 rounded-lg border border-[#cedbd3] bg-[#f5f7f3]/50 pl-2 pr-6 py-0.5 text-xs outline-none text-[#183630] appearance-none cursor-pointer hover:bg-[#eef5f0]"
+                    className="h-8 rounded-lg border border-border bg-canvas/50 pl-2 pr-6 py-0.5 text-xs outline-none text-ink appearance-none cursor-pointer hover:bg-tint-soft"
                     value={pageSize}
                     onChange={(e) => {
                       setPageSize(Number(e.target.value))
@@ -717,7 +717,7 @@ const GroupsPage = () => {
                     <option value={20}>20</option>
                     <option value={50}>50</option>
                   </select>
-                  <ChevronDown className="absolute top-2.5 right-1.5 size-3.5 text-[#788b83] pointer-events-none" />
+                  <ChevronDown className="absolute top-2.5 right-1.5 size-3.5 text-ink-subtle pointer-events-none" />
                 </div>
               </div>
             </div>
@@ -757,8 +757,8 @@ const GroupsPage = () => {
                         }}
                         href="#"
                         className={cn(
-                          "cursor-pointer size-8 rounded-lg text-xs font-semibold hover:bg-[#eef5f0]",
-                          p === pageNumber && "border-[#078a76] text-[#078a76] bg-[#e2f1df]/50"
+                          "cursor-pointer size-8 rounded-lg text-xs font-semibold hover:bg-tint-soft",
+                          p === pageNumber && "border-teal text-teal bg-tint/50"
                         )}
                       >
                         {p}

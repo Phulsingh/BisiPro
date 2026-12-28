@@ -52,7 +52,7 @@ const bisiTypeDetails: Record<
     label: "Fixed Rotation",
     description: "Members receive the pool in a pre-set order.",
     icon: Repeat2,
-    className: "border-[#c3e4ba] bg-[#e2f1df] text-[#056c5c]",
+    className: "border-leaf bg-tint text-teal-strong",
   },
   [BisiType.Auction]: {
     label: "Auction",
@@ -84,12 +84,12 @@ const InfoRow = ({
   value: ReactNode;
 }) => (
   <div className="flex items-start gap-3">
-    <span className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-[#cedbd3] bg-[#f5f7f3] text-[#078a76]">
+    <span className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-border bg-canvas text-teal">
       <Icon className="size-4" />
     </span>
     <div className="min-w-0">
-      <span className="block text-xs font-medium text-[#788b83]">{label}</span>
-      <span className="block text-sm font-semibold text-[#183630]">
+      <span className="block text-xs font-medium text-ink-subtle">{label}</span>
+      <span className="block text-sm font-semibold text-ink">
         {value}
       </span>
     </div>
@@ -107,15 +107,15 @@ const StatCard = ({
   value: ReactNode;
   accent?: boolean;
 }) => (
-  <div className="rounded-xl border border-brand bg-white p-4 shadow-sm">
-    <div className="flex items-center gap-2 text-xs font-medium text-[#788b83]">
+  <div className="rounded-xl border border-brand bg-surface p-4 shadow-sm">
+    <div className="flex items-center gap-2 text-xs font-medium text-ink-subtle">
       <Icon className="size-3.5" />
       <span>{label}</span>
     </div>
     <p
       className={cn(
         "mt-2 text-lg font-bold tracking-tight",
-        accent ? "text-[#056c5c]" : "text-brand-ink",
+        accent ? "text-teal-strong" : "text-brand-ink",
       )}
     >
       {value}
@@ -289,7 +289,7 @@ const GroupDetailsPage = () => {
           <Button
             onClick={fetchGroup}
             variant="outline"
-            className="mt-4 rounded-xl border-red-200 bg-white text-red-800 hover:bg-red-50"
+            className="mt-4 rounded-xl border-red-200 bg-surface text-red-800 hover:bg-red-50"
           >
             <RefreshCw className="mr-2 size-4" />
             Try Again
@@ -301,7 +301,7 @@ const GroupDetailsPage = () => {
     return (
       <div className="space-y-6">
         <BackButton onClick={backToGroups} />
-        <div className="rounded-xl border border-brand bg-white p-6 shadow-sm">
+        <div className="rounded-xl border border-brand bg-surface p-6 shadow-sm">
           <div className="flex items-center gap-4">
             <Skeleton className="size-16 rounded-2xl" />
             <div className="space-y-2">
@@ -314,7 +314,7 @@ const GroupDetailsPage = () => {
           {[0, 1, 2, 3].map((item) => (
             <div
               key={item}
-              className="rounded-xl border border-brand bg-white p-4 shadow-sm"
+              className="rounded-xl border border-brand bg-surface p-4 shadow-sm"
             >
               <Skeleton className="h-3 w-24" />
               <Skeleton className="mt-3 h-6 w-32" />
@@ -322,7 +322,7 @@ const GroupDetailsPage = () => {
           ))}
         </div>
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          <div className="space-y-5 rounded-xl border border-brand bg-white p-6 shadow-sm lg:col-span-2">
+          <div className="space-y-5 rounded-xl border border-brand bg-surface p-6 shadow-sm lg:col-span-2">
             <Skeleton className="h-5 w-40" />
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               {[0, 1, 2, 3, 4, 5].map((item) => (
@@ -338,16 +338,16 @@ const GroupDetailsPage = () => {
     return (
       <div className="space-y-6">
         <BackButton onClick={backToGroups} />
-        <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#cedbd3] bg-white p-12 text-center shadow-sm">
-          <Users className="mb-4 size-9 text-[#078a76]" />
+        <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-surface p-12 text-center shadow-sm">
+          <Users className="mb-4 size-9 text-teal" />
           <h1 className="text-lg font-bold text-brand-ink">Group not found</h1>
-          <p className="mt-1 text-sm text-[#60736c]">
+          <p className="mt-1 text-sm text-ink-muted">
             This group may have been removed from the workspace.
           </p>
           <Button
             onClick={backToGroups}
             variant="outline"
-            className="mt-6 rounded-xl border-[#cedbd3] text-[#078a76]"
+            className="mt-6 rounded-xl border-border text-teal"
           >
             Back to Groups
           </Button>
@@ -370,11 +370,11 @@ const GroupDetailsPage = () => {
           void fetchGroup();
         }}
       />
-      <section className="relative overflow-hidden rounded-xl border border-brand bg-white p-6 shadow-sm">
-        <div className="absolute inset-y-0 left-0 w-1.5 bg-[#078a76]" />
+      <section className="relative overflow-hidden rounded-xl border border-brand bg-surface p-6 shadow-sm">
+        <div className="absolute inset-y-0 left-0 w-1.5 bg-primary" />
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex min-w-0 items-start gap-4">
-            <span className="flex size-16 shrink-0 items-center justify-center rounded-2xl border border-[#c3e4ba]/60 bg-[#e2f1df]/70 text-lg font-bold text-[#056c5c]">
+            <span className="flex size-16 shrink-0 items-center justify-center rounded-2xl border border-leaf/60 bg-tint/70 text-lg font-bold text-teal-strong">
               {getInitials(group.groupName)}
             </span>
             <div className="min-w-0">
@@ -386,20 +386,20 @@ const GroupDetailsPage = () => {
                   className={cn(
                     "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-bold",
                     group.isActive
-                      ? "border-[#c3e4ba] bg-[#e2f1df] text-[#056c5c]"
+                      ? "border-leaf bg-tint text-teal-strong"
                       : "border-gray-200 bg-gray-100 text-gray-500",
                   )}
                 >
                   <span
                     className={cn(
                       "size-1.5 rounded-full",
-                      group.isActive ? "bg-[#078a76]" : "bg-gray-400",
+                      group.isActive ? "bg-primary" : "bg-gray-400",
                     )}
                   />
                   {group.isActive ? "Active" : "Inactive"}
                 </span>
               </div>
-              <p className="mt-2 max-w-2xl text-sm leading-6 text-[#60736c]">
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-ink-muted">
                 {group.description ||
                   "No description has been added for this savings group."}
               </p>
@@ -419,7 +419,7 @@ const GroupDetailsPage = () => {
               <Button
                 onClick={requestToJoinGroup}
                 disabled={joiningGroup || group.isRequested || group.isMember}
-                className="h-9 cursor-pointer gap-2 rounded-xl bg-[#078a76] px-3 font-semibold text-white hover:bg-[#056c5c] disabled:cursor-not-allowed"
+                className="h-9 cursor-pointer gap-2 rounded-xl bg-primary px-3 font-semibold text-white hover:bg-primary-hover disabled:cursor-not-allowed"
               >
                 {joiningGroup ? (
                   <RefreshCw className="size-4 animate-spin" />
@@ -442,7 +442,7 @@ const GroupDetailsPage = () => {
                     setEditNotice(null);
                     setEditDialogOpen(true);
                   }}
-                  className="h-9 cursor-pointer gap-2 rounded-xl border border-[#078a76] bg-white px-3 font-semibold text-[#056c5c] hover:bg-[#e2f1df]"
+                  className="h-9 cursor-pointer gap-2 rounded-xl border border-teal bg-surface px-3 font-semibold text-teal-strong hover:bg-tint"
                 >
                   <Pencil className="size-4" />
                   Edit Group
@@ -452,7 +452,7 @@ const GroupDetailsPage = () => {
                     setAssignmentNotice(null);
                     setAssignmentDialogOpen(true);
                   }}
-                  className="h-9 cursor-pointer gap-2 rounded-xl bg-[#078a76] px-3 font-semibold text-white hover:bg-[#056c5c]"
+                  className="h-9 cursor-pointer gap-2 rounded-xl bg-primary px-3 font-semibold text-white hover:bg-primary-hover"
                 >
                   <UserRoundPlus className="size-4" />
                   Assign Group
@@ -464,7 +464,7 @@ const GroupDetailsPage = () => {
       </section>
       {assignmentNotice && (
         <div
-          className="flex items-center gap-2 rounded-xl border border-[#c3e4ba] bg-[#e2f1df]/70 px-4 py-3 text-sm font-medium text-[#056c5c]"
+          className="flex items-center gap-2 rounded-xl border border-leaf bg-tint/70 px-4 py-3 text-sm font-medium text-teal-strong"
           role="status"
         >
           <CheckCircle2 className="size-4" />
@@ -473,7 +473,7 @@ const GroupDetailsPage = () => {
       )}
       {editNotice && (
         <div
-          className="flex items-center gap-2 rounded-xl border border-[#c3e4ba] bg-[#e2f1df]/70 px-4 py-3 text-sm font-medium text-[#056c5c]"
+          className="flex items-center gap-2 rounded-xl border border-leaf bg-tint/70 px-4 py-3 text-sm font-medium text-teal-strong"
           role="status"
         >
           <CheckCircle2 className="size-4" />
@@ -482,7 +482,7 @@ const GroupDetailsPage = () => {
       )}
       {joinNotice && (
         <div
-          className="flex items-center gap-2 rounded-xl border border-[#c3e4ba] bg-[#e2f1df]/70 px-4 py-3 text-sm font-medium text-[#056c5c]"
+          className="flex items-center gap-2 rounded-xl border border-leaf bg-tint/70 px-4 py-3 text-sm font-medium text-teal-strong"
           role="status"
         >
           <CheckCircle2 className="size-4" />
@@ -522,16 +522,16 @@ const GroupDetailsPage = () => {
         />
       </div>
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <section className="rounded-xl border border-brand bg-white p-6 shadow-sm lg:col-span-2">
+        <section className="rounded-xl border border-brand bg-surface p-6 shadow-sm lg:col-span-2">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-bold text-brand-ink">
               Group schedule
             </h2>
-            <span className="text-xs text-[#788b83]">
+            <span className="text-xs text-ink-subtle">
               Key dates and collection settings
             </span>
           </div>
-          <div className="mt-4 h-px bg-[#d9e2dc]" />
+          <div className="mt-4 h-px bg-border-soft" />
           <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
             <InfoRow
               icon={CalendarDays}
@@ -561,7 +561,7 @@ const GroupDetailsPage = () => {
             )}
           </div>
         </section>
-        <section className="rounded-xl border border-brand bg-white p-6 shadow-sm">
+        <section className="rounded-xl border border-brand bg-surface p-6 shadow-sm">
           <div className="flex items-center gap-3">
             <span
               className={cn(
@@ -575,17 +575,17 @@ const GroupDetailsPage = () => {
               <h2 className="text-base font-bold text-brand-ink">
                 {type.label}
               </h2>
-              <p className="text-xs text-[#788b83]">Payout method</p>
+              <p className="text-xs text-ink-subtle">Payout method</p>
             </div>
           </div>
-          <p className="mt-5 text-sm leading-6 text-[#60736c]">
+          <p className="mt-5 text-sm leading-6 text-ink-muted">
             {type.description}
           </p>
-          <div className="mt-5 rounded-xl border border-[#cedbd3] bg-[#f5f7f3]/60 p-4">
-            <span className="block text-xs font-medium text-[#788b83]">
+          <div className="mt-5 rounded-xl border border-border bg-canvas/60 p-4">
+            <span className="block text-xs font-medium text-ink-subtle">
               Group status
             </span>
-            <span className="mt-1 block text-sm font-bold text-[#183630]">
+            <span className="mt-1 block text-sm font-bold text-ink">
               {group.isActive
                 ? "Currently accepting activity"
                 : "Currently inactive"}
@@ -593,14 +593,14 @@ const GroupDetailsPage = () => {
           </div>
         </section>
       </div>
-      <section className="rounded-xl border border-brand bg-white p-6 shadow-sm">
+      <section className="rounded-xl border border-brand bg-surface p-6 shadow-sm">
         <div className="flex items-center justify-between">
           <h2 className="text-base font-bold text-brand-ink">Payment terms</h2>
-          <span className="text-xs text-[#788b83]">
+          <span className="text-xs text-ink-subtle">
             Applied to overdue collections
           </span>
         </div>
-        <div className="mt-4 h-px bg-[#d9e2dc]" />
+        <div className="mt-4 h-px bg-border-soft" />
         <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-3">
           <InfoRow
             icon={Wallet}
@@ -625,21 +625,21 @@ const GroupDetailsPage = () => {
       >
         {assignmentDialogOpen && (
           <DialogContent className="max-w-[calc(100%-2rem)] gap-0 overflow-hidden p-0 sm:max-w-xl">
-            <DialogHeader className="border-b border-[#e4ebe6] px-6 pt-6 pb-5">
-              <DialogTitle className="text-lg font-bold text-[#183630]">
+            <DialogHeader className="border-b border-border-faint px-6 pt-6 pb-5">
+              <DialogTitle className="text-lg font-bold text-ink">
                 Assign agents
               </DialogTitle>
-              <DialogDescription className="leading-5 text-[#60736c]">
+              <DialogDescription className="leading-5 text-ink-muted">
                 Choose the agents who can manage {group.groupName}. Selected
                 agents are kept checked when you reopen this group.
               </DialogDescription>
             </DialogHeader>
             <div className="px-6 py-5">
               <div className="mb-3 flex items-center justify-between">
-                <span className="text-sm font-semibold text-[#29463f]">
+                <span className="text-sm font-semibold text-ink-soft">
                   Available agents
                 </span>
-                <span className="rounded-full bg-[#e2f1df] px-2.5 py-1 text-xs font-bold text-[#056c5c]">
+                <span className="rounded-full bg-tint px-2.5 py-1 text-xs font-bold text-teal-strong">
                   {selectedAgentIds.length} selected
                 </span>
               </div>
@@ -657,13 +657,13 @@ const GroupDetailsPage = () => {
                 </p>
               )}
             </div>
-            <DialogFooter className="m-0 flex-row items-center justify-end gap-3 border-[#e4ebe6] bg-[#f8faf8] px-6 py-4">
+            <DialogFooter className="m-0 flex-row items-center justify-end gap-3 border-border-faint bg-field px-6 py-4">
               <Button
                 type="button"
                 variant="outline"
                 onClick={() => setAssignmentDialogOpen(false)}
                 disabled={assigningAgents}
-                className="h-10 cursor-pointer rounded-xl border-[#cedbd3] px-4 text-[#29463f] hover:bg-[#edf3ee]"
+                className="h-10 cursor-pointer rounded-xl border-border px-4 text-ink-soft hover:bg-muted"
               >
                 Cancel
               </Button>
@@ -671,7 +671,7 @@ const GroupDetailsPage = () => {
                 type="button"
                 onClick={saveAgentAssignment}
                 disabled={assigningAgents || loadingAssignedAgents}
-                className="h-10 cursor-pointer gap-2 rounded-xl bg-[#078a76] px-4 font-semibold text-white hover:bg-[#056c5c]"
+                className="h-10 cursor-pointer gap-2 rounded-xl bg-primary px-4 font-semibold text-white hover:bg-primary-hover"
               >
                 {(assigningAgents || loadingAssignedAgents) && (
                   <RefreshCw className="size-4 animate-spin" />
@@ -694,7 +694,7 @@ const BackButton = ({ onClick }: { onClick: () => void }) => (
   <Button
     variant="ghost"
     onClick={onClick}
-    className="-ml-2 flex h-9 cursor-pointer items-center gap-1.5 rounded-xl px-2 text-[#60736c] hover:bg-[#e2f1df] hover:text-[#078a76]"
+    className="-ml-2 flex h-9 cursor-pointer items-center gap-1.5 rounded-xl px-2 text-ink-muted hover:bg-tint hover:text-teal"
   >
     <ArrowLeft className="size-4" />
     <span>Back to Groups</span>

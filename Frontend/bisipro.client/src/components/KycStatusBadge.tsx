@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils"
 const KYC_STATUS_DETAILS: Record<number, { label: string; className: string; icon: LucideIcon }> = {
   [KycStatus.NotStarted]: { label: "Not started", className: "border-gray-200 bg-gray-100 text-gray-600", icon: CircleDashed },
   [KycStatus.Pending]: { label: "Pending", className: "border-amber-200 bg-amber-50 text-amber-700", icon: Clock3 },
-  [KycStatus.Completed]: { label: "Approved", className: "border-[#c3e4ba]/50 bg-[#e2f1df] text-[#056c5c]", icon: CheckCircle2 },
+  [KycStatus.Completed]: { label: "Approved", className: "border-leaf/50 bg-tint text-teal-strong", icon: CheckCircle2 },
   [KycStatus.Rejected]: { label: "Rejected", className: "border-red-200 bg-red-50 text-red-700", icon: XCircle },
 }
 

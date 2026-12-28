@@ -69,11 +69,11 @@ const MemberStatus = ({ isActive }: { isActive: boolean }) => (
     className={cn(
       "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold",
       isActive
-        ? "border-[#c3e4ba]/50 bg-[#e2f1df] text-[#056c5c]"
+        ? "border-leaf/50 bg-tint text-teal-strong"
         : "border-gray-200 bg-gray-100 text-gray-500"
     )}
   >
-    <span className={cn("size-1.5 rounded-full", isActive ? "bg-[#078a76]" : "bg-gray-400")} />
+    <span className={cn("size-1.5 rounded-full", isActive ? "bg-primary" : "bg-gray-400")} />
     {isActive ? "Active" : "Inactive"}
   </span>
 )
@@ -184,11 +184,11 @@ const MembersPage = ({ role }: MembersPageProps) => {
   }
 
   const renderSortIcon = (column: SortColumn) => {
-    if (sortBy !== column) return <ArrowUpDown className="size-3.5 text-[#94a39d] opacity-50" />
+    if (sortBy !== column) return <ArrowUpDown className="size-3.5 text-ink-faint opacity-50" />
     return sortOrder === "asc" ? (
-      <ArrowUp className="size-3.5 text-[#078a76]" />
+      <ArrowUp className="size-3.5 text-teal" />
     ) : (
-      <ArrowDown className="size-3.5 text-[#078a76]" />
+      <ArrowDown className="size-3.5 text-teal" />
     )
   }
 
@@ -199,23 +199,23 @@ const MembersPage = ({ role }: MembersPageProps) => {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-page-title font-bold tracking-tight text-brand-ink">{directoryLabel}</h1>
-          <p className="mt-1 text-sm text-[#60736c]">
+          <p className="mt-1 text-sm text-ink-muted">
             View {personLabel} profiles, contact details, group memberships, and account status.
           </p>
         </div>
-        <div className="rounded-xl border border-[#c3e4ba] bg-[#e2f1df]/60 px-4 py-2.5 text-sm text-[#056c5c]">
-          <span className="font-bold text-[#183630]">{totalCount}</span> total {directoryLabelLower}
+        <div className="rounded-xl border border-leaf bg-tint/60 px-4 py-2.5 text-sm text-teal-strong">
+          <span className="font-bold text-ink">{totalCount}</span> total {directoryLabelLower}
         </div>
       </div>
 
-      <div className="rounded-xl border border-brand bg-white p-4 shadow-sm">
+      <div className="rounded-xl border border-brand bg-surface p-4 shadow-sm">
         <div className="flex flex-col gap-3 md:flex-row md:items-center">
           <div className="relative flex-1">
-            <Search className="pointer-events-none absolute top-3 left-3 size-4 text-[#788b83]" />
+            <Search className="pointer-events-none absolute top-3 left-3 size-4 text-ink-subtle" />
             <Input
               type="search"
               placeholder={`Search ${directoryLabelLower} by name, email, or phone number...`}
-              className="h-10 w-full rounded-xl border-[#cedbd3] bg-[#f5f7f3]/50 pl-9 text-[#183630] placeholder:text-[#788b83] focus:bg-white"
+              className="h-10 w-full rounded-xl border-border bg-canvas/50 pl-9 text-ink placeholder:text-ink-subtle focus:bg-surface"
               value={search}
               onChange={(event) => {
                 setSearch(event.target.value)
@@ -226,7 +226,7 @@ const MembersPage = ({ role }: MembersPageProps) => {
               <button
                 type="button"
                 onClick={() => setSearch("")}
-                className="absolute top-3 right-3 text-[#788b83] transition-colors hover:text-[#183630]"
+                className="absolute top-3 right-3 text-ink-subtle transition-colors hover:text-ink"
                 aria-label={`Clear ${personLabel} search`}
               >
                 <X className="size-4" />
@@ -236,7 +236,7 @@ const MembersPage = ({ role }: MembersPageProps) => {
 
           <div className="relative w-full md:w-44">
             <select
-              className="h-10 w-full cursor-pointer appearance-none rounded-xl border border-[#cedbd3] bg-[#f5f7f3]/50 py-1.5 pr-9 pl-3 text-sm text-[#183630] outline-none transition-colors focus:border-ring focus:ring-3 focus:ring-ring/50 focus:bg-white"
+              className="h-10 w-full cursor-pointer appearance-none rounded-xl border border-border bg-canvas/50 py-1.5 pr-9 pl-3 text-sm text-ink outline-none transition-colors focus:border-ring focus:ring-3 focus:ring-ring/50 focus:bg-surface"
               value={isActive === undefined ? "" : String(isActive)}
               onChange={(event) => {
                 const value = event.target.value
@@ -248,14 +248,14 @@ const MembersPage = ({ role }: MembersPageProps) => {
               <option value="true">Active {directoryLabelLower}</option>
               <option value="false">Inactive {directoryLabelLower}</option>
             </select>
-            <ChevronDown className="pointer-events-none absolute top-3 right-3 size-4 text-[#788b83]" />
+            <ChevronDown className="pointer-events-none absolute top-3 right-3 size-4 text-ink-subtle" />
           </div>
 
           {hasFilters && (
             <Button
               variant="ghost"
               onClick={resetFilters}
-              className="h-10 rounded-xl px-3 text-[#078a76] hover:bg-[#e2f1df] hover:text-[#056c5c]"
+              className="h-10 rounded-xl px-3 text-teal hover:bg-tint hover:text-teal-strong"
             >
               <RotateCcw className="size-4" />
               Reset
@@ -272,7 +272,7 @@ const MembersPage = ({ role }: MembersPageProps) => {
           <Button
             onClick={fetchMembers}
             variant="outline"
-            className="mt-4 flex rounded-xl border-red-200 bg-white text-red-800 hover:bg-red-50"
+            className="mt-4 flex rounded-xl border-red-200 bg-surface text-red-800 hover:bg-red-50"
           >
             <RefreshCw className="size-4" />
             Try again
@@ -280,9 +280,9 @@ const MembersPage = ({ role }: MembersPageProps) => {
         </div>
       ) : loading ? (
         <div className="space-y-4">
-          <div className="hidden overflow-hidden rounded-xl border border-brand bg-white shadow-sm md:block">
+          <div className="hidden overflow-hidden rounded-xl border border-brand bg-surface shadow-sm md:block">
             <Table>
-              <TableHeader className="bg-[#f5f7f3]/50">
+              <TableHeader className="bg-canvas/50">
                 <TableRow>
                   {["Member", "Email", "Phone", "Date of birth", "Groups", "Status"].map((label) => (
                     <TableHead key={label}><Skeleton className="h-4 w-20" /></TableHead>
@@ -302,7 +302,7 @@ const MembersPage = ({ role }: MembersPageProps) => {
           </div>
           <div className="grid grid-cols-1 gap-4 md:hidden">
             {Array.from({ length: 3 }, (_, index) => (
-              <div key={index} className="space-y-3 rounded-xl border border-[#cedbd3] bg-white p-4 shadow-sm">
+              <div key={index} className="space-y-3 rounded-xl border border-border bg-surface p-4 shadow-sm">
                 <Skeleton className="h-5 w-36" />
                 <Skeleton className="h-4 w-full" />
                 <Skeleton className="h-4 w-3/4" />
@@ -311,18 +311,18 @@ const MembersPage = ({ role }: MembersPageProps) => {
           </div>
         </div>
       ) : members.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#cedbd3] bg-white p-12 text-center shadow-sm">
-          <div className="mb-4 flex size-14 items-center justify-center rounded-full bg-[#f5f7f3] text-[#078a76]">
+        <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-surface p-12 text-center shadow-sm">
+          <div className="mb-4 flex size-14 items-center justify-center rounded-full bg-canvas text-teal">
             <Users className="size-7" />
           </div>
           <h2 className="text-lg font-bold text-brand-ink">No {directoryLabelLower} found</h2>
-          <p className="mt-1 max-w-sm text-sm text-[#60736c]">
+          <p className="mt-1 max-w-sm text-sm text-ink-muted">
             {hasFilters
               ? `No ${directoryLabelLower} match the current search or status filter.`
               : `There are no ${personLabel} accounts to display yet.`}
           </p>
           {hasFilters && (
-            <Button variant="outline" onClick={resetFilters} className="mt-6 rounded-xl border-[#cedbd3] text-[#078a76] hover:bg-[#e2f1df]">
+            <Button variant="outline" onClick={resetFilters} className="mt-6 rounded-xl border-border text-teal hover:bg-tint">
               <RotateCcw className="size-4" />
               Reset filters
             </Button>
@@ -330,9 +330,9 @@ const MembersPage = ({ role }: MembersPageProps) => {
         </div>
       ) : (
         <div className="space-y-4">
-          <div className="hidden overflow-hidden rounded-xl border border-brand bg-white shadow-sm md:block">
+          <div className="hidden overflow-hidden rounded-xl border border-brand bg-surface shadow-sm md:block">
             <Table>
-              <TableHeader className="bg-[#f5f7f3]/50">
+              <TableHeader className="bg-canvas/50">
                 <TableRow>
                   <SortableHead label={isAgentsPage ? "Agent" : "Member"} column="name" onSort={handleSort} icon={renderSortIcon("name")} className="w-[220px]" />
                   <SortableHead label="Email" column="email" onSort={handleSort} icon={renderSortIcon("email")} />
@@ -342,23 +342,23 @@ const MembersPage = ({ role }: MembersPageProps) => {
                   <SortableHead label="Status" column="isActive" onSort={handleSort} icon={renderSortIcon("isActive")} className="w-[120px] text-center" />
                 </TableRow>
               </TableHeader>
-              <TableBody className="divide-y divide-[#d9e2dc]">
+              <TableBody className="divide-y divide-border-soft">
                 {sortedMembers.map((member) => (
-                  <TableRow key={member.id} className="transition-colors hover:bg-[#f5f7f3]/35">
+                  <TableRow key={member.id} className="transition-colors hover:bg-canvas/35">
                     <TableCell className="py-3.5">
                       <div className="flex items-center gap-3">
-                        <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#e2f1df] text-xs font-bold text-[#056c5c]">
+                        <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-tint text-xs font-bold text-teal-strong">
                           {getInitials(displayName(member))}
                         </div>
                         <div className="min-w-0">
-                          <p className="truncate font-semibold text-[#183630]" title={displayName(member)}>{displayName(member)}</p>
-                          <p className="font-mono text-xs text-[#788b83]">ID · {member.id.slice(0, 8)}</p>
+                          <p className="truncate font-semibold text-ink" title={displayName(member)}>{displayName(member)}</p>
+                          <p className="font-mono text-xs text-ink-subtle">ID · {member.id.slice(0, 8)}</p>
                         </div>
                       </div>
                     </TableCell>
                     <TableCell><MemberContact icon={<Mail className="size-3.5" />} value={member.email} /></TableCell>
                     <TableCell><MemberContact icon={<Phone className="size-3.5" />} value={member.phoneNumber || "—"} /></TableCell>
-                    <TableCell className="text-[#60736c]">{formatDate(member.dateOfBirth)}</TableCell>
+                    <TableCell className="text-ink-muted">{formatDate(member.dateOfBirth)}</TableCell>
                     <TableCell><GroupBadges groups={groupNames(member)} /></TableCell>
                     <TableCell className="text-center"><MemberStatus isActive={member.isActive} /></TableCell>
                   </TableRow>
@@ -369,33 +369,33 @@ const MembersPage = ({ role }: MembersPageProps) => {
 
           <div className="grid grid-cols-1 gap-4 md:hidden">
             {sortedMembers.map((member) => (
-              <article key={member.id} className="space-y-3 rounded-xl border border-[#cedbd3] bg-white p-4 shadow-sm">
+              <article key={member.id} className="space-y-3 rounded-xl border border-border bg-surface p-4 shadow-sm">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-3">
-                    <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#e2f1df] text-xs font-bold text-[#056c5c]">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-tint text-xs font-bold text-teal-strong">
                       {getInitials(displayName(member))}
                     </div>
                     <div className="min-w-0">
-                      <h2 className="truncate font-bold text-[#183630]">{displayName(member)}</h2>
-                      <p className="truncate text-xs text-[#788b83]">{member.email}</p>
+                      <h2 className="truncate font-bold text-ink">{displayName(member)}</h2>
+                      <p className="truncate text-xs text-ink-subtle">{member.email}</p>
                     </div>
                   </div>
                   <MemberStatus isActive={member.isActive} />
                 </div>
-                <div className="grid grid-cols-2 gap-x-4 gap-y-3 border-y border-[#d9e2dc] py-3 text-xs">
+                <div className="grid grid-cols-2 gap-x-4 gap-y-3 border-y border-border-soft py-3 text-xs">
                   <MobileDetail label="Phone" value={member.phoneNumber || "—"} />
                   <MobileDetail label="Date of birth" value={formatDate(member.dateOfBirth)} />
                 </div>
                 <div>
-                  <p className="mb-1.5 text-xs text-[#788b83]">Groups</p>
+                  <p className="mb-1.5 text-xs text-ink-subtle">Groups</p>
                   <GroupBadges groups={groupNames(member)} />
                 </div>
               </article>
             ))}
           </div>
 
-          <div className="flex flex-col gap-4 rounded-xl border border-brand bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap items-center gap-4 text-xs text-[#60736c] sm:text-sm">
+          <div className="flex flex-col gap-4 rounded-xl border border-brand bg-surface p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-wrap items-center gap-4 text-xs text-ink-muted sm:text-sm">
               <span>
                 Showing <span className="font-semibold text-brand-ink">{(pageNumber - 1) * pageSize + 1}</span> to{" "}
                 <span className="font-semibold text-brand-ink">{Math.min(pageNumber * pageSize, totalCount)}</span> of{" "}
@@ -405,7 +405,7 @@ const MembersPage = ({ role }: MembersPageProps) => {
                 Rows per page:
                 <span className="relative">
                   <select
-                    className="h-8 cursor-pointer appearance-none rounded-lg border border-[#cedbd3] bg-[#f5f7f3]/50 py-0.5 pr-6 pl-2 text-xs text-[#183630] outline-none"
+                    className="h-8 cursor-pointer appearance-none rounded-lg border border-border bg-canvas/50 py-0.5 pr-6 pl-2 text-xs text-ink outline-none"
                     value={pageSize}
                     onChange={(event) => {
                       setPageSize(Number(event.target.value))
@@ -417,7 +417,7 @@ const MembersPage = ({ role }: MembersPageProps) => {
                     <option value={20}>20</option>
                     <option value={50}>50</option>
                   </select>
-                  <ChevronDown className="pointer-events-none absolute top-2 right-1.5 size-3.5 text-[#788b83]" />
+                  <ChevronDown className="pointer-events-none absolute top-2 right-1.5 size-3.5 text-ink-subtle" />
                 </span>
               </label>
             </div>
@@ -488,7 +488,7 @@ function SortableHead({
   return (
     <TableHead
       onClick={() => onSort(column)}
-      className={cn("cursor-pointer font-semibold text-brand-ink transition-colors hover:bg-[#f5f7f3]/70", className)}
+      className={cn("cursor-pointer font-semibold text-brand-ink transition-colors hover:bg-canvas/70", className)}
     >
       <div className="flex items-center gap-1.5">
         {label}
@@ -500,7 +500,7 @@ function SortableHead({
 
 function MemberContact({ icon, value }: { icon: React.ReactNode; value: string }) {
   return (
-    <span className="flex max-w-48 items-center gap-1.5 text-[#60736c]" title={value}>
+    <span className="flex max-w-48 items-center gap-1.5 text-ink-muted" title={value}>
       {icon}
       <span className="truncate">{value}</span>
     </span>
@@ -508,16 +508,16 @@ function MemberContact({ icon, value }: { icon: React.ReactNode; value: string }
 }
 
 function GroupBadges({ groups }: { groups: string[] }) {
-  if (groups.length === 0) return <span className="text-sm text-[#788b83]">No groups</span>
+  if (groups.length === 0) return <span className="text-sm text-ink-subtle">No groups</span>
 
   return (
     <div className="flex max-w-52 flex-wrap gap-1.5">
       {groups.slice(0, 2).map((group) => (
-        <span key={group} className="max-w-32 truncate rounded-full border border-[#c3e4ba]/50 bg-[#e2f1df]/60 px-2 py-0.5 text-xs font-medium text-[#056c5c]" title={group}>
+        <span key={group} className="max-w-32 truncate rounded-full border border-leaf/50 bg-tint/60 px-2 py-0.5 text-xs font-medium text-teal-strong" title={group}>
           {group}
         </span>
       ))}
-      {groups.length > 2 && <span className="rounded-full bg-[#f5f7f3] px-2 py-0.5 text-xs font-medium text-[#60736c]">+{groups.length - 2}</span>}
+      {groups.length > 2 && <span className="rounded-full bg-canvas px-2 py-0.5 text-xs font-medium text-ink-muted">+{groups.length - 2}</span>}
     </div>
   )
 }
@@ -525,8 +525,8 @@ function GroupBadges({ groups }: { groups: string[] }) {
 function MobileDetail({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="text-[#788b83]">{label}</p>
-      <p className="mt-0.5 truncate font-semibold text-[#183630]">{value}</p>
+      <p className="text-ink-subtle">{label}</p>
+      <p className="mt-0.5 truncate font-semibold text-ink">{value}</p>
     </div>
   )
 }

@@ -61,35 +61,35 @@ const MetricCard = ({
   caption: string
   progress: number
 }) => (
-  <div className="rounded-xl border border-brand bg-white p-5 shadow-sm transition-colors hover:border-[#078a76]/40">
+  <div className="rounded-xl border border-brand bg-surface p-5 shadow-sm transition-colors hover:border-teal/40">
     <div className="flex items-start justify-between gap-3">
       <div>
-        <p className="text-xs font-medium text-[#788b83]">{label}</p>
+        <p className="text-xs font-medium text-ink-subtle">{label}</p>
         <p className="mt-1.5 text-3xl font-bold tracking-tight text-brand-ink">{value}</p>
       </div>
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-[#c3e4ba]/40 bg-[#e2f1df]/70 text-[#056c5c]">
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-leaf/40 bg-tint/70 text-teal-strong">
         <Icon className="size-5" />
       </span>
     </div>
     <div className="mt-4">
-      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#eef2ef]">
+      <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
         <div
-          className="h-full rounded-full bg-[#078a76] transition-all duration-500"
+          className="h-full rounded-full bg-primary transition-all duration-500"
           style={{ width: `${Math.min(100, Math.max(0, progress))}%` }}
         />
       </div>
-      <p className="mt-2 text-xs text-[#60736c]">{caption}</p>
+      <p className="mt-2 text-xs text-ink-muted">{caption}</p>
     </div>
   </div>
 )
 
 const EmptyState = ({ icon: Icon, title, message }: { icon: React.ElementType; title: string; message: string }) => (
-  <div className="flex min-h-52 flex-col items-center justify-center rounded-xl border border-dashed border-[#cedbd3] bg-[#f5f7f3]/40 p-8 text-center">
-    <span className="mb-3 flex size-10 items-center justify-center rounded-full border border-[#cedbd3] bg-white text-[#078a76]">
+  <div className="flex min-h-52 flex-col items-center justify-center rounded-xl border border-dashed border-border bg-canvas/40 p-8 text-center">
+    <span className="mb-3 flex size-10 items-center justify-center rounded-full border border-border bg-surface text-teal">
       <Icon className="size-5" />
     </span>
     <p className="text-sm font-semibold text-brand-ink">{title}</p>
-    <p className="mt-1 max-w-xs text-xs text-[#60736c]">{message}</p>
+    <p className="mt-1 max-w-xs text-xs text-ink-muted">{message}</p>
   </div>
 )
 
@@ -100,51 +100,51 @@ const GroupCard = ({ group }: { group: AssignedGroup }) => {
   return (
     <Link
       to={`/groups/${encodeURIComponent(group.groupId)}`}
-      className="block rounded-xl border border-[#d9e2dc] p-4 transition-colors hover:border-[#078a76]/45 hover:bg-[#f5f7f3]/50"
+      className="block rounded-xl border border-border-soft p-4 transition-colors hover:border-teal/45 hover:bg-canvas/50"
     >
       <div className="flex items-start gap-3">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-[#c3e4ba]/40 bg-[#e2f1df]/70 text-xs font-bold text-[#056c5c]">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-leaf/40 bg-tint/70 text-xs font-bold text-teal-strong">
           {getInitials(group.groupName)}
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
-              <p className="truncate font-semibold text-[#183630]" title={group.groupName}>
+              <p className="truncate font-semibold text-ink" title={group.groupName}>
                 {group.groupName}
               </p>
-              <p className="mt-0.5 text-xs text-[#788b83]">{bisiType}</p>
+              <p className="mt-0.5 text-xs text-ink-subtle">{bisiType}</p>
             </div>
             <span
               className={cn(
                 "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2 py-0.5 text-[10px] font-bold",
                 group.isActive
-                  ? "border-[#c3e4ba]/40 bg-[#e2f1df]/70 text-[#056c5c]"
+                  ? "border-leaf/40 bg-tint/70 text-teal-strong"
                   : "border-gray-200 bg-gray-100 text-gray-500",
               )}
             >
-              <span className={cn("size-1.5 rounded-full", group.isActive ? "bg-[#078a76]" : "bg-gray-400")} />
+              <span className={cn("size-1.5 rounded-full", group.isActive ? "bg-primary" : "bg-gray-400")} />
               {group.isActive ? "Active" : "Inactive"}
             </span>
           </div>
           <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
-            <span className="text-[#60736c]">
-              Monthly <strong className="font-semibold text-[#183630]">{formatCurrency(group.monthlyAmount)}</strong>
+            <span className="text-ink-muted">
+              Monthly <strong className="font-semibold text-ink">{formatCurrency(group.monthlyAmount)}</strong>
             </span>
-            <span className="text-right text-[#60736c]">
-              Collection day <strong className="font-semibold text-[#183630]">{group.collectionDay}</strong>
+            <span className="text-right text-ink-muted">
+              Collection day <strong className="font-semibold text-ink">{group.collectionDay}</strong>
             </span>
           </div>
           <div className="mt-3">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-medium text-[#29463f]">{group.joinedMembers} of {group.totalMembers} members</span>
-              <span className="text-[#788b83]">{group.availableSlots} slots open</span>
+              <span className="font-medium text-ink-soft">{group.joinedMembers} of {group.totalMembers} members</span>
+              <span className="text-ink-subtle">{group.availableSlots} slots open</span>
             </div>
-            <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[#eef2ef]">
-              <div className="h-full rounded-full bg-[#078a76]" style={{ width: `${occupancy}%` }} />
+            <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-muted">
+              <div className="h-full rounded-full bg-primary" style={{ width: `${occupancy}%` }} />
             </div>
           </div>
         </div>
-        <ChevronRight className="mt-1 size-4 shrink-0 text-[#a0b0aa]" />
+        <ChevronRight className="mt-1 size-4 shrink-0 text-[#a0b0aa] dark:text-ink-faint" />
       </div>
     </Link>
   )
@@ -152,12 +152,12 @@ const GroupCard = ({ group }: { group: AssignedGroup }) => {
 
 const ActivityItem = ({ activity }: { activity: AgentDashboardActivity }) => (
   <div className="flex gap-3 rounded-xl p-2.5">
-    <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-[#c3e4ba]/40 bg-[#e2f1df]/70 text-[#056c5c]">
+    <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-leaf/40 bg-tint/70 text-teal-strong">
       <Activity className="size-4" />
     </span>
     <div className="min-w-0 flex-1">
-      <p className="text-sm leading-5 text-[#29463f]">{activity.message}</p>
-      <p className="mt-1 flex items-center gap-1 text-xs text-[#788b83]">
+      <p className="text-sm leading-5 text-ink-soft">{activity.message}</p>
+      <p className="mt-1 flex items-center gap-1 text-xs text-ink-subtle">
         <Clock3 className="size-3" />
         {formatActivityTime(activity.createdAt)}
       </p>
@@ -209,13 +209,13 @@ const AgentDashboardPage = () => {
           <h1 className="text-page-title font-bold tracking-tight text-brand-ink">
             {greetingForNow()}, {firstName}
           </h1>
-          <p className="mt-1 text-sm text-[#60736c]">Track your assigned savings groups, members, and join requests.</p>
+          <p className="mt-1 text-sm text-ink-muted">Track your assigned savings groups, members, and join requests.</p>
         </div>
         <Button
           onClick={fetchDashboard}
           disabled={loading}
           variant="outline"
-          className="h-10 cursor-pointer gap-2 rounded-xl border-[#cedbd3] bg-white px-4 text-[#29463f] hover:bg-[#f5f7f3] sm:self-center"
+          className="h-10 cursor-pointer gap-2 rounded-xl border-border bg-surface px-4 text-ink-soft hover:bg-canvas sm:self-center"
         >
           <RefreshCw className={cn("size-4", loading && "animate-spin")} />
           <span>Refresh</span>
@@ -230,7 +230,7 @@ const AgentDashboardPage = () => {
           <Button
             onClick={fetchDashboard}
             variant="outline"
-            className="mt-4 cursor-pointer rounded-xl border-red-200 bg-white text-red-800 hover:bg-red-50"
+            className="mt-4 cursor-pointer rounded-xl border-red-200 bg-surface text-red-800 hover:bg-red-50"
           >
             Try Again
           </Button>
@@ -239,7 +239,7 @@ const AgentDashboardPage = () => {
         <div className="space-y-6">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {Array.from({ length: 4 }, (_, index) => (
-              <div key={index} className="rounded-xl border border-brand bg-white p-5 shadow-sm">
+              <div key={index} className="rounded-xl border border-brand bg-surface p-5 shadow-sm">
                 <div className="flex items-start justify-between">
                   <div className="space-y-2"><Skeleton className="h-3 w-24" /><Skeleton className="h-8 w-16" /></div>
                   <Skeleton className="size-10 rounded-xl" />
@@ -288,15 +288,15 @@ const AgentDashboardPage = () => {
           </div>
 
           <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1.45fr)_minmax(20rem,1fr)]">
-            <section className="rounded-xl border border-brand bg-white shadow-sm">
+            <section className="rounded-xl border border-brand bg-surface shadow-sm">
               <div className="flex items-start justify-between gap-4 p-5">
                 <div>
                   <h2 className="text-base font-bold text-brand-ink">Assigned Groups</h2>
-                  <p className="mt-0.5 text-xs text-[#60736c]">Capacity and collection details for the groups you manage.</p>
+                  <p className="mt-0.5 text-xs text-ink-muted">Capacity and collection details for the groups you manage.</p>
                 </div>
-                <Link to="/groups" className="shrink-0 text-sm font-semibold text-[#078a76] hover:text-[#056c5c]">View all</Link>
+                <Link to="/groups" className="shrink-0 text-sm font-semibold text-teal hover:text-teal-strong">View all</Link>
               </div>
-              <div className="h-px bg-[#d9e2dc]" />
+              <div className="h-px bg-border-soft" />
               <div className="space-y-3 p-4">
                 {dashboard?.assignedGroups?.length ? (
                   dashboard.assignedGroups.map((group) => <GroupCard key={group.groupId} group={group} />)
@@ -306,12 +306,12 @@ const AgentDashboardPage = () => {
               </div>
             </section>
 
-            <section className="flex flex-col rounded-xl border border-brand bg-white shadow-sm">
+            <section className="flex flex-col rounded-xl border border-brand bg-surface shadow-sm">
               <div className="p-5">
                 <h2 className="text-base font-bold text-brand-ink">Recent Activity</h2>
-                <p className="mt-0.5 text-xs text-[#60736c]">Latest updates from your assigned groups.</p>
+                <p className="mt-0.5 text-xs text-ink-muted">Latest updates from your assigned groups.</p>
               </div>
-              <div className="h-px bg-[#d9e2dc]" />
+              <div className="h-px bg-border-soft" />
               <div className="flex-1 space-y-1 p-3">
                 {dashboard?.recentActivities?.length ? (
                   dashboard.recentActivities.map((activity) => <ActivityItem key={activity.id} activity={activity} />)

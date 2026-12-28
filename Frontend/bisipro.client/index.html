@@ -5,6 +5,12 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>bisipro.client</title>
+    <script>
+      // Set the saved theme before the page is drawn, so dark mode does not flash white.
+      try {
+        if (localStorage.getItem("bisipro-theme") === "dark") document.documentElement.classList.add("dark")
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

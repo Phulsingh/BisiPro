@@ -5,9 +5,9 @@ import { Topbar } from "@/layouts/Topbar"
 
 export function MainLayout() {
   return (
-    <SidebarProvider className="min-h-screen bg-[#f5f7f3]" style={{ "--sidebar-width": "17.25rem" } as React.CSSProperties}>
+    <SidebarProvider className="min-h-screen bg-canvas" style={{ "--sidebar-width": "17.25rem" } as React.CSSProperties}>
       <NavConfig />
-      <SidebarInset className="min-h-screen bg-[#f5f7f3]">
+      <SidebarInset className="min-h-screen bg-canvas">
         <Topbar />
         <div className="flex-1 p-4 sm:p-6 lg:p-8"><Outlet /></div>
       </SidebarInset>

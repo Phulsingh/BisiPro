@@ -37,25 +37,25 @@ const StatCard = ({
   caption: string
   ratio: number
 }) => (
-  <div className="rounded-xl border border-brand bg-white p-5 shadow-sm transition-colors hover:border-[#078a76]/40">
+  <div className="rounded-xl border border-brand bg-surface p-5 shadow-sm transition-colors hover:border-teal/40">
     <div className="flex items-start justify-between gap-3">
       <div>
-        <p className="text-xs font-medium text-[#788b83]">{label}</p>
+        <p className="text-xs font-medium text-ink-subtle">{label}</p>
         <p className="mt-1.5 text-3xl font-bold tracking-tight text-brand-ink">{value}</p>
       </div>
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-[#c3e4ba]/40 bg-[#e2f1df]/70 text-[#056c5c]">
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-leaf/40 bg-tint/70 text-teal-strong">
         <Icon className="size-5" />
       </span>
     </div>
 
     <div className="mt-4">
-      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#eef2ef]">
+      <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
         <div
-          className="h-full rounded-full bg-[#078a76] transition-all duration-500"
+          className="h-full rounded-full bg-primary transition-all duration-500"
           style={{ width: `${Math.min(100, Math.max(0, ratio))}%` }}
         />
       </div>
-      <p className="mt-2 text-xs text-[#60736c]">{caption}</p>
+      <p className="mt-2 text-xs text-ink-muted">{caption}</p>
     </div>
   </div>
 )
@@ -74,24 +74,24 @@ const ListCard = ({
   viewAllHref: string
   children: React.ReactNode
 }) => (
-  <div className="flex flex-col rounded-xl border border-brand bg-white shadow-sm">
+  <div className="flex flex-col rounded-xl border border-brand bg-surface shadow-sm">
     <div className="flex items-start justify-between gap-3 p-5">
       <div>
         <h2 className="text-base font-bold text-brand-ink">{title}</h2>
-        <p className="mt-0.5 text-xs text-[#60736c]">{description}</p>
+        <p className="mt-0.5 text-xs text-ink-muted">{description}</p>
       </div>
-      <span className="inline-flex shrink-0 items-center rounded-full border border-[#c3e4ba]/40 bg-[#e2f1df]/60 px-2.5 py-0.5 text-[10px] font-bold text-[#056c5c]">
+      <span className="inline-flex shrink-0 items-center rounded-full border border-leaf/40 bg-tint/60 px-2.5 py-0.5 text-[10px] font-bold text-teal-strong">
         {count}
       </span>
     </div>
 
-    <div className="h-px bg-[#d9e2dc]" />
+    <div className="h-px bg-border-soft" />
     <div className="flex-1 p-3">{children}</div>
-    <div className="h-px bg-[#d9e2dc]" />
+    <div className="h-px bg-border-soft" />
 
     <Link
       to={viewAllHref}
-      className="flex items-center justify-center gap-1.5 p-3 text-sm font-semibold text-[#078a76] transition-colors hover:bg-[#f5f7f3]/60 hover:text-[#056c5c]"
+      className="flex items-center justify-center gap-1.5 p-3 text-sm font-semibold text-teal transition-colors hover:bg-canvas/60 hover:text-teal-strong"
     >
       <span>View all</span>
       <ArrowRight className="size-4" />
@@ -101,12 +101,12 @@ const ListCard = ({
 
 /** Placeholder shown inside a list card when the API returns no rows */
 const EmptyList = ({ icon: Icon, message }: { icon: React.ElementType; message: string }) => (
-  <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#cedbd3] bg-[#f5f7f3]/40 p-8 text-center">
-    <div className="mb-2 flex size-10 items-center justify-center rounded-full border border-[#cedbd3] bg-white text-[#078a76]">
+  <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-canvas/40 p-8 text-center">
+    <div className="mb-2 flex size-10 items-center justify-center rounded-full border border-border bg-surface text-teal">
       <Icon className="size-5" />
     </div>
     <p className="text-sm font-semibold text-brand-ink">Nothing yet</p>
-    <p className="mt-1 max-w-[15rem] text-xs text-[#60736c]">{message}</p>
+    <p className="mt-1 max-w-[15rem] text-xs text-ink-muted">{message}</p>
   </div>
 )
 
@@ -162,7 +162,7 @@ const Dashboard = () => {
           <h1 className="text-page-title font-bold tracking-tight text-brand-ink">
             {greetingForNow()}, {firstName}
           </h1>
-          <p className="mt-1 text-sm text-[#60736c]">
+          <p className="mt-1 text-sm text-ink-muted">
             Here's how your savings groups and members are tracking across the workspace today.
           </p>
         </div>
@@ -170,7 +170,7 @@ const Dashboard = () => {
           onClick={fetchDashboard}
           disabled={loading}
           variant="outline"
-          className="h-10 cursor-pointer gap-2 rounded-xl border-[#cedbd3] bg-white px-4 text-[#29463f] hover:bg-[#f5f7f3] sm:self-center"
+          className="h-10 cursor-pointer gap-2 rounded-xl border-border bg-surface px-4 text-ink-soft hover:bg-canvas sm:self-center"
         >
           <RefreshCw className={cn("size-4", loading && "animate-spin")} />
           <span>Refresh</span>
@@ -186,7 +186,7 @@ const Dashboard = () => {
           <Button
             onClick={fetchDashboard}
             variant="outline"
-            className="mt-4 flex cursor-pointer items-center gap-2 rounded-xl border-red-200 bg-white text-red-800 hover:bg-red-50"
+            className="mt-4 flex cursor-pointer items-center gap-2 rounded-xl border-red-200 bg-surface text-red-800 hover:bg-red-50"
           >
             <RefreshCw className="size-4" />
             <span>Try Again</span>
@@ -197,7 +197,7 @@ const Dashboard = () => {
         <div className="space-y-6">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {[...Array(4)].map((_, idx) => (
-              <div key={idx} className="rounded-xl border border-brand bg-white p-5 shadow-sm">
+              <div key={idx} className="rounded-xl border border-brand bg-surface p-5 shadow-sm">
                 <div className="flex items-start justify-between">
                   <div className="space-y-2">
                     <Skeleton className="h-3 w-24" />
@@ -213,12 +213,12 @@ const Dashboard = () => {
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             {[...Array(2)].map((_, cardIdx) => (
-              <div key={cardIdx} className="rounded-xl border border-brand bg-white shadow-sm">
+              <div key={cardIdx} className="rounded-xl border border-brand bg-surface shadow-sm">
                 <div className="space-y-2 p-5">
                   <Skeleton className="h-5 w-40" />
                   <Skeleton className="h-3 w-56" />
                 </div>
-                <div className="h-px bg-[#d9e2dc]" />
+                <div className="h-px bg-border-soft" />
                 <div className="space-y-2 p-3">
                   {[...Array(5)].map((_, rowIdx) => (
                     <div key={rowIdx} className="flex items-center gap-3 p-2">
@@ -284,24 +284,24 @@ const Dashboard = () => {
                     <li key={group.id}>
                       <Link
                         to="/groups"
-                        className="flex items-center gap-3 rounded-xl p-2.5 transition-colors hover:bg-[#f5f7f3]/70"
+                        className="flex items-center gap-3 rounded-xl p-2.5 transition-colors hover:bg-canvas/70"
                       >
-                        <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-[#c3e4ba]/40 bg-[#e2f1df]/70 text-xs font-bold text-[#056c5c]">
+                        <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-leaf/40 bg-tint/70 text-xs font-bold text-teal-strong">
                           {getInitials(group.groupName)}
                         </span>
                         <div className="min-w-0 flex-1">
                           <p
-                            className="truncate font-semibold text-[#183630]"
+                            className="truncate font-semibold text-ink"
                             title={group.groupName}
                           >
                             {group.groupName}
                           </p>
-                          <p className="mt-0.5 flex items-center gap-1 text-xs text-[#788b83]">
+                          <p className="mt-0.5 flex items-center gap-1 text-xs text-ink-subtle">
                             <CalendarDays className="size-3" />
                             Created {formatDate(group.createdAt)}
                           </p>
                         </div>
-                        <ChevronRight className="size-4 shrink-0 text-[#a0b0aa]" />
+                        <ChevronRight className="size-4 shrink-0 text-[#a0b0aa] dark:text-ink-faint" />
                       </Link>
                     </li>
                   ))}
@@ -327,26 +327,26 @@ const Dashboard = () => {
                     <li key={`${member.id}-${member.groupId}`}>
                       <Link
                         to={`/group/members/${member.id}`}
-                        className="flex items-center gap-3 rounded-xl p-2.5 transition-colors hover:bg-[#f5f7f3]/70"
+                        className="flex items-center gap-3 rounded-xl p-2.5 transition-colors hover:bg-canvas/70"
                       >
-                        <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-[#c3e4ba]/40 bg-[#e2f1df]/70 text-xs font-bold text-[#056c5c]">
+                        <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-leaf/40 bg-tint/70 text-xs font-bold text-teal-strong">
                           {getInitials(member.fullName)}
                         </span>
                         <div className="min-w-0 flex-1">
-                          <p className="truncate font-semibold text-[#183630]" title={member.fullName}>
+                          <p className="truncate font-semibold text-ink" title={member.fullName}>
                             {member.fullName}
                           </p>
-                          <p className="mt-0.5 flex items-center gap-1.5 text-xs text-[#788b83]">
+                          <p className="mt-0.5 flex items-center gap-1.5 text-xs text-ink-subtle">
                             <Users className="size-3 shrink-0" />
                             <span className="truncate" title={member.groupName}>
                               {member.groupName}
                             </span>
                           </p>
                         </div>
-                        <span className="hidden shrink-0 text-xs text-[#60736c] sm:block">
+                        <span className="hidden shrink-0 text-xs text-ink-muted sm:block">
                           {formatDate(member.joinedDate)}
                         </span>
-                        <ChevronRight className="size-4 shrink-0 text-[#a0b0aa]" />
+                        <ChevronRight className="size-4 shrink-0 text-[#a0b0aa] dark:text-ink-faint" />
                       </Link>
                     </li>
                   ))}

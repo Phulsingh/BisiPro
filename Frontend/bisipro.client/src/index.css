@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* `dark:` styles follow the app's own switch (the .dark class on <html>), not the Windows setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   font-family: Inter, "Segoe UI", Arial, Helvetica, sans-serif;
   font-synthesis: none;
@@ -25,6 +28,9 @@
   --bisipro-text-muted:   #60736c;
   --bisipro-text-subtle:  #788b83;
   --bisipro-text-faint:   #94a39d;
+  --bisipro-border-faint: #e4ebe6;
+  --bisipro-tint-soft:    #eef5f0;
+  --bisipro-field:        #f8faf8;
 
   /* ── Semantic component tokens mapped to BisiPro palette ── */
   --background:            var(--bisipro-canvas);
@@ -38,6 +44,7 @@
 
   --primary:               var(--bisipro-teal);
   --primary-foreground:    #ffffff;
+  --primary-hover:         var(--bisipro-teal-dark);
 
   --secondary:             var(--bisipro-surface-tint);
   --secondary-foreground:  var(--bisipro-forest);
@@ -50,6 +57,10 @@
 
   --destructive:           #dc2626;
   --destructive-foreground:#ffffff;
+
+  /* Solid red buttons with white text, the same in both themes */
+  --danger:                oklch(57.7% 0.245 27.325);
+  --danger-hover:          oklch(50.5% 0.213 27.518);
 
   --success:               #16a34a;
   --success-foreground:    #ffffff;
@@ -88,6 +99,71 @@
   --shadow-card: 0 4px 12px -2px rgb(24 54 48 / 0.06), 0 2px 4px -2px rgb(24 54 48 / 0.04);
 }
 
+/* ──────────────────────────────────────────────────────────────────────────
+   Dark theme. ThemeProvider puts the .dark class on <html>; every token above
+   that points at a --bisipro-* colour follows these values automatically.
+   ────────────────────────────────────────────────────────────────────────── */
+.dark {
+  color-scheme: dark;
+
+  --bisipro-ink:          #e8f1ed;
+  --bisipro-forest:       #1f5347;
+  --bisipro-teal:         #45c4ae;
+  --bisipro-teal-dark:    #6fd6c3;
+  --bisipro-mint:         #2f6a5c;
+  --bisipro-leaf:         #35604f;
+  --bisipro-canvas:       #0f1b18;
+  --bisipro-surface:      #172723;
+  --bisipro-surface-tint: #1f3d35;
+  --bisipro-tint-soft:    #1b312b;
+  --bisipro-field:        #12201c;
+  --bisipro-border:       #2f4740;
+  --bisipro-border-soft:  #283c36;
+  --bisipro-border-faint: #233530;
+  --bisipro-text:         #c9d9d2;
+  --bisipro-text-muted:   #a3b8af;
+  --bisipro-text-subtle:  #8da299;
+  --bisipro-text-faint:   #899e95;
+
+  /* Buttons keep a deeper teal than the text so white labels stay readable. */
+  --primary:                   #08806e;
+  --primary-hover:             #066e5f;
+  --secondary-foreground:      #d3ebe1;
+  --accent-foreground:         #e8f1ed;
+  --sidebar-primary:           #08806e;
+  --sidebar-accent-foreground: #d3ebe1;
+  --muted:                     #20342e;
+  --destructive:               #f87171;
+
+  /* Status colours: the pages use the light Tailwind shades (bg-red-50,
+     text-red-800, ...), so those shades are re-coloured here for dark. */
+  --color-red-50:     #3a1d1d;
+  --color-red-200:    #6b2f2f;
+  --color-red-300:    #8a3b3b;
+  --color-red-500:    #f87171;
+  --color-red-600:    #f87171;
+  --color-red-700:    #fca5a5;
+  --color-red-800:    #fecaca;
+  --color-amber-50:   #33270f;
+  --color-amber-200:  #6b5120;
+  --color-amber-700:  #fcd34d;
+  --color-blue-50:    #14283d;
+  --color-blue-200:   #2b4e73;
+  --color-blue-700:   #93c5fd;
+  --color-purple-50:  #2b1d3d;
+  --color-purple-200: #533a75;
+  --color-purple-700: #d8b4fe;
+  --color-gray-100:   #25342f;
+  --color-gray-200:   #3a4b45;
+  --color-gray-400:   #9aa8a2;
+  --color-gray-500:   #a3b1ab;
+  --color-gray-600:   #b6c2bd;
+  --color-gray-800:   #dbe3df;
+
+  --shadow-soft: 0 1px 2px 0 rgb(0 0 0 / 0.3), 0 1px 3px 0 rgb(0 0 0 / 0.35);
+  --shadow-card: 0 4px 12px -2px rgb(0 0 0 / 0.35), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+}
+
 * {
   box-sizing: border-box;
 }
@@ -119,6 +195,7 @@ body {
   --color-popover-foreground: var(--popover-foreground);
   --color-primary:            var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover:      var(--primary-hover);
   --color-secondary:          var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted:              var(--muted);
@@ -127,6 +204,8 @@ body {
   --color-accent-foreground:  var(--accent-foreground);
   --color-destructive:        var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
+  --color-danger:             var(--danger);
+  --color-danger-hover:       var(--danger-hover);
   --color-success:            var(--success);
   --color-success-foreground: var(--success-foreground);
   --color-warning:            var(--warning);
@@ -142,6 +221,27 @@ body {
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border:     var(--sidebar-border);
   --color-sidebar-ring:       var(--sidebar-ring);
+
+  /* BisiPro palette. Use these in pages (text-ink, bg-surface, ...) instead of
+     hex values, so the colours change with the theme. */
+  --color-ink:                var(--bisipro-ink);
+  --color-ink-soft:           var(--bisipro-text);
+  --color-ink-muted:          var(--bisipro-text-muted);
+  --color-ink-subtle:         var(--bisipro-text-subtle);
+  --color-ink-faint:          var(--bisipro-text-faint);
+  --color-canvas:             var(--bisipro-canvas);
+  --color-surface:            var(--bisipro-surface);
+  --color-field:              var(--bisipro-field);
+  --color-tint:               var(--bisipro-surface-tint);
+  --color-tint-soft:          var(--bisipro-tint-soft);
+  --color-border-soft:        var(--bisipro-border-soft);
+  --color-border-faint:       var(--bisipro-border-faint);
+  --color-teal:               var(--bisipro-teal);
+  --color-teal-strong:        var(--bisipro-teal-dark);
+  --color-mint:               var(--bisipro-mint);
+  --color-leaf:               var(--bisipro-leaf);
+  --color-forest:             var(--bisipro-forest);
+  --color-forest-foreground:  #d9f0c9;
 
   --shadow-soft: var(--shadow-soft);
   --shadow-card: var(--shadow-card);
@@ -169,6 +269,21 @@ body {
   }
 }
 
+/* Tailwind v4 shows the normal arrow on buttons. Show the hand on everything
+   that can be clicked, unless it is disabled. */
+@layer base {
+  a[href],
+  summary,
+  button:not(:disabled, [aria-disabled="true"]),
+  select:not(:disabled),
+  input:is([type="checkbox"], [type="radio"], [type="file"], [type="submit"], [type="button"]):not(:disabled),
+  ::file-selector-button,
+  ::-webkit-calendar-picker-indicator,
+  :is([role="button"], [role="link"], [role="option"], [role="menuitem"], [role="tab"], [role="checkbox"], [role="radio"], [role="switch"]):not([aria-disabled="true"], [data-disabled]) {
+    cursor: pointer;
+  }
+}
+
 /* ── Semantic utility helpers ── */
 .font-display        { font-family: var(--font-display); }
 .font-body           { font-family: var(--font-body); }
@@ -182,5 +297,5 @@ body {
 .text-brand          { color: var(--bisipro-teal); }
 .bg-brand-canvas     { background-color: var(--bisipro-canvas); }
 .bg-brand-forest     { background-color: var(--bisipro-forest); }
-.bg-brand            { background-color: var(--bisipro-teal); }
+.bg-brand            { background-color: var(--primary); }
 .border-brand        { border-color: var(--bisipro-border); }

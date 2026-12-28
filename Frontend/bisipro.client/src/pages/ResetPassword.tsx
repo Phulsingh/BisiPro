@@ -20,7 +20,7 @@ import { Input } from "@/components/ui/input"
 import { authService } from "@/services/authService"
 
 const inputClassName =
-  "h-12 rounded-xl border-[#cedbd3] bg-white pr-11 pl-4 text-[#183630] shadow-[0_1px_2px_rgba(24,54,48,0.04)] placeholder:text-[#92a39c] focus-visible:border-[#078a76] focus-visible:ring-[#078a76]/20"
+  "h-12 rounded-xl border-border bg-surface pr-11 pl-4 text-ink shadow-[0_1px_2px_rgba(24,54,48,0.04)] placeholder:text-ink-faint focus-visible:border-teal focus-visible:ring-teal/20"
 
 /** The password policy surfaced to the user as a live checklist */
 const passwordRules = [
@@ -100,27 +100,27 @@ const ResetPassword = () => {
             <span className="mb-6 flex size-12 items-center justify-center rounded-2xl bg-red-50 text-red-600">
               <CircleAlert className="size-6" />
             </span>
-            <p className="mb-3 text-xs font-bold tracking-[0.18em] text-[#078a76] uppercase">Invalid link</p>
+            <p className="mb-3 text-xs font-bold tracking-[0.18em] text-teal uppercase">Invalid link</p>
             <h1
               id="reset-password-heading"
-              className="font-serif text-4xl leading-[1.06] font-semibold tracking-[-0.045em] text-[#183630] sm:text-[2.7rem]"
+              className="font-serif text-4xl leading-[1.06] font-semibold tracking-[-0.045em] text-ink sm:text-[2.7rem]"
             >
               This link isn't valid.
             </h1>
-            <p className="mt-3 max-w-sm text-[0.95rem] leading-6 text-[#60736c]">
+            <p className="mt-3 max-w-sm text-[0.95rem] leading-6 text-ink-muted">
               The reset link is missing its security token. It may have been copied incompletely or already used.
               Request a fresh link to continue.
             </p>
 
             <Link
               to="/forgot-password"
-              className="mt-7 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#078a76] text-sm font-bold text-white shadow-[0_8px_18px_rgba(7,138,118,0.18)] transition-colors hover:bg-[#056c5c]"
+              className="mt-7 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary text-sm font-bold text-white shadow-[0_8px_18px_rgba(7,138,118,0.18)] transition-colors hover:bg-primary-hover"
             >
               Request a new link <ArrowRight className="size-4" />
             </Link>
             <Link
               to="/login"
-              className="mt-3 flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-[#cedbd3] bg-white text-sm font-semibold text-[#29463f] transition-colors hover:border-[#b3c3ba] hover:bg-[#f8faf8]"
+              className="mt-3 flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-border bg-surface text-sm font-semibold text-ink-soft transition-colors hover:border-[#b3c3ba] dark:hover:border-teal/60 hover:bg-field"
             >
               <ArrowLeft className="size-4" />
               Back to sign in
@@ -129,24 +129,24 @@ const ResetPassword = () => {
         ) : isReset ? (
           /* Success State */
           <div>
-            <span className="mb-6 flex size-12 items-center justify-center rounded-2xl bg-[#e2f1df] text-[#056c5c]">
+            <span className="mb-6 flex size-12 items-center justify-center rounded-2xl bg-tint text-teal-strong">
               <ShieldCheck className="size-6" />
             </span>
-            <p className="mb-3 text-xs font-bold tracking-[0.18em] text-[#078a76] uppercase">All set</p>
+            <p className="mb-3 text-xs font-bold tracking-[0.18em] text-teal uppercase">All set</p>
             <h1
               id="reset-password-heading"
-              className="font-serif text-4xl leading-[1.06] font-semibold tracking-[-0.045em] text-[#183630] sm:text-[2.7rem]"
+              className="font-serif text-4xl leading-[1.06] font-semibold tracking-[-0.045em] text-ink sm:text-[2.7rem]"
             >
               Password updated.
             </h1>
-            <p className="mt-3 max-w-sm text-[0.95rem] leading-6 text-[#60736c]">
+            <p className="mt-3 max-w-sm text-[0.95rem] leading-6 text-ink-muted">
               Your password has been changed. Sign in with your new password to get back to your workspace.
             </p>
 
             <Button
               type="button"
               onClick={() => navigate("/login", { replace: true })}
-              className="mt-7 h-12 w-full cursor-pointer rounded-xl bg-[#078a76] px-4 text-sm font-bold text-white shadow-[0_8px_18px_rgba(7,138,118,0.18)] hover:bg-[#056c5c]"
+              className="mt-7 h-12 w-full cursor-pointer rounded-xl bg-primary px-4 text-sm font-bold text-white shadow-[0_8px_18px_rgba(7,138,118,0.18)] hover:bg-primary-hover"
             >
               Continue to sign in <ArrowRight className="size-4" />
             </Button>
@@ -154,23 +154,23 @@ const ResetPassword = () => {
         ) : (
           /* Reset Form State */
           <div>
-            <span className="mb-6 flex size-12 items-center justify-center rounded-2xl bg-[#e2f1df] text-[#056c5c]">
+            <span className="mb-6 flex size-12 items-center justify-center rounded-2xl bg-tint text-teal-strong">
               <KeyRound className="size-6" />
             </span>
-            <p className="mb-3 text-xs font-bold tracking-[0.18em] text-[#078a76] uppercase">Account recovery</p>
+            <p className="mb-3 text-xs font-bold tracking-[0.18em] text-teal uppercase">Account recovery</p>
             <h1
               id="reset-password-heading"
-              className="font-serif text-4xl leading-[1.06] font-semibold tracking-[-0.045em] text-[#183630] sm:text-[2.7rem]"
+              className="font-serif text-4xl leading-[1.06] font-semibold tracking-[-0.045em] text-ink sm:text-[2.7rem]"
             >
               Set a new password.
             </h1>
-            <p className="mt-3 max-w-sm text-[0.95rem] leading-6 text-[#60736c]">
+            <p className="mt-3 max-w-sm text-[0.95rem] leading-6 text-ink-muted">
               Choose a strong password you haven't used before. You'll use it the next time you sign in.
             </p>
 
             <form className="mt-8 space-y-5" onSubmit={handleSubmit} noValidate>
               <div className="space-y-2">
-                <label htmlFor="newPassword" className="text-sm font-semibold text-[#29463f]">
+                <label htmlFor="newPassword" className="text-sm font-semibold text-ink-soft">
                   New password
                 </label>
                 <div className="relative">
@@ -188,7 +188,7 @@ const ResetPassword = () => {
                   <button
                     type="button"
                     onClick={() => setShowNewPassword((visible) => !visible)}
-                    className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer text-[#788b83] transition-colors hover:text-[#183630]"
+                    className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer text-ink-subtle transition-colors hover:text-ink"
                     aria-label={showNewPassword ? "Hide password" : "Show password"}
                   >
                     {showNewPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
@@ -197,7 +197,7 @@ const ResetPassword = () => {
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="confirmPassword" className="text-sm font-semibold text-[#29463f]">
+                <label htmlFor="confirmPassword" className="text-sm font-semibold text-ink-soft">
                   Confirm new password
                 </label>
                 <div className="relative">
@@ -219,7 +219,7 @@ const ResetPassword = () => {
                   <button
                     type="button"
                     onClick={() => setShowConfirmPassword((visible) => !visible)}
-                    className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer text-[#788b83] transition-colors hover:text-[#183630]"
+                    className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer text-ink-subtle transition-colors hover:text-ink"
                     aria-label={showConfirmPassword ? "Hide password" : "Show password"}
                   >
                     {showConfirmPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
@@ -231,20 +231,20 @@ const ResetPassword = () => {
               </div>
 
               {/* Live password policy checklist */}
-              <ul className="grid grid-cols-1 gap-2 rounded-xl border border-[#cedbd3] bg-white p-4 sm:grid-cols-2">
+              <ul className="grid grid-cols-1 gap-2 rounded-xl border border-border bg-surface p-4 sm:grid-cols-2">
                 {ruleResults.map((rule) => (
                   <li key={rule.label} className="flex items-center gap-2 text-xs">
                     <span
                       className={cn(
                         "flex size-4 shrink-0 items-center justify-center rounded-full border transition-colors",
                         rule.passed
-                          ? "border-[#c3e4ba] bg-[#e2f1df] text-[#056c5c]"
-                          : "border-[#cedbd3] bg-[#f5f7f3] text-transparent"
+                          ? "border-leaf bg-tint text-teal-strong"
+                          : "border-border bg-canvas text-transparent"
                       )}
                     >
                       <Check className="size-2.5" strokeWidth={3.5} />
                     </span>
-                    <span className={rule.passed ? "font-semibold text-[#29463f]" : "text-[#788b83]"}>
+                    <span className={rule.passed ? "font-semibold text-ink-soft" : "text-ink-subtle"}>
                       {rule.label}
                     </span>
                   </li>
@@ -260,14 +260,14 @@ const ResetPassword = () => {
               <Button
                 type="submit"
                 disabled={isSubmitting || !allRulesPassed || !passwordsMatch}
-                className="mt-1 h-12 w-full cursor-pointer rounded-xl bg-[#078a76] px-4 text-sm font-bold text-white shadow-[0_8px_18px_rgba(7,138,118,0.18)] hover:bg-[#056c5c]"
+                className="mt-1 h-12 w-full cursor-pointer rounded-xl bg-primary px-4 text-sm font-bold text-white shadow-[0_8px_18px_rgba(7,138,118,0.18)] hover:bg-primary-hover"
               >
                 {isSubmitting ? "Updating password…" : "Reset password"} <ArrowRight className="size-4" />
               </Button>
 
-              <p className="pt-1 text-center text-sm text-[#60736c]">
+              <p className="pt-1 text-center text-sm text-ink-muted">
                 Changed your mind?{" "}
-                <Link to="/login" className="font-bold text-[#078a76] underline-offset-4 hover:underline">
+                <Link to="/login" className="font-bold text-teal underline-offset-4 hover:underline">
                   Back to sign in
                 </Link>
               </p>
@@ -275,7 +275,7 @@ const ResetPassword = () => {
           </div>
         )}
 
-        <p className="mt-8 flex items-center justify-center gap-2 text-xs text-[#788b83]">
+        <p className="mt-8 flex items-center justify-center gap-2 text-xs text-ink-subtle">
           <LockKeyhole className="size-3.5" />
           Your information is securely encrypted.
         </p>
