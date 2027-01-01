@@ -1,81 +1,154 @@
+import { type ReactNode, useEffect, useState } from "react"
+import { Link } from "react-router-dom"
 import {
+  AlertTriangle,
+  ArrowLeft,
   Check,
   Gavel,
   HandCoins,
   IndianRupee,
   PiggyBank,
-  Play,
+  RefreshCw,
   Trophy,
   Wallet,
+  WifiOff,
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import {
-  auctionGroup,
-  auctionMembers,
-  type AuctionPhase,
-  type AuctionState,
-  type Boli,
-  CALL_COUNT,
-  CALL_SECONDS,
-  getCall,
-  getMemberName,
-  getMinimumBoli,
-  getPayout,
-  potAmount,
-} from "@/lib/auctionDemo"
-import { cn, formatCurrency, getInitials } from "@/lib/utils"
+import { Skeleton } from "@/components/ui/skeleton"
+import { AuctionStatus } from "@/enums/enum"
+import { getCall, getClocks, type LiveAuction } from "@/lib/auction"
+import { cn, formatCurrency, formatDateAndTime, getInitials } from "@/lib/utils"
+import type { AuctionState, Boli } from "@/services/auctionService"
 
 /** Parts of the live auction shared by the admin page and the user page. */
 
+const TICK_MS = 100
 const QUICK_RAISES = [500, 1000, 2000]
 const CALL_NAMES = ["First call", "Second call", "Final call"]
+
+const PHASE_LABELS: Record<AuctionStatus, string> = {
+  [AuctionStatus.Scheduled]: "Not started",
+  [AuctionStatus.Live]: "Live now",
+  [AuctionStatus.Paused]: "Paused",
+  [AuctionStatus.Sold]: "Finished",
+  [AuctionStatus.Cancelled]: "Cancelled",
+}
 
 const formatClock = (ms: number) => {
   const seconds = Math.floor(ms / 1000)
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`
 }
 
-const getDisplayName = (memberId: string, myMemberId?: string) =>
-  memberId === myMemberId ? "You" : getMemberName(memberId)
+/** On the user page the signed-in member is shown as "You". The Admin has no member id. */
+const getDisplayName = (boli: Boli, myMemberId: string | null) =>
+  boli.memberId === myMemberId ? "You" : boli.memberName
+
+/** The current time, updated often enough for a smooth countdown while it runs. */
+function useNow(isRunning: boolean) {
+  const [now, setNow] = useState(() => performance.now())
+
+  useEffect(() => {
+    if (!isRunning) return
+
+    const timer = window.setInterval(() => setNow(performance.now()), TICK_MS)
+    return () => window.clearInterval(timer)
+  }, [isRunning])
+
+  return now
+}
+
+/** The page title, with the page's own buttons on the right. */
+export function AuctionHeader({ auction, isReconnecting, children }: { auction: AuctionState; isReconnecting: boolean; children?: ReactNode }) {
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="min-w-0">
+          <Link to="/auctions" className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal hover:text-teal-strong">
+            <ArrowLeft className="size-4" /> All auctions
+          </Link>
+          <h1 className="mt-2 text-page-title font-bold tracking-tight break-words text-brand-ink">{auction.groupName}</h1>
+          <p className="mt-1 text-sm text-ink-muted">
+            Cycle {auction.cycle} of {auction.totalCycles}{auction.auctionDate && `, ${formatDateAndTime(auction.auctionDate, auction.chittiTime)}`}. The highest boli after 1, 2, 3 wins.
+          </p>
+        </div>
+        {children && <div className="flex flex-wrap gap-2">{children}</div>}
+      </div>
+
+      {isReconnecting && (
+        <p role="status" className="flex items-center gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-3 text-sm font-medium text-amber-700">
+          <WifiOff className="size-4 shrink-0" />
+          The connection was lost. Connecting again, so the amounts below may be old.
+        </p>
+      )}
+    </div>
+  )
+}
+
+/** Shown until the auction has loaded, or when it could not be loaded. */
+export function AuctionPlaceholder({ error, onRetry }: { error: string | null; onRetry: () => void }) {
+  if (error) {
+    return (
+      <div role="alert" className="flex flex-col items-center rounded-xl border border-red-200 bg-red-50/50 p-8 text-center text-red-800">
+        <AlertTriangle className="mb-3 size-9" />
+        <h1 className="text-lg font-bold">Unable to open this auction</h1>
+        <p className="mt-1 text-sm">{error}</p>
+        <div className="mt-4 flex flex-wrap justify-center gap-2">
+          <Button variant="outline" onClick={onRetry} className="h-9 rounded-xl px-4"><RefreshCw className="size-4" />Try again</Button>
+          <Link to="/auctions" className="inline-flex h-9 items-center rounded-xl px-4 text-sm font-semibold hover:underline">All auctions</Link>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="space-y-6" role="status" aria-label="Loading the auction">
+      <Skeleton className="h-16 w-72 max-w-full rounded-xl" />
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_22rem]">
+        <Skeleton className="h-[30rem] rounded-2xl" />
+        <Skeleton className="h-[30rem] rounded-xl" />
+      </div>
+    </div>
+  )
+}
 
 /** The dark panel with the highest boli and the 1, 2, 3 calls. It looks the same in both themes. */
-export function AuctionStage({ auction, myMemberId, readyTitle, readyText, startLabel, onStart }: {
-  auction: AuctionState
-  /** On the user page this member is shown as "You". */
-  myMemberId?: string
-  readyTitle: string
-  readyText: string
-  startLabel: string
-  onStart: () => void
+export function AuctionStage({ auction, idleTitle, idleText, idleAction }: {
+  auction: LiveAuction
+  /** Shown while no auction is running: before the start and after a cancel. */
+  idleTitle: string
+  idleText: string
+  idleAction?: ReactNode
 }) {
+  const now = useNow(auction.status === AuctionStatus.Live)
+  const { clockMs, sinceLastBoliMs } = getClocks(auction, now)
+
   const highest = auction.bolis[0]
-  const call = getCall(auction)
-  const isSold = auction.phase === "sold"
-  const highestName = highest ? getDisplayName(highest.memberId, myMemberId) : ""
+  const call = getCall(auction, sinceLastBoliMs)
+  const isIdle = auction.status === AuctionStatus.Scheduled || auction.status === AuctionStatus.Cancelled
+  const isSold = auction.status === AuctionStatus.Sold
+  const highestName = highest ? getDisplayName(highest, auction.myMemberId) : ""
 
   return (
     <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0b3a32] via-[#0d5548] to-[#078a76] p-6 text-white shadow-sm sm:p-8">
       <div className="pointer-events-none absolute -top-24 -right-20 size-72 rounded-full bg-white/10 blur-3xl" />
 
       <div className="relative flex items-center justify-between gap-3">
-        <PhaseLabel phase={auction.phase} />
-        <span className="text-sm text-white/75 tabular-nums">Time {formatClock(auction.clockMs)}</span>
+        <PhaseLabel status={auction.status} />
+        <span className="text-sm text-white/75 tabular-nums">Time {formatClock(clockMs)}</span>
       </div>
 
       {/* A fixed height stops the page jumping when the auction starts or ends. */}
       <div className="relative flex min-h-64 flex-col items-center justify-center py-6 text-center">
-        {auction.phase === "ready" ? (
+        {isIdle ? (
           <>
             <Gavel className="size-10 text-[#d9f0c9]" />
-            <p className="mt-4 text-2xl font-bold">{readyTitle}</p>
+            <p className="mt-4 text-2xl font-bold">{idleTitle}</p>
             <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-white/75">
-              {readyText}
+              {idleText}
             </p>
-            <Button onClick={onStart} className="mt-5 h-11 gap-2 rounded-xl bg-white px-6 font-bold text-[#0b3a32] hover:bg-[#d9f0c9]">
-              <Play className="size-4" /> {startLabel}
-            </Button>
+            {idleAction}
           </>
         ) : !highest ? (
           <>
@@ -97,8 +170,8 @@ export function AuctionStage({ auction, myMemberId, readyTitle, readyText, start
       <ol className="relative grid grid-cols-3 gap-2 border-t border-white/15 pt-6" aria-label="Calls">
         {CALL_NAMES.map((name, index) => {
           const number = index + 1
-          const isActive = !isSold && call?.number === number
-          const isDone = isSold || (call !== null && number < call.number)
+          const isActive = !isIdle && !isSold && call?.number === number
+          const isDone = isSold || (!isIdle && call !== null && number < call.number)
 
           return (
             <CallStep
@@ -107,14 +180,14 @@ export function AuctionStage({ auction, myMemberId, readyTitle, readyText, start
               name={name}
               status={isDone ? "done" : isActive ? "active" : "waiting"}
               progress={isDone ? 1 : isActive ? call.progress : 0}
-              secondsLeft={isActive ? call.secondsLeft : CALL_SECONDS}
+              secondsLeft={isActive ? call.secondsLeft : auction.callSeconds}
             />
           )
         })}
       </ol>
 
       <p className="sr-only" role="status">
-        {highest && (isSold
+        {highest && !isIdle && (isSold
           ? `${highestName} won with ${formatCurrency(highest.amount)}`
           : `${highestName}, ${formatCurrency(highest.amount)}. ${CALL_NAMES[(call?.number ?? 1) - 1]}`)}
       </p>
@@ -122,13 +195,11 @@ export function AuctionStage({ auction, myMemberId, readyTitle, readyText, start
   )
 }
 
-function PhaseLabel({ phase }: { phase: AuctionPhase }) {
-  const label = { ready: "Not started", live: "Live now", paused: "Paused", sold: "Finished" }[phase]
-
+function PhaseLabel({ status }: { status: AuctionStatus }) {
   return (
     <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-bold">
-      <span className={cn("size-2 rounded-full", phase === "live" ? "bg-red-400 motion-safe:animate-pulse" : "bg-white/50")} />
-      {label}
+      <span className={cn("size-2 rounded-full", status === AuctionStatus.Live ? "bg-red-400 motion-safe:animate-pulse" : "bg-white/50")} />
+      {PHASE_LABELS[status]}
     </span>
   )
 }
@@ -136,7 +207,7 @@ function PhaseLabel({ phase }: { phase: AuctionPhase }) {
 const RING_RADIUS = 34
 const RING_LENGTH = 2 * Math.PI * RING_RADIUS
 
-/** One of the three calls: a number inside a ring that fills up in 10 seconds. */
+/** One of the three calls: a number inside a ring that fills up while the call runs. */
 function CallStep({ number, name, status, progress, secondsLeft }: {
   number: number
   name: string
@@ -144,7 +215,7 @@ function CallStep({ number, name, status, progress, secondsLeft }: {
   progress: number
   secondsLeft: number
 }) {
-  const isFinalCall = number === CALL_COUNT
+  const isFinalCall = number === CALL_NAMES.length
 
   return (
     <li className={cn("flex flex-col items-center text-center", status === "waiting" && "opacity-60")} aria-current={status === "active" ? "step" : undefined}>
@@ -163,7 +234,9 @@ function CallStep({ number, name, status, progress, secondsLeft }: {
   )
 }
 
-export function BoliHistory({ bolis, phase, myMemberId }: { bolis: Boli[]; phase: AuctionPhase; myMemberId?: string }) {
+export function BoliHistory({ auction }: { auction: AuctionState }) {
+  const { bolis, status, myMemberId } = auction
+
   return (
     <section className="flex flex-col rounded-xl border border-brand bg-surface shadow-sm">
       <div className="flex items-center justify-between gap-3 border-b border-border-soft p-5">
@@ -188,12 +261,12 @@ export function BoliHistory({ bolis, phase, myMemberId }: { bolis: Boli[]; phase
               )}
             >
               <span className={cn("flex size-10 shrink-0 items-center justify-center rounded-full text-xs font-bold", index === 0 ? "bg-primary text-white" : "bg-muted text-ink-muted")}>
-                {boli.memberId === myMemberId ? "You" : getInitials(getMemberName(boli.memberId))}
+                {boli.memberId === myMemberId ? "You" : getInitials(boli.memberName)}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-semibold text-ink">{getDisplayName(boli.memberId, myMemberId)}</span>
+                <span className="block truncate text-sm font-semibold text-ink">{getDisplayName(boli, myMemberId)}</span>
                 <span className="block text-xs text-ink-muted tabular-nums">
-                  {index === 0 ? (phase === "sold" ? "Winner" : "Highest") : `At ${formatClock(boli.placedAtMs)}`}
+                  {index === 0 ? (status === AuctionStatus.Sold ? "Winner" : "Highest") : `At ${formatClock(boli.placedAtMs)}`}
                 </span>
               </span>
               <span className="shrink-0 text-right tabular-nums">
@@ -225,9 +298,9 @@ export function BoliAmountInput({ auction, value, onChange, error }: {
           type="text"
           inputMode="numeric"
           autoComplete="off"
-          placeholder={String(getMinimumBoli(auction))}
+          placeholder={String(auction.minimumBoli)}
           value={value}
-          onChange={(event) => onChange(event.target.value.replace(/\D/g, "").slice(0, 7))}
+          onChange={(event) => onChange(event.target.value.replace(/\D/g, "").slice(0, 9))}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? "boli-error" : undefined}
           className="h-11 rounded-xl border-border bg-field pl-9 text-base font-semibold text-ink tabular-nums placeholder:font-normal placeholder:text-ink-faint"
@@ -258,26 +331,23 @@ export function QuickRaises({ auction, onPick }: { auction: AuctionState; onPick
 }
 
 export function AuctionAmounts({ auction }: { auction: AuctionState }) {
-  const highest = auction.bolis[0]
-  const payout = highest ? getPayout(highest.amount) : null
-
   return (
     <div className="grid gap-4 sm:grid-cols-3">
-      <AmountCard icon={Wallet} label="Pot this month" value={potAmount} caption={`${auctionMembers.length} members × ${formatCurrency(auctionGroup.monthlyAmount)}`} />
-      <AmountCard icon={HandCoins} label="Winner receives" value={payout?.winnerReceives} caption="Pot minus the highest boli" />
-      <AmountCard icon={PiggyBank} label="Each member saves" value={payout?.memberSaves} caption="The boli, shared equally by everyone" />
+      <AmountCard icon={Wallet} label="Pot this month" value={auction.potAmount} caption={`${auction.memberCount} members × ${formatCurrency(auction.monthlyAmount)}`} />
+      <AmountCard icon={HandCoins} label="Winner receives" value={auction.winnerReceives} caption="Pot minus the highest boli" />
+      <AmountCard icon={PiggyBank} label="Each member saves" value={auction.memberSaves} caption="The boli, shared equally by everyone" />
     </div>
   )
 }
 
-function AmountCard({ icon: Icon, label, value, caption }: { icon: React.ElementType; label: string; value?: number; caption: string }) {
+function AmountCard({ icon: Icon, label, value, caption }: { icon: React.ElementType; label: string; value: number | null; caption: string }) {
   return (
     <div className="rounded-xl border border-brand bg-surface p-5 shadow-sm">
       <div className="flex items-center gap-2 text-ink-muted">
         <Icon className="size-4 text-teal" />
         <p className="text-sm font-medium">{label}</p>
       </div>
-      <p className="mt-2 text-2xl font-bold tracking-tight text-brand-ink tabular-nums">{value === undefined ? "-" : formatCurrency(value)}</p>
+      <p className="mt-2 text-2xl font-bold tracking-tight text-brand-ink tabular-nums">{value === null ? "-" : formatCurrency(value)}</p>
       <p className="mt-1 text-xs text-ink-muted">{caption}</p>
     </div>
   )

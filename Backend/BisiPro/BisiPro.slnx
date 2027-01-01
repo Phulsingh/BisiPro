@@ -5,4 +5,5 @@
   <Project Path="BisiPro.Domain/BisiPro.Domain.csproj" />
   <Project Path="BisiPro.Infrastructure/BisiPro.Infrastructure.csproj" />
   <Project Path="BisiPro.Shared/BisiPro.Shared.csproj" />
+  <Project Path="BisiPro.Tests/BisiPro.Tests.csproj" />
 </Solution>

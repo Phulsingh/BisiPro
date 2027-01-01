@@ -15,6 +15,9 @@ namespace BisiPro.Domain.Enums
         PaymentFailed = 10,
         BisiStarted = 11,
         BisiCompleted = 12,
-        ResetPassword = 13
+        ResetPassword = 13,
+        AuctionStarted = 14,
+        AuctionCompleted = 15,
+        AuctionCancelled = 16
     }
 }

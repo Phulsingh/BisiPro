@@ -26,7 +26,9 @@ namespace BisiPro.Contracts.DTO_s.Groups
 
         public int CollectionDay { get; set; }
 
-        public int AuctionDay { get; set; }
+        public int? AuctionDay { get; set; }
+
+        public TimeOnly? ChittiTime { get; set; }
 
         public DateOnly StartDate { get; set; }
 

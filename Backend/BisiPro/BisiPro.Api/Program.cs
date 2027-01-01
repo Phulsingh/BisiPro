@@ -1,4 +1,6 @@
 ﻿using Microsoft.OpenApi;
+using BisiPro.Api.DependencyInjection;
+using BisiPro.Api.Hubs;
 using BisiPro.Api.Middlewares;
 using BisiPro.Application.DependencyInjection;
 using BisiPro.Infrastructure.Authentication;
@@ -75,6 +77,13 @@ builder.Services.AddInfrastructure(builder.Configuration);
 
 
 // ============================================================
+// Live Auctions (SignalR)
+// ============================================================
+
+builder.Services.AddLiveAuctions();
+
+
+// ============================================================
 // JWT Settings
 // ============================================================
 
@@ -132,6 +141,24 @@ builder.Services
                 new SymmetricSecurityKey(
                     Encoding.UTF8.GetBytes(
                         builder.Configuration["Jwt:SecretKey"]!))
+        };
+
+        // A browser cannot send an Authorization header when it opens a
+        // WebSocket, so SignalR puts the token in the query string. It is
+        // only read from there for the auction hub.
+        options.Events = new JwtBearerEvents
+        {
+            OnMessageReceived = context =>
+            {
+                if (context.HttpContext.Request.Path
+                    .StartsWithSegments(AuctionHub.Path))
+                {
+                    context.Token =
+                        context.Request.Query["access_token"];
+                }
+
+                return Task.CompletedTask;
+            }
         };
     })
 
@@ -249,6 +276,8 @@ app.UseAuthorization();
 // ------------------------------------------------------------
 
 app.MapControllers();
+
+app.MapHub<AuctionHub>(AuctionHub.Path);
 
 
 // ============================================================

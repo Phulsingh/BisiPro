@@ -1,4 +1,4 @@
-﻿import { BrowserRouter,Navigate,  Routes, Route } from "react-router-dom";
+﻿import { BrowserRouter,Navigate,  Routes, Route, useParams } from "react-router-dom";
 import { lazy, Suspense } from "react";
 
 import ProtectedRoute from "./routes/ProtectedRoute";
@@ -25,6 +25,7 @@ const JoinRequestsPage = lazy(() => import("./pages/JoinRequestsPage"));
 const ProfilePage = lazy(() => import("./pages/ProfilePage"));
 const KycPage = lazy(() => import("./pages/KycPage"));
 const KycRequestsPage = lazy(() => import("./pages/KycRequestsPage"));
+const AuctionGroupsPage = lazy(() => import("./pages/AuctionGroupsPage"));
 const AuctionPage = lazy(() => import("./pages/AuctionPage"));
 const UserAuctionPage = lazy(() => import("./pages/UserAuctionPage"));
 
@@ -56,6 +57,7 @@ function App() {
                 <Route path="/profile" element={<ProfilePage />}/>
                 <Route path="/kyc" element={<KycRoute />}/>
                 <Route path="/auctions" element={<AuctionRoute />}/>
+                <Route path="/auctions/:groupId" element={<AuctionRoute />}/>
               </Route>
             </Route>
           </Routes>
@@ -86,15 +88,22 @@ function KycRoute() {
   return <Navigate to="/dashboard" replace />
 }
 
-/** The admin runs the auction and a user places bolis in it. There is no agent page yet. */
+/**
+ * The list of auctions, or the auction of one group. The admin runs it and a
+ * user places bolis in it. There is no agent page yet.
+ */
 function AuctionRoute() {
   const { user } = useAuth();
+  const { groupId } = useParams();
   const role = normaliseRole(user?.role)
 
-  if (role === "admin") return <AuctionPage />
-  if (role === "user") return <UserAuctionPage />
+  if (role === "agent") return <Navigate to="/dashboard" replace />
+  if (!groupId) return <AuctionGroupsPage />
 
-  return <Navigate to="/dashboard" replace />
+  // The key gives every group its own page state and connection.
+  return role === "admin"
+    ? <AuctionPage key={groupId} groupId={groupId} />
+    : <UserAuctionPage key={groupId} groupId={groupId} />
 }
 
 function PageLoader() {

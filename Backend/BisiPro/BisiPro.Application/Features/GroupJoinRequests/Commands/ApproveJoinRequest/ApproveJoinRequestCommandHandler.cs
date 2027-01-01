@@ -106,10 +106,10 @@ namespace BisiPro.Application.Features.GroupJoinRequests
                     "Group has reached its maximum capacity.");
             }
 
-            // 8. Calculate Payable Amount
+            // 8. Payable Amount
+            // Every member pays the full monthly amount of the group
 
-            var payableAmount =
-                group.MonthlyAmount / group.TotalMembers;
+            var payableAmount = group.MonthlyAmount;
 
             // 9. Create Group Member
 

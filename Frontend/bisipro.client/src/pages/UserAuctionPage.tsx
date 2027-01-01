@@ -1,64 +1,40 @@
 import { type FormEvent, useState } from "react"
-import { CircleAlert, CircleCheck, Gavel, Info, RotateCcw } from "lucide-react"
+import { CircleAlert, CircleCheck, Gavel, Info } from "lucide-react"
 
 import {
   AuctionAmounts,
+  AuctionHeader,
+  AuctionPlaceholder,
   AuctionStage,
   BoliAmountInput,
   BoliHistory,
   QuickRaises,
 } from "@/components/LiveAuction"
 import { Button } from "@/components/ui/button"
-import { useAuctionDemo } from "@/hooks/useAuctionDemo"
-import {
-  auctionGroup,
-  type AuctionState,
-  getBoliError,
-  getMemberName,
-  getMinimumBoli,
-  getPayout,
-  MY_MEMBER_ID,
-} from "@/lib/auctionDemo"
-import { cn, formatCurrency } from "@/lib/utils"
+import { AuctionStatus } from "@/enums/enum"
+import { useAuction } from "@/hooks/useAuction"
+import { getBoliError, type LiveAuction, runAuctionRequest } from "@/lib/auction"
+import { cn, formatCurrency, formatDateAndTime, formatTime } from "@/lib/utils"
+import { auctionService } from "@/services/auctionService"
 
-const UserAuctionPage = () => {
-  const [auction, dispatch] = useAuctionDemo()
+/** User page: watch the auction of one of your groups and place your own boli. */
+const UserAuctionPage = ({ groupId }: { groupId: string }) => {
+  const { auction, error, isReconnecting, reload } = useAuction(groupId)
+
+  if (!auction) return <AuctionPlaceholder error={error} onRetry={reload} />
+
+  const idle = getIdleMessage(auction)
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <div className="flex flex-wrap items-center gap-3">
-            <h1 className="text-page-title font-bold tracking-tight text-brand-ink">Live Auction</h1>
-            <span className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-700">
-              Sample data
-            </span>
-          </div>
-          <p className="mt-1 text-sm text-ink-muted">
-            {auctionGroup.name}, cycle {auctionGroup.cycle} of {auctionGroup.totalCycles}. The highest boli after 1, 2, 3 wins.
-          </p>
-        </div>
-
-        {auction.phase === "sold" && (
-          <Button variant="outline" onClick={() => dispatch({ type: "start" })} className="h-10 gap-2 self-start rounded-xl border-border bg-surface px-4 font-semibold text-ink-soft sm:self-center">
-            <RotateCcw className="size-4" /> Play sample again
-          </Button>
-        )}
-      </div>
+      <AuctionHeader auction={auction} isReconnecting={isReconnecting} />
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="min-w-0 space-y-6">
-          <AuctionStage
-            auction={auction}
-            myMemberId={MY_MEMBER_ID}
-            readyTitle="Your group's auction is open"
-            readyText="Place a boli to get this month's pot. If nobody goes higher by the end of 3, you win."
-            startLabel="Join auction"
-            onStart={() => dispatch({ type: "start" })}
-          />
-          <MyBoliForm auction={auction} onPlace={(amount) => dispatch({ type: "boli", memberId: MY_MEMBER_ID, amount })} />
+          <AuctionStage auction={auction} idleTitle={idle.title} idleText={idle.text} />
+          <MyBoliForm auction={auction} />
         </div>
-        <BoliHistory bolis={auction.bolis} phase={auction.phase} myMemberId={MY_MEMBER_ID} />
+        <BoliHistory auction={auction} />
       </div>
 
       <AuctionAmounts auction={auction} />
@@ -66,33 +42,50 @@ const UserAuctionPage = () => {
   )
 }
 
+/** What the panel says while no auction is running. */
+function getIdleMessage(auction: LiveAuction) {
+  if (auction.status === AuctionStatus.Cancelled) {
+    return {
+      title: "This auction was cancelled",
+      text: auction.canStart ? "Nobody won. The Admin can start it again today, and this page will show it." : "Nobody won this auction.",
+    }
+  }
+
+  const at = auction.chittiTime ? ` at ${formatTime(auction.chittiTime)}` : ""
+
+  if (auction.canStart) return { title: `The auction is today${at}`, text: "Waiting for the Admin to start it. Keep this page open, it updates by itself." }
+  if (auction.opensInMs !== null && auction.chittiTime) return { title: `The auction is today${at}`, text: "The Admin can start it from this time. Keep this page open, it updates by itself." }
+  if (!auction.auctionDate) return { title: "No more auctions", text: "This group has finished all its cycles." }
+
+  return { title: `Next auction on ${formatDateAndTime(auction.auctionDate, auction.chittiTime)}`, text: "Come back on this day to place your boli." }
+}
+
 type MyStatus = { tone: "info" | "good" | "warning"; text: string }
 
 /** Tells the user where they stand right now. */
-function getMyStatus(auction: AuctionState): MyStatus {
+function getMyStatus(auction: LiveAuction): MyStatus {
+  const { status, myMemberId } = auction
   const highest = auction.bolis[0]
-  const isMine = highest?.memberId === MY_MEMBER_ID
-  const minimum = formatCurrency(getMinimumBoli(auction))
+  const isMine = highest?.memberId === myMemberId
+  const minimum = formatCurrency(auction.minimumBoli)
+  const wonInCycle = auction.members.find((member) => member.memberId === myMemberId)?.wonInCycle ?? null
 
-  if (auction.phase === "ready") return { tone: "info", text: "Join the auction to place your boli." }
-  if (!highest) return { tone: "info", text: `Nobody has placed a boli yet. Start with ${minimum} or more.` }
-
-  const payout = getPayout(highest.amount)
-  const highestName = getMemberName(highest.memberId)
-
-  if (auction.phase === "sold") {
+  if (status === AuctionStatus.Sold && highest) {
     return isMine
-      ? { tone: "good", text: `You won! You receive ${formatCurrency(payout.winnerReceives)} this month.` }
-      : { tone: "info", text: `${highestName} won this auction. You save ${formatCurrency(payout.memberSaves)} this month.` }
+      ? { tone: "good", text: `You won! You receive ${formatCurrency(auction.winnerReceives ?? 0)} this month.` }
+      : { tone: "info", text: `${highest.memberName} won this auction. You save ${formatCurrency(auction.memberSaves ?? 0)} this month.` }
   }
 
-  if (isMine) {
-    return { tone: "good", text: `You have the highest boli. If nobody goes higher, you receive ${formatCurrency(payout.winnerReceives)}.` }
-  }
+  if (wonInCycle !== null) return { tone: "info", text: `You already won in cycle ${wonInCycle}. You can watch, but you cannot place a boli.` }
+  if (status === AuctionStatus.Cancelled) return { tone: "info", text: "This auction was cancelled, so its bolis do not count." }
+  if (status === AuctionStatus.Scheduled) return { tone: "info", text: "You can place your boli when the auction starts." }
+  if (status === AuctionStatus.Paused) return { tone: "warning", text: "The Admin paused the auction. You can place a boli when it continues." }
+  if (!highest) return { tone: "info", text: `Nobody has placed a boli yet. Start with ${minimum} or more.` }
+  if (isMine) return { tone: "good", text: `You have the highest boli. If nobody goes higher, you receive ${formatCurrency(auction.winnerReceives ?? 0)}.` }
 
-  return auction.bolis.some((boli) => boli.memberId === MY_MEMBER_ID)
-    ? { tone: "warning", text: `${highestName} went higher than you. Place ${minimum} or more to win.` }
-    : { tone: "info", text: `${highestName} has the highest boli. Place ${minimum} or more to beat it.` }
+  return auction.bolis.some((boli) => boli.memberId === myMemberId)
+    ? { tone: "warning", text: `${highest.memberName} went higher than you. Place ${minimum} or more to win.` }
+    : { tone: "info", text: `${highest.memberName} has the highest boli. Place ${minimum} or more to beat it.` }
 }
 
 const STATUS_STYLES = {
@@ -101,29 +94,39 @@ const STATUS_STYLES = {
   warning: { icon: CircleAlert, className: "border-amber-200 bg-amber-50 text-amber-700" },
 }
 
-function MyBoliForm({ auction, onPlace }: { auction: AuctionState; onPlace: (amount: number) => void }) {
+function MyBoliForm({ auction }: { auction: LiveAuction }) {
   const [amount, setAmount] = useState("")
   const [error, setError] = useState<string | null>(null)
+  const [isPlacing, setIsPlacing] = useState(false)
 
   const status = getMyStatus(auction)
   const { icon: StatusIcon, className: statusClassName } = STATUS_STYLES[status.tone]
-  const canPlace = auction.phase === "live" && auction.bolis[0]?.memberId !== MY_MEMBER_ID
-  const isGoodAmount = canPlace && amount !== "" && getBoliError(auction, MY_MEMBER_ID, Number(amount)) === null
+  const canPlace = auction.status === AuctionStatus.Live
+    && auction.bolis[0]?.memberId !== auction.myMemberId
+    && auction.members.some((member) => member.memberId === auction.myMemberId && member.wonInCycle === null)
+  const isGoodAmount = canPlace && amount !== "" && getBoliError(auction, auction.myMemberId, Number(amount)) === null
 
   const changeAmount = (value: string) => {
     setAmount(value)
     setError(null)
   }
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    if (!auction.auctionId || isPlacing) return
 
-    const boliError = getBoliError(auction, MY_MEMBER_ID, Number(amount))
-    setError(boliError)
-    if (boliError) return
+    const { auctionId } = auction
+    const boliError = getBoliError(auction, auction.myMemberId, Number(amount))
+    if (boliError) {
+      setError(boliError)
+      return
+    }
 
-    onPlace(Number(amount))
-    setAmount("")
+    setIsPlacing(true)
+    const requestError = await runAuctionRequest(() => auctionService.placeBoli(auctionId, Number(amount)), "Your boli was not placed. Please try again.")
+    setIsPlacing(false)
+    setError(requestError)
+    if (!requestError) setAmount("")
   }
 
   return (
@@ -138,15 +141,15 @@ function MyBoliForm({ auction, onPlace }: { auction: AuctionState; onPlace: (amo
       <form onSubmit={handleSubmit} noValidate className="mt-5">
         <fieldset disabled={!canPlace} className="grid gap-4 disabled:opacity-60 sm:grid-cols-2 sm:items-end">
           <BoliAmountInput auction={auction} value={amount} onChange={changeAmount} error={error} />
-          <Button type="submit" className="h-11 gap-2 rounded-xl font-semibold hover:bg-primary-hover">
-            <Gavel className="size-4" /> Place my boli
+          <Button type="submit" disabled={isPlacing} className="h-11 gap-2 rounded-xl font-semibold hover:bg-primary-hover">
+            <Gavel className="size-4" /> {isPlacing ? "Placing..." : "Place my boli"}
           </Button>
           <QuickRaises auction={auction} onPick={changeAmount} />
         </fieldset>
 
         {/* The line keeps its space, so the form does not move while typing. */}
         <p id="boli-error" role={error ? "alert" : undefined} className={cn("mt-3 min-h-5 text-sm", error ? "font-medium text-red-700" : "text-ink-muted")}>
-          {error ?? (isGoodAmount && `If you win with ${formatCurrency(Number(amount))}, you receive ${formatCurrency(getPayout(Number(amount)).winnerReceives)}.`)}
+          {error ?? (isGoodAmount && `If you win with ${formatCurrency(Number(amount))}, you receive ${formatCurrency(auction.potAmount - Number(amount))}.`)}
         </p>
       </form>
     </section>

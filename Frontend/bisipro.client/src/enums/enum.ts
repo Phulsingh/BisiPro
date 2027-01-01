@@ -25,3 +25,15 @@ export const JoinRequestStatus = {
 
 export type JoinRequestStatus = typeof JoinRequestStatus[keyof typeof JoinRequestStatus];
 
+
+
+export const AuctionStatus = {
+  /** Not started yet. */
+  Scheduled: 1,
+  Live: 2,
+  Paused: 3,
+  Sold: 4,
+  Cancelled: 5,
+} as const;
+
+export type AuctionStatus = typeof AuctionStatus[keyof typeof AuctionStatus];

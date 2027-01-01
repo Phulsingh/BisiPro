@@ -24,6 +24,10 @@ namespace BisiPro.Infrastructure.Persistence
 
                 entity.Property(x => x.LateFee)
                     .HasPrecision(18, 2);
+
+                // Whole seconds are enough
+                entity.Property(x => x.ChittiTime)
+                    .HasPrecision(0);
             });
 
             modelBuilder.Entity<GroupMember>(entity =>
@@ -74,5 +78,7 @@ namespace BisiPro.Infrastructure.Persistence
         public DbSet<GroupAgent> GroupAgents { get; set; }
         public DbSet<GroupJoinRequest> GroupJoinRequests { get; set; }
         public DbSet<KycDocument> KycDocuments { get; set; }
+        public DbSet<Auction> Auctions { get; set; }
+        public DbSet<AuctionBoli> AuctionBolis { get; set; }
     }
 }

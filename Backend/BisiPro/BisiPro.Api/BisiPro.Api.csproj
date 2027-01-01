@@ -8,6 +8,25 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Authorization\**" />
+    <Compile Remove="Extensions\**" />
+    <Compile Remove="HealthChecks\**" />
+    <Compile Remove="Swagger\**" />
+    <Content Remove="Authorization\**" />
+    <Content Remove="Extensions\**" />
+    <Content Remove="HealthChecks\**" />
+    <Content Remove="Swagger\**" />
+    <EmbeddedResource Remove="Authorization\**" />
+    <EmbeddedResource Remove="Extensions\**" />
+    <EmbeddedResource Remove="HealthChecks\**" />
+    <EmbeddedResource Remove="Swagger\**" />
+    <None Remove="Authorization\**" />
+    <None Remove="Extensions\**" />
+    <None Remove="HealthChecks\**" />
+    <None Remove="Swagger\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="MediatR" Version="14.2.0" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.10" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.10">
@@ -24,13 +43,6 @@
   <ItemGroup>
     <ProjectReference Include="..\BisiPro.Application\BisiPro.Application.csproj" />
     <ProjectReference Include="..\BisiPro.Infrastructure\BisiPro.Infrastructure.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Extensions\" />
-    <Folder Include="Authorization\" />
-    <Folder Include="HealthChecks\" />
-    <Folder Include="Swagger\" />
   </ItemGroup>
 
 </Project>

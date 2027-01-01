@@ -10,11 +10,14 @@ public class UpdateGroupCommandHandler
         ApiResponse<CreateGroupResponse>>
 {
     private readonly IGroupRepository _groupRepository;
+    private readonly IGroupMemberRepository _groupMemberRepository;
 
     public UpdateGroupCommandHandler(
-        IGroupRepository groupRepository)
+        IGroupRepository groupRepository,
+        IGroupMemberRepository groupMemberRepository)
     {
         _groupRepository = groupRepository;
+        _groupMemberRepository = groupMemberRepository;
     }
 
     public async Task<ApiResponse<CreateGroupResponse>> Handle(
@@ -45,8 +48,20 @@ public class UpdateGroupCommandHandler
         group.EndDate = command.Request.EndDate;
         group.CollectionDay = command.Request.CollectionDay;
         group.AuctionDay = command.Request.AuctionDay;
+        group.ChittiTime = command.Request.ChittiTime;
         group.LateFee = command.Request.LateFee;
         group.GracePeriod = command.Request.GracePeriod;
+
+        // Every member pays the full monthly amount of the group, so the
+        // members follow the new amount. It is saved together with the group.
+        var members = await _groupMemberRepository.GetActiveByGroupAsync(
+            group.Id,
+            cancellationToken);
+
+        foreach (var member in members)
+        {
+            member.PayableAmount = group.MonthlyAmount;
+        }
 
         await _groupRepository.UpdateAsync(
             group,

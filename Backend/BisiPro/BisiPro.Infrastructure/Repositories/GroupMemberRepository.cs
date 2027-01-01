@@ -34,6 +34,15 @@ namespace BisiPro.Infrastructure.Repositories
                     cancellationToken);
         }
 
+        public async Task<List<GroupMember>> GetActiveByGroupAsync(
+            Guid groupId,
+            CancellationToken cancellationToken)
+        {
+            return await _context.GroupMembers
+                .Where(x => x.GroupId == groupId && x.IsActive)
+                .ToListAsync(cancellationToken);
+        }
+
         public async Task<int> GetActiveMemberCountAsync(
             Guid id, CancellationToken cancellationToken)
         {
@@ -130,6 +139,10 @@ namespace BisiPro.Infrastructure.Repositories
                     DurationInMonths = x.Group.DurationInMonths,
 
                     CollectionDay = x.Group.CollectionDay,
+
+                    AuctionDay = x.Group.AuctionDay,
+
+                    ChittiTime = x.Group.ChittiTime,
 
                     StartDate = x.Group.StartDate,
 

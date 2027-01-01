@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
-import { AlertTriangle, ArrowRight, CalendarDays, ChevronDown, RefreshCw, RotateCcw, Search, Users, Wallet } from "lucide-react"
+import { AlarmClock, AlertTriangle, ArrowRight, CalendarDays, ChevronDown, Gavel, RefreshCw, RotateCcw, Search, Users, Wallet } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Skeleton } from "@/components/ui/skeleton"
 import { BisiType } from "@/enums/enum"
 import { useDebounce } from "@/hooks/useDebouce"
-import { cn, formatCurrency, formatDate, getInitials } from "@/lib/utils"
+import { cn, formatCurrency, formatDate, formatTime, getInitials } from "@/lib/utils"
 import { groupService, type MyGroup } from "@/services/groupService"
 
 const bisiTypeLabels: Record<BisiType, string> = {
@@ -154,6 +154,8 @@ function MyGroupCard({ group }: { group: MyGroup }) {
         <Detail icon={<Users className="size-4" />} label="Members" value={`${group.joinedMembers} / ${group.totalMembers}`} />
         <Detail icon={<CalendarDays className="size-4" />} label="Joined" value={formatDate(group.joinedDate)} />
         <Detail icon={<CalendarDays className="size-4" />} label="Collection day" value={`Day ${group.collectionDay}`} />
+        {group.auctionDay !== null && <Detail icon={<Gavel className="size-4" />} label="Auction day" value={`Day ${group.auctionDay}`} />}
+        {group.chittiTime && <Detail icon={<AlarmClock className="size-4" />} label="Chitti time" value={formatTime(group.chittiTime)} />}
       </div>
       <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-muted"><span>Group: <strong>{group.isGroupActive ? "Active" : "Inactive"}</strong></span><span>Membership: <strong>{group.isMembershipActive ? "Active" : "Inactive"}</strong></span>{group.exitDate && <span>Exited: <strong>{formatDate(group.exitDate)}</strong></span>}</div>
       <Link to={`/groups/${encodeURIComponent(group.groupId)}`} className="mt-4 inline-flex items-center gap-1 self-start text-sm font-semibold text-teal hover:text-teal-strong">View group <ArrowRight className="size-4" /></Link>
