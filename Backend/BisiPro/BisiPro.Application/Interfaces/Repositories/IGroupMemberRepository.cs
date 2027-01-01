@@ -22,6 +22,10 @@ namespace BisiPro.Application.Interfaces.Repositories
           Guid userId,
           CancellationToken cancellationToken);
 
+        Task<List<GroupMember>> GetActiveByGroupAsync(
+          Guid groupId,
+          CancellationToken cancellationToken);
+
         Task<int> GetActiveMemberCountAsync(
           Guid groupId,
           CancellationToken cancellationToken);

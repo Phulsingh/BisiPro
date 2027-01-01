@@ -13,7 +13,12 @@ export function Topbar() {
   const themeLabel = theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
   // Roles can share a link under different titles (e.g. /kyc), so the user's own menu is checked first.
   const ownNavigationItems = getNavigationByRole(user?.role ?? "").flatMap((group) => group.items)
-  const currentPage = [...ownNavigationItems, ...allNavigationItems].find((item) => item.href === pathname)?.title ?? "Dashboard"
+  const navigationItems = [...ownNavigationItems, ...allNavigationItems]
+  // A page inside a section, such as /auctions/:groupId, shows the name of that section.
+  const currentPage = (
+    navigationItems.find((item) => item.href === pathname) ??
+    navigationItems.find((item) => pathname.startsWith(`${item.href}/`))
+  )?.title ?? "Dashboard"
   const initials = user?.fullName.split(" ").map((name) => name[0]).slice(0, 2).join("") || "BP"
 
   return (

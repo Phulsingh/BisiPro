@@ -17,6 +17,17 @@ export const formatDate = (dateString: string) => {
 }
 
 
+/** Shows a time from the API, such as "18:30:00", as "6:30 PM". */
+export const formatTime = (time: string) => {
+  const [hours, minutes] = time.split(":").map(Number)
+  return `${hours % 12 || 12}:${String(minutes).padStart(2, "0")} ${hours < 12 ? "AM" : "PM"}`
+}
+
+/** A date with the chitti time, when the group has one: "1 Jan 2027, 6:30 PM". */
+export const formatDateAndTime = (date: string, time: string | null) =>
+  time ? `${formatDate(date)}, ${formatTime(time)}` : formatDate(date)
+
+
 // Format currency helper
 export const formatCurrency = (amount: number) => {
   return new Intl.NumberFormat("en-IN", {

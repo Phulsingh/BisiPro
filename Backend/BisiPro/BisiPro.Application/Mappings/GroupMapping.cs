@@ -21,6 +21,7 @@ namespace BisiPro.Application.Mappings
                 EndDate = group.EndDate,
                 CollectionDay = group.CollectionDay,
                 AuctionDay = group.AuctionDay,
+                ChittiTime = group.ChittiTime,
                 LateFee = group.LateFee,
                 GracePeriod = group.GracePeriod,
                 IsActive = group.IsActive,
@@ -42,6 +43,7 @@ namespace BisiPro.Application.Mappings
                 StartDate = request.StartDate,
                 CollectionDay = request.CollectionDay,
                 AuctionDay = request.AuctionDay,
+                ChittiTime = request.ChittiTime,
                 LateFee = request.LateFee,
                 GracePeriod = request.GracePeriod,
                 IsActive = true

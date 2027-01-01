@@ -8,6 +8,7 @@ import {
 } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {
+  AlarmClock,
   AlertTriangle,
   ArrowLeft,
   CalendarDays,
@@ -40,7 +41,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useAuth } from "@/context/authContext";
 import { BisiType } from "@/enums/enum";
 import { normaliseRole } from "@/layouts/NavConfig";
-import { cn, formatCurrency, formatDate, getInitials } from "@/lib/utils";
+import { cn, formatCurrency, formatDate, formatTime, getInitials } from "@/lib/utils";
 import { groupService, type Group } from "@/services/groupService";
 import { userService } from "@/services/userService";
 
@@ -559,6 +560,11 @@ const GroupDetailsPage = () => {
                 }
               />
             )}
+            <InfoRow
+              icon={AlarmClock}
+              label="Chitti time"
+              value={group.chittiTime ? formatTime(group.chittiTime) : "Not set"}
+            />
           </div>
         </section>
         <section className="rounded-xl border border-brand bg-surface p-6 shadow-sm">

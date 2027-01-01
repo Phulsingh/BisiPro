@@ -1,4 +1,5 @@
 ﻿using BisiPro.Application.Behaviors;
+using BisiPro.Application.Features.Auctions;
 using FluentValidation;
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;
@@ -24,6 +25,8 @@ namespace BisiPro.Application.DependencyInjection
             services.AddTransient(
                 typeof(IPipelineBehavior<,>),
                 typeof(ValidationBehavior<,>));
+
+            services.AddScoped<AuctionStateService>();
 
             return services;
         }

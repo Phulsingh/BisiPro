@@ -49,6 +49,124 @@ namespace BisiPro.Infrastructure.Migrations
                     b.ToTable("ActivityLogs");
                 });
 
+            modelBuilder.Entity("BisiPro.Domain.Entities.Auction", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateOnly>("AuctionDate")
+                        .HasColumnType("date");
+
+                    b.Property<DateTime>("ClockStartedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("CountStartedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("CycleNumber")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("EndedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("GroupId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("MemberCount")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("MinimumRaise")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime?>("PausedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<decimal>("PotAmount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("int");
+
+                    b.Property<Guid?>("WinnerMemberId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal?>("WinningAmount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Status");
+
+                    b.HasIndex("WinnerMemberId")
+                        .IsUnique()
+                        .HasFilter("[WinnerMemberId] IS NOT NULL");
+
+                    b.HasIndex("GroupId", "CycleNumber")
+                        .IsUnique()
+                        .HasFilter("[Status] <> 5");
+
+                    b.ToTable("Auctions");
+                });
+
+            modelBuilder.Entity("BisiPro.Domain.Entities.AuctionBoli", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<Guid>("AuctionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("GroupMemberId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("PlacedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long>("PlacedAtMs")
+                        .HasColumnType("bigint");
+
+                    b.Property<Guid>("PlacedByUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("Raise")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("GroupMemberId");
+
+                    b.HasIndex("AuctionId", "Amount")
+                        .IsUnique();
+
+                    b.ToTable("AuctionBolis");
+                });
+
             modelBuilder.Entity("BisiPro.Domain.Entities.ExternalLogin", b =>
                 {
                     b.Property<Guid>("Id")
@@ -101,6 +219,10 @@ namespace BisiPro.Infrastructure.Migrations
 
                     b.Property<int>("BisiType")
                         .HasColumnType("int");
+
+                    b.Property<TimeOnly?>("ChittiTime")
+                        .HasPrecision(0)
+                        .HasColumnType("time(0)");
 
                     b.Property<int>("CollectionDay")
                         .HasColumnType("int");
@@ -481,6 +603,43 @@ namespace BisiPro.Infrastructure.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("BisiPro.Domain.Entities.Auction", b =>
+                {
+                    b.HasOne("BisiPro.Domain.Entities.Group", "Group")
+                        .WithMany()
+                        .HasForeignKey("GroupId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("BisiPro.Domain.Entities.GroupMember", "WinnerMember")
+                        .WithMany()
+                        .HasForeignKey("WinnerMemberId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Group");
+
+                    b.Navigation("WinnerMember");
+                });
+
+            modelBuilder.Entity("BisiPro.Domain.Entities.AuctionBoli", b =>
+                {
+                    b.HasOne("BisiPro.Domain.Entities.Auction", "Auction")
+                        .WithMany("Bolis")
+                        .HasForeignKey("AuctionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("BisiPro.Domain.Entities.GroupMember", "GroupMember")
+                        .WithMany()
+                        .HasForeignKey("GroupMemberId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Auction");
+
+                    b.Navigation("GroupMember");
+                });
+
             modelBuilder.Entity("BisiPro.Domain.Entities.ExternalLogin", b =>
                 {
                     b.HasOne("BisiPro.Domain.Entities.User", "User")
@@ -591,6 +750,11 @@ namespace BisiPro.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("Role");
+                });
+
+            modelBuilder.Entity("BisiPro.Domain.Entities.Auction", b =>
+                {
+                    b.Navigation("Bolis");
                 });
 
             modelBuilder.Entity("BisiPro.Domain.Entities.Group", b =>

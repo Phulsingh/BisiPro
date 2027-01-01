@@ -151,6 +151,7 @@ namespace BisiPro.Infrastructure.Repositories
            EndDate = x.EndDate,
            CollectionDay = x.CollectionDay,
            AuctionDay = x.AuctionDay,
+           ChittiTime = x.ChittiTime,
            LateFee = x.LateFee,
            GracePeriod = x.GracePeriod,
            IsActive = x.IsActive,
@@ -274,6 +275,7 @@ namespace BisiPro.Infrastructure.Repositories
                     EndDate = x.EndDate,
                     CollectionDay = x.CollectionDay,
                     AuctionDay = x.AuctionDay,
+                    ChittiTime = x.ChittiTime,
                     LateFee = x.LateFee,
                     GracePeriod = x.GracePeriod,
                     IsActive = x.IsActive

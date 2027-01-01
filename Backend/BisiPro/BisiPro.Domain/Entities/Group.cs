@@ -16,6 +16,11 @@ namespace BisiPro.Domain.Entities
         public DateOnly? EndDate { get; set; }
         public int CollectionDay { get; set; }
         public int? AuctionDay { get; set; }
+        /// <summary>
+        /// The time of day in India when the chitti opens. On the auction day
+        /// the auction cannot start before it.
+        /// </summary>
+        public TimeOnly? ChittiTime { get; set; }
         public decimal LateFee { get; set; }
         public int GracePeriod { get; set; }
         public bool IsActive { get; set; } = true;

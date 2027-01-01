@@ -42,6 +42,7 @@ interface FormState {
     startDate: string
     collectionDay: string
     auctionDay: string
+    chittiTime: string
     lateFee: string
     gracePeriod: string
     isActive: boolean
@@ -61,6 +62,7 @@ const INITIAL_FORM: FormState = {
     startDate: "",
     collectionDay: "",
     auctionDay: "",
+    chittiTime: "",
     lateFee: "",
     gracePeriod: "",
     isActive: true,
@@ -78,6 +80,7 @@ const groupToFormState = (group: Group): FormState => ({
     startDate: toDateInputValue(group.startDate),
     collectionDay: String(group.collectionDay ?? ""),
     auctionDay: group.auctionDay == null ? "" : String(group.auctionDay),
+    chittiTime: group.chittiTime?.slice(0, 5) ?? "", // a time input shows "HH:mm"
     lateFee: String(group.lateFee ?? 0),
     gracePeriod: String(group.gracePeriod ?? 0),
     isActive: group.isActive,
@@ -119,6 +122,9 @@ function validate(form: FormState): FormErrors {
         const auctDay = Number(form.auctionDay)
         if (!form.auctionDay || isNaN(auctDay) || auctDay < 1 || auctDay > 31)
             errors.auctionDay = "Auction day must be between 1 and 31."
+
+        if (!form.chittiTime)
+            errors.chittiTime = "Chitti time is required."
     }
 
     const lateFee = Number(form.lateFee)
@@ -280,7 +286,7 @@ export function CreateGroupDialog({
         setErrors((prev) => ({
             ...prev,
             bisiType: undefined,
-            ...(value !== BisiType.Auction ? { auctionDay: undefined } : {}),
+            ...(value !== BisiType.Auction ? { auctionDay: undefined, chittiTime: undefined } : {}),
         }))
         clearFeedback()
     }
@@ -343,6 +349,7 @@ export function CreateGroupDialog({
             startDate: form.startDate,
             collectionDay: Number(form.collectionDay),
             auctionDay: isAuction ? Number(form.auctionDay) : null,
+            chittiTime: form.chittiTime ? `${form.chittiTime}:00` : null,
             lateFee: form.lateFee !== "" ? Number(form.lateFee) : 0,
             gracePeriod: form.gracePeriod !== "" ? Number(form.gracePeriod) : 0,
         }
@@ -631,10 +638,10 @@ export function CreateGroupDialog({
                                     <SectionHeading
                                         icon={<CalendarDays className="size-4" />}
                                         title="Schedule"
-                                        hint="When the group starts and money is collected"
+                                        hint="When the group starts, money is collected and the chitti opens"
                                     />
 
-                                    <div className="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-3">
+                                    <div className={cn("grid grid-cols-1 gap-x-5 gap-y-4", isAuction ? "sm:grid-cols-2" : "sm:grid-cols-3")}>
                                         <FormField label="Start Date" required error={errors.startDate}>
                                             <Input
                                                 id="startDate"
@@ -687,6 +694,22 @@ export function CreateGroupDialog({
                                                 />
                                             </FormField>
                                         )}
+
+                                        <FormField
+                                            label="Chitti Time"
+                                            required={isAuction}
+                                            error={errors.chittiTime}
+                                            hint={isAuction ? "The auction can start from this time" : "When the chitti opens"}
+                                        >
+                                            <Input
+                                                id="chittiTime"
+                                                type="time"
+                                                className={inputClass(errors.chittiTime)}
+                                                value={form.chittiTime}
+                                                onChange={set("chittiTime")}
+                                                disabled={submitting}
+                                            />
+                                        </FormField>
                                     </div>
                                 </section>
 

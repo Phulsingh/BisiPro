@@ -14,6 +14,7 @@ namespace BisiPro.Contracts.DTO_s.Groups
         public DateOnly? EndDate { get; set; }
         public int CollectionDay { get; set; }
         public int? AuctionDay { get; set; }
+        public TimeOnly? ChittiTime { get; set; }
         public decimal LateFee { get; set; }
         public int GracePeriod { get; set; }
     }

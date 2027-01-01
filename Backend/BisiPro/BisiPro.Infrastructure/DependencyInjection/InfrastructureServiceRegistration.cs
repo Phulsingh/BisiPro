@@ -70,6 +70,8 @@ namespace BisiPro.Infrastructure.DependencyInjection
             services.AddScoped<IKycRepository, KycRepository>();
             services.AddSingleton<IKycFileStorage, KycFileStorage>();
 
+            services.AddScoped<IAuctionRepository, AuctionRepository>();
+
             return services;
         }
     }

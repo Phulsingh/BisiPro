@@ -14,6 +14,8 @@ export type Group = {
   endDate: string | null
   collectionDay: number
   auctionDay: number
+  /** When the chitti opens, e.g. "18:30:00". */
+  chittiTime: string | null
   lateFee: number
   gracePeriod: number
   isActive: boolean
@@ -44,7 +46,8 @@ export type MyGroup = {
   joinedMembers: number
   durationInMonths: number
   collectionDay: number
-  auctionDay: number
+  auctionDay: number | null
+  chittiTime: string | null
   startDate: string
   endDate: string | null
   joinedDate: string
@@ -85,6 +88,7 @@ export type CreateGroupRequest = {
   startDate: string         // ISO date string e.g. "2025-01-01"
   collectionDay: number     // Day of month (1-31)
   auctionDay: number | null // null when bisiType is not Auction
+  chittiTime: string | null // "HH:mm:ss", required when bisiType is Auction
   lateFee: number
   gracePeriod: number
 }

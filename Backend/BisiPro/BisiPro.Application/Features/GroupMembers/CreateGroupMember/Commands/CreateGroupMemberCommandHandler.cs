@@ -96,15 +96,9 @@ namespace BisiPro.Application.Features.GroupMembers.CreateGroupMember.Commands
                     "This group has reached its maximum member capacity.");
             }
 
-            // 7. Calculate Payable Amount
-            if (group.TotalMembers <= 0)
-            {
-                throw new ArgumentException(
-                    "Group member capacity must be greater than zero.");
-            }
-
-            var payableAmount =
-                group.MonthlyAmount / group.TotalMembers;
+            // 7. Payable Amount
+            // Every member pays the full monthly amount of the group
+            var payableAmount = group.MonthlyAmount;
 
             // 8. Create GroupMember
             var groupMember = new GroupMember

@@ -48,6 +48,11 @@ namespace BisiPro.Application.Features.Groups.Commands.UpdateGroup
                         .InclusiveBetween(1, 31)
                         .WithMessage(
                             "Auction day is required for Auction Bisi.");
+
+                    RuleFor(x => x.Request.ChittiTime)
+                        .NotNull()
+                        .WithMessage(
+                            "Chitti time is required for Auction Bisi.");
                 });
         }
     }
